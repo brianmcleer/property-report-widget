@@ -49204,8 +49204,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -49757,11 +49757,6 @@
               "t": "نختار طبقة مميزة للإستفسار سيجد المستعار المميزة في موقع البحث ويعرض خصائصها في الرأس",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- أو استخدام الجبهة الثورية الأوروبية المباشرة -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (e.g., https://server/arcgis/rest/services/Name/MapServer/0). بديل لاختيار مصدر البيانات.",
@@ -54124,8 +54119,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 979,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -54677,11 +54672,6 @@
               "t": "Изберете функция слой (обикновено парцели) за запитване. Джаджата ще намери функцията на мястото на търсене и ще покаже атрибутите си в заглавната част.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "."
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Layer REST крайна точка URL (напр. https://server/arcgis/rest/services/Name/MapServer/0). Алтернатива за избор на източник на данни.",
@@ -59039,8 +59029,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 972,
-            "stale": 1,
-            "missing": 16
+            "stale": 0,
+            "missing": 17
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -59587,11 +59577,6 @@
               "t": "Odaberite sloj osobina (tipično parcele) za upit. Grafički element će naći osobinu na lokaciji pretraživanja i prikazati njene atribute u zaglavlju.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- ILI koristiti direktan URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST compresion URL (npr., https://server/arcgis/rest/services/Ime/MapServer/0). Alternativa izboru izvora podataka.",
@@ -63919,8 +63904,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 984,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -64477,11 +64462,6 @@
               "t": "Seleccioneu una capa de característiques (normalment parcels) per a consultar. L' estri trobarà la funció a la localització de la cerca i mostrarà els atributs a la capçalera.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "konversation O usar l' URL directe bibliography"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL del punt d' acabament de la capa directa (p. ex., https://server/arcgis/rest/ services/Name/MapServer/0). Alternativa a la selecció font de dades.",
@@ -68859,8 +68839,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -69412,11 +69392,6 @@
               "t": "Pro dotaz zvolte celovečerní vrstvu (typicky balíky). Widget najde funkci na místě hledání a zobrazí její atributy v hlavičce.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- OR použijte přímou URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Přímé funkce Layer REST endpoint URL (např., https: / / server / arcgis / rest / service / Name / MapServer / 0). Alternativa k výběru zdroje dat.",
@@ -73779,8 +73754,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 985,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -74332,11 +74307,6 @@
               "t": "Vælg et bonuslag (typisk pakker) til forespørgsel. Kontrollen vil finde funktionen på søgefeltet og vise dens attributter i overskriften.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- ELLER brug direkte URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direkte feature Layer REST endpoint URL (f.eks. https: / / server / arcgis / rest / services / Name / MapServer / 0). Alternativ til valg af datakilde.",
@@ -78724,8 +78694,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 987,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -79282,11 +79252,6 @@
               "t": "Wählen Sie eine Feature-Layer (in der Regel Pakete), um abzufragen. Das Widget findet das Feature am Suchort und zeigt seine Attribute im Header an.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- ODER direkte URL verwenden -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direkte Feature Layer REST-Endpunkt-URL (z. B. https://server/arcgis/rest/services/Name/MapServer/0). Alternative zur Datenquellenauswahl.",
@@ -83679,8 +83644,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 979,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -84232,11 +84197,6 @@
               "t": "Επιλέξτε ένα στρώμα χαρακτηριστικών (συνήθως δέματα) για να ρωτήσετε. Το γραφικό συστατικό θα βρει το χαρακτηριστικό στη θέση αναζήτησης και θα εμφανίσει τα χαρακτηριστικά του στην επικεφαλίδα.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— Ή να χρησιμοποιήσετε απευθείας URL"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (π.χ., https://server/arcgis/rest/services/Name/MapServer/0). Εναλλακτική επιλογή πηγής δεδομένων.",
@@ -88594,8 +88554,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 982,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -89147,11 +89107,6 @@
               "t": "Seleccione una capa de características (típicamente paquetes) a la consulta. El widget encontrará la característica en la ubicación de búsqueda y mostrará sus atributos en el encabezado.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— O utilizar URL directa —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (por ejemplo, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa a la selección de fuentes de datos.",
@@ -93524,8 +93479,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 984,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -94077,11 +94032,6 @@
               "t": "Vali otsinguks funktsioonikiht (tavaliselt pakid). Vidin leiab võimaluse otsingu asukohast ja näitab selle atribuute päises.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "VÕI kasutada otsest URL- i;"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (nt https://server/arcgis/rest/services/Name/MapServer/0). Alternatiiv andmeallikate valimisele.",
@@ -98464,8 +98414,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 977,
-            "stale": 1,
-            "missing": 9
+            "stale": 0,
+            "missing": 10
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -99017,11 +98967,6 @@
               "t": "Valitse tutkittava ominaisuuskerros (tyypillisesti paketteja). Widget löytää ominaisuuden hakupaikasta ja näyttää sen ominaisuudet otsikossa.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "Käytä suoraa URL-osoitetta"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Ominaisuustason REST päätepisteen URL (esim. https://server/arcgis/rest/services/Name/MapServer/0). Vaihtoehto tietolähteen valintaan.",
@@ -103369,8 +103314,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 986,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -103927,11 +103872,6 @@
               "t": "Sélectionnez un calque de fonction (généralement des paquets) pour demander. Le widget trouvera la fonction à l'emplacement de la recherche et affichera ses attributs dans l'en-tête.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— OU utiliser une URL directe —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL du paramètre REST (p. ex., https://server/arcgis/rest/services/Name/MapServer/0). Alternative à la sélection des sources de données.",
@@ -108319,8 +108259,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -108872,11 +108812,6 @@
               "t": "בחר שכבת תכונה (בעיקר חבילות) לשאילתה. widget ימצא את התכונה במיקום החיפוש ולהציג את התכונות שלה בראש.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "או להשתמש ב-URL ישיר -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "כתובת ה-URL של ה- RESTpoint (לדוגמה, TP/arcgis/rest/services/name/MapServer/0). אפשרות חלופית לבחירת מקור נתונים.",
@@ -113239,8 +113174,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 978,
-            "stale": 1,
-            "missing": 10
+            "stale": 0,
+            "missing": 11
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -113792,11 +113727,6 @@
               "t": "Odaberite značajku sloj (tipično parcele) za upit. Grafički element će pronaći značajku na lokaciji pretraživanja i prikazati svoje atribute u zaglavlju.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- ILI koristiti izravni URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Izravni Sloj REST ishoda URL (npr. https://server/arcgis/rest/services/Name/MapServer/0).",
@@ -118149,8 +118079,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 979,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -118702,11 +118632,6 @@
               "t": "Válassza ki a funkció réteg (jellemzően parcellák) lekérdezés. A widget megtalálja a funkciót a keresési helyszínen, és megjeleníti attribútumait a fejlécben.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- Használjon közvetlen URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direkt funkció réteg REST végpont URL (pl. https: / / server / arcgis / rest / services / Name / MapServer / 0). Az adatforrás kiválasztásának alternatívája.",
@@ -123064,8 +122989,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 986,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -123622,11 +123547,6 @@
               "t": "Pilih sebuah lapis fitur (biasanya parsel) untuk diquery. Widget akan menemukan fitur di lokasi pencarian dan menampilkan atribut pada header.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- OR gunakan URL langsung -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "undo-type Alternatif untuk seleksi sumber data.",
@@ -128014,8 +127934,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -128567,11 +128487,6 @@
               "t": "Selezionare uno strato di funzionalità (tipicamente pacchi) per query. Il widget troverà la funzione nella posizione di ricerca e visualizzerà i suoi attributi nell'intestazione.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— O utilizzare URL diretto —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL punto finale REST (ad esempio, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa alla selezione della sorgente dati.",
@@ -132934,8 +132849,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -133487,11 +133402,6 @@
               "t": "クエリにフィーチャーレイヤー(典型的に小包)を選択します。 ウィジェットは検索場所にある機能を見つけ、ヘッダ内の属性を表示します。",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— または直接 URL を使用する —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "ダイレクト機能レイヤーRESTエンドポイントURL(https://server/arcgis/rest/services/Name/MapServer/0) データソース選択の代替。",
@@ -137854,8 +137764,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -138407,11 +138317,6 @@
               "t": "기능 레이어 선택 (일반 소포) 쿼리에. 위젯은 검색 위치에 기능을 찾을 수 있으며 헤더의 속성을 표시합니다.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— 또는 직접 URL 사용 —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "직접 기능 레이어 REST 엔드포인트 URL (예: https://server/arcgis/rest/services/Name/MapServer/0). 데이터 소스 선택에 대한 대안.",
@@ -142774,8 +142679,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 979,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -143327,11 +143232,6 @@
               "t": "Pasirinkite funkcijų sluoksnį (paprastai sklypai) užklausai. Elementas ras funkciją paieškos vietoje ir savo atributus rodys antraštėje.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- Arba naudoti tiesioginį URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Tiesioginių savybių sluoksnio REST vertinamosios baigties URL (pvz., https: / / server / arcgis / rest / services / Name / MapServer / 0). Alternatyvus duomenų šaltinio pasirinkimui.",
@@ -147689,8 +147589,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 975,
-            "stale": 1,
-            "missing": 11
+            "stale": 0,
+            "missing": 12
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -148242,11 +148142,6 @@
               "t": "Izvēlieties funkciju slāni (parasti pakas) vaicājumam. Sīkrīks atradīs funkciju meklēšanas vietā un parādīs tās atribūtus galvenē.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— VAI izmantot tiešo URL —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Tiešā raksturlieluma slāņa REST beigu punkta URL (piemēram, https://server/arcgis/rest/services/Name/MapServer/0). Alternatīva datu avotu izvēlei.",
@@ -152584,8 +152479,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 983,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -153142,11 +153037,6 @@
               "t": "Velg et funksjonslag (vanligvis pakker) for å spørre. Skjermelementet finner funksjonen på søkeplasseringen og viser attributtene i overskriften.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— ELLER bruk direkte URL —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST sluttpunkt URL (f.eks. https://server/arcgis/rest/services/Name/MapServer/0). Alternativt til datakildevalg.",
@@ -157519,8 +157409,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 982,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -158072,11 +157962,6 @@
               "t": "Selecteer een feature laag (typisch pakketten) om te zoeken. Het widget zal de functie vinden op de zoeklocatie en de attributen tonen in de header.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "Of gebruik direct URL-adres"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (bv. https://server/arcgis/rest/services/Name/MapServer/0). Alternatief voor gegevensbronselectie.",
@@ -162449,8 +162334,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 981,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -163007,11 +162892,6 @@
               "t": "Wybierz warstwę funkcji (zazwyczaj paczki) do zapytania. Widget znajdzie funkcję w lokalizacji wyszukiwania i wyświetli swoje atrybuty w nagłówku.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- Albo użyj bezpośredniego adresu URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Bezpośredni punkt końcowy warstw REST (np. https: / / server / arcgis / rest / services / Name / MapServer / 0). Alternatywa dla wyboru źródła danych.",
@@ -167374,8 +167254,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 983,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -167927,11 +167807,6 @@
               "t": "Selecione uma camada de recursos (tipicamente pacotes) para consultar. O widget encontrará o recurso no local de busca e mostrará seus atributos no cabeçalho.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "-Ou use URL direto..."
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL do terminal REST de Característica Direta (por exemplo, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa à seleção de fontes de dados.",
@@ -172309,8 +172184,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 982,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -172862,11 +172737,6 @@
               "t": "Selecione uma camada de recursos (tipicamente pacotes) para pesquisar. O widget irá encontrar o recurso no local de pesquisa e mostrar seus atributos no cabeçalho.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— OU utilizar URL directo —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL de Endpoint REST de Característica Direta (por exemplo, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa à seleção da fonte de dados.",
@@ -182164,8 +182034,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 979,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -182717,11 +182587,6 @@
               "t": "Выберите слой функций (обычно посылки) для запроса. Виджет найдет функцию в месте поиска и отобразит ее атрибуты в заголовке.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "Используйте прямой URL"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL конечной точки REST (например, https://server/arcgis/rest/services/Name/MapServer/0). Альтернатива выбору источника данных.",
@@ -191974,8 +191839,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 976,
-            "stale": 1,
-            "missing": 11
+            "stale": 0,
+            "missing": 12
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -192532,11 +192397,6 @@
               "t": "Izberite plast funkcije (običajno parcele) za poizvedbo. Gradnik bo našel funkcijo na lokaciji iskanja in prikazal svoje atribute v glavi.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— ALI uporabite neposreden URL —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL neposredne plasti REST (npr. https://server/arcgis/rest/services/name/MapServer/0). Alternativna izbira virov podatkov.",
@@ -196874,8 +196734,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 982,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -197432,11 +197292,6 @@
               "t": "Odaberite sloj mogućnosti (tipično parcele) za upit. Vidžet će pronaći značajku na lokaciji pretraživanja i prikazati njene atribute u zaglavlju.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- ILI koristiti direktan URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST cometer URL (нпр., https://server/arcgis/rest/services/Name/MapServer/0). алтернативно за избор извора података.",
@@ -201804,8 +201659,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 985,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -202362,11 +202217,6 @@
               "t": "Välj ett funktionsskikt (typiskt paket) för att fråga. Widgeten hittar funktionen på sökplatsen och visar dess attribut i rubriken.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "Eller använd direkt URL -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (t.ex. https://server/arcgis/rest/services/Name/MapServer/0). Alternativ till datakälla val.",
@@ -206749,8 +206599,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -207302,11 +207152,6 @@
               "t": "เลือกเลเยอร์ของคุณสมบัติ (จดหมายธรรมดา) ที่จะสอบถาม วิดเจ็ตจะค้นหาคุณสมบัติในตําแหน่งการค้นหา และแสดงคุณลักษณะของมันในส่วนหัว",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— หรือใช้ที่อยู่ URL โดยตรง —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "เพิ่มเลเยอร์ใหม่ ตัวเลือกสําหรับการเลือกแหล่งข้อมูล",
@@ -211669,8 +211514,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 982,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -212222,11 +212067,6 @@
               "t": "Sorgu için bir özellik katmanı (tipik olarak parcels) seçin. Widget, arama pozisyonundaki özelliği bulacak ve başlıktaki özelliklerini gösterecektir.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "- OR doğrudan URL kullanır -"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Doğrudan Özel Katman REST endpoint URL (e.g., https://server/arcgis/rest/services/Name/Map/Server0). Veri kaynak seçimi için alternatif.",
@@ -216599,8 +216439,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -217152,11 +216992,6 @@
               "t": "选择要查询的特征层(典型的包裹)。 部件将在搜索位置找到该特性,并在标题中显示其属性 。",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "——或使用直接URL——"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "直接地物层 REST 端点 URL(如 https://server/arcgis/rest/ services/Name/MapServer/0). 数据源选择的替代办法。",
@@ -221519,8 +221354,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 979,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -222072,11 +221907,6 @@
               "t": "Виберіть шар функції (типово посилки) для запиту. Віджет знайде функцію в місці пошуку і відображає його атрибути в заголовку.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— OR використовувати прямий URL —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Пряма особливість Шар REST endpoint URL (наприклад, https://server/arcgis/rest/services/Name/MapServer/0). Альтернатива вибору джерела даних.",
@@ -226434,8 +226264,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 979,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -226987,11 +226817,6 @@
               "t": "Chọn một lớp tính năng (thường là gói) để truy vấn. Các ô điều khiển sẽ tìm thấy tính năng ở vị trí tìm kiếm và hiển thị các tính năng của nó trong đầu trang.",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "— OR sử dụng địa chỉ trực tiếp —"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Địa chỉ Mạng trực tiếp cho lớp RSTpoint (v. d., https vội/arcgis/ Services/ Name Thay vì chọn mã nguồn dữ liệu.",
@@ -231349,8 +231174,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -231902,11 +231727,6 @@
               "t": "選擇要查詢的特征層( 通常為套件) 。 元件會在搜尋位置找到此特性, 在信頭中顯示其屬性 。",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "─ 使用直接網址 ─"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "直接地物層 REST 端點網址(例如 https://server/arcgis/rest/ services/Name/MapServer/0). 取代資料來源的選擇 。",
@@ -236269,8 +236089,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 980,
-            "stale": 1,
-            "missing": 7
+            "stale": 0,
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -236822,11 +236642,6 @@
               "t": "選擇要查詢的特征層( 通常為套件) 。 元件會在搜尋位置找到此特性, 在信頭中顯示其屬性 。",
               "src": "machine",
               "h": "9a6501ab11e6"
-            },
-            "orUseDirectUrl": {
-              "src": "stale",
-              "h": "322782f9bf45",
-              "old": "─ 使用直接網址 ─"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "直接地物層 REST 端點網址(例如 https://server/arcgis/rest/ services/Name/MapServer/0). 取代資料來源的選擇 。",
