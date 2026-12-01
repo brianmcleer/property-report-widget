@@ -7,6 +7,10 @@
  *
  * When triggered it passes the geometry (point) to the Property Report
  * widget via MutableStoreManager so the widget can run its query.
+ *
+ * With "Report on the whole selection" turned on in the action's settings, a
+ * selection change also passes every selected feature (shapes, object ids and
+ * the layer they came from), and the widget reports on all of them together.
  */
 import {
     AbstractMessageAction,
@@ -21,6 +25,55 @@ import type {
     DataRecordsSelectionChangeMessage,
     DataRecordSetChangeMessage
 } from 'jimu-core'
+
+// Most features a selection report will take. Past this the merged shape gets slow to build.
+const MAX_SELECTION_FEATURES = 2000
+
+interface SelectionPayload {
+    count: number
+    geometries: any[]
+    objectIds: number[]
+    layerUrl: string | null
+}
+
+/** Everything the widget needs to report on a set of selected records. Never throws. */
+const buildSelection = (records: any[]): SelectionPayload | null => {
+    try {
+        const used = records.slice(0, MAX_SELECTION_FEATURES)
+        const geometries: any[] = []
+        const objectIds: number[] = []
+        let idsComplete = true
+        let layerUrl: string | null = null
+
+        used.forEach((record: any) => {
+            const feature = record?.feature ?? record?.data
+            const geometry = feature?.geometry ?? record?.geometry ?? null
+            if (geometry) geometries.push(geometry)
+
+            const rawId = typeof record?.getId === 'function' ? record.getId() : undefined
+            const id = Number(rawId)
+            if (rawId === undefined || rawId === null || rawId === '' || !isFinite(id)) idsComplete = false
+            else objectIds.push(id)
+
+            if (!layerUrl) {
+                const ds = record?.dataSource
+                const main = (typeof ds?.getMainDataSource === 'function' ? ds.getMainDataSource() : null) ?? ds
+                const url = main?.getDataSourceJson?.()?.url ?? main?.url ?? ds?.url ?? null
+                // Only a URL that names one layer is safe to query by object id
+                if (typeof url === 'string' && /\/(FeatureServer|MapServer)\/\d+\/?$/i.test(url.split('?')[0])) layerUrl = url
+            }
+        })
+
+        const ids = idsComplete && layerUrl ? objectIds : []
+        if (geometries.length === 0 && ids.length === 0) return null
+        // One selected point (a search result, a clicked address) is an ordinary point report
+        if (used.length === 1 && geometries.length === 1 &&
+            (geometries[0].type === 'point' || (typeof geometries[0].x === 'number' && typeof geometries[0].y === 'number'))) return null
+        return { count: used.length, geometries, objectIds: ids, layerUrl: ids.length > 0 ? layerUrl : null }
+    } catch (e) {
+        return null
+    }
+}
 
 export default class GenerateReportAction extends AbstractMessageAction {
     filterMessageDescription(messageDescription: MessageDescription): boolean {
@@ -43,12 +96,16 @@ export default class GenerateReportAction extends AbstractMessageAction {
     onExecute(message: Message, actionConfig?: any): Promise<boolean> {
         let point: { x: number; y: number; spatialReference?: any } | null = null
         let address: string | null = null
+        let selection: SelectionPayload | null = null
         const autoOpenSection: string | null = actionConfig?.autoOpenSection ?? null
 
         switch (message.type) {
             case MessageType.DataRecordsSelectionChange: {
                 const selMsg = message as DataRecordsSelectionChangeMessage
                 if (selMsg.records && selMsg.records.length > 0) {
+                    if (actionConfig?.reportOnSelection === true) {
+                        selection = buildSelection(selMsg.records as any[])
+                    }
                     const record = selMsg.records[0] as any
                     const feature = record?.feature ?? record?.data
                     const geometry = feature?.geometry ?? record?.geometry
@@ -119,11 +176,12 @@ export default class GenerateReportAction extends AbstractMessageAction {
             }
         }
 
-        if (point) {
+        if (point || selection) {
             MutableStoreManager.getInstance().updateStateValue(this.widgetId, 'actionPoint', {
                 point,
                 address,
                 autoOpenSection,
+                selection,
                 timestamp: Date.now()
             })
 
@@ -137,4 +195,4 @@ export default class GenerateReportAction extends AbstractMessageAction {
         console.warn('GenerateReportAction: No valid point geometry found in message', message.type)
         return Promise.resolve(true)
     }
-} 
+}

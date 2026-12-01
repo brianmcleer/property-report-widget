@@ -3,8 +3,8 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "76137ac1038e",
-      "keys": 277,
+      "en": "19f500d7125a",
+      "keys": 282,
       "hashes": {
         "_widgetLabel": "6107713b546d",
         "_action_generateReport_label": "7ff2ef7dfeb8",
@@ -62,6 +62,8 @@
         "whenTriggeredThePropertyReportWidget": "951e5c549fd7",
         "autoScrollToResults": "09e760dfcfda",
         "autoOpenSectionOptional": "9d391efa7c45",
+        "reportOnWholeSelection": "4cc7010464f2",
+        "reportOnWholeSelectionHint": "f5c0ec1515ed",
         "leaveBlankForDefaultBehavior": "f397bef25229",
         "sectionIdToAutoOpen": "6ef01dccf6e6",
         "reportLinkCopiedToClipboard": "60d05c317774",
@@ -75,6 +77,9 @@
         "addressNotFound": "849594a18598",
         "geocodingFailed": "f37c30e2a11d",
         "queryingLayers": "3db98ccbb582",
+        "readingSelection": "de1616ad3d3b",
+        "selectionTitleOne": "174202e261aa",
+        "selectionTitleMany": "b751913539a0",
         "queryCompleteFoundTotalResultsTotalFeatures": "d3fea75b2df8",
         "queryCompleteFoundTotalResultsTotalFeatures2": "b5421046ca99",
         "queryCompleteFoundTotalResultsTotalFeature": "f75cc09b3370",
@@ -286,7 +291,7 @@
       },
       "locales": {
         "ar": {
-          "file": "29fec099a627",
+          "file": "7bf1245e66a9",
           "counts": {
             "esri": 32,
             "esri-check": 2,
@@ -295,7 +300,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -1516,7 +1521,7 @@
           }
         },
         "bg": {
-          "file": "47aa2a8338ea",
+          "file": "489b7ee22b4c",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -1525,7 +1530,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -2741,7 +2746,7 @@
           }
         },
         "bs": {
-          "file": "997db90a553c",
+          "file": "26c1f29a58f1",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -2750,7 +2755,7 @@
             "existing": 0,
             "machine": 228,
             "stale": 0,
-            "missing": 14
+            "missing": 19
           },
           "entries": {
             "_widgetLabel": {
@@ -3896,7 +3901,7 @@
           }
         },
         "ca": {
-          "file": "dc1d78dfa8e5",
+          "file": "2f7190530876",
           "counts": {
             "esri": 34,
             "esri-check": 1,
@@ -3905,7 +3910,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -5121,7 +5126,7 @@
           }
         },
         "cs": {
-          "file": "ee9402bd7237",
+          "file": "370c4babcc6c",
           "counts": {
             "esri": 33,
             "esri-check": 1,
@@ -5130,7 +5135,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -6351,7 +6356,7 @@
           }
         },
         "da": {
-          "file": "43ec6655b3ab",
+          "file": "4ee4a64b9bd5",
           "counts": {
             "esri": 33,
             "esri-check": 0,
@@ -6360,7 +6365,7 @@
             "existing": 0,
             "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -7586,7 +7591,7 @@
           }
         },
         "de": {
-          "file": "776a322c6b14",
+          "file": "d17b7cb58567",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -7595,7 +7600,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -8811,7 +8816,7 @@
           }
         },
         "el": {
-          "file": "3908e11fc3f3",
+          "file": "e5a3028a39e0",
           "counts": {
             "esri": 34,
             "esri-check": 1,
@@ -8820,7 +8825,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -10036,7 +10041,7 @@
           }
         },
         "es": {
-          "file": "d71635cf1693",
+          "file": "9c8702183a6f",
           "counts": {
             "esri": 33,
             "esri-check": 0,
@@ -10045,7 +10050,7 @@
             "existing": 0,
             "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -11271,7 +11276,7 @@
           }
         },
         "et": {
-          "file": "9b728c71ba0a",
+          "file": "f696f647ae98",
           "counts": {
             "esri": 33,
             "esri-check": 2,
@@ -11280,7 +11285,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -12496,7 +12501,7 @@
           }
         },
         "fi": {
-          "file": "77238d014ecc",
+          "file": "61503a6a2d43",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -12505,7 +12510,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -13721,7 +13726,7 @@
           }
         },
         "fr": {
-          "file": "887d7556fef8",
+          "file": "e4e69f6b5fee",
           "counts": {
             "esri": 33,
             "esri-check": 0,
@@ -13730,7 +13735,7 @@
             "existing": 0,
             "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -14956,7 +14961,7 @@
           }
         },
         "he": {
-          "file": "bbbc732f3b3a",
+          "file": "3b4fb625a0ca",
           "counts": {
             "esri": 32,
             "esri-check": 2,
@@ -14965,7 +14970,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -16186,7 +16191,7 @@
           }
         },
         "hr": {
-          "file": "898138ae5fa1",
+          "file": "3af2af5bb85b",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -16195,7 +16200,7 @@
             "existing": 0,
             "machine": 238,
             "stale": 0,
-            "missing": 4
+            "missing": 9
           },
           "entries": {
             "_widgetLabel": {
@@ -17391,7 +17396,7 @@
           }
         },
         "hu": {
-          "file": "b159b33a10b1",
+          "file": "a661a837684b",
           "counts": {
             "esri": 34,
             "esri-check": 1,
@@ -17400,7 +17405,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -18616,7 +18621,7 @@
           }
         },
         "id": {
-          "file": "3565f2ae507e",
+          "file": "bd3c617b1289",
           "counts": {
             "esri": 33,
             "esri-check": 0,
@@ -18625,7 +18630,7 @@
             "existing": 0,
             "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -19851,7 +19856,7 @@
           }
         },
         "it": {
-          "file": "805e3f8de7b5",
+          "file": "d1c719cfd80c",
           "counts": {
             "esri": 34,
             "esri-check": 0,
@@ -19860,7 +19865,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -21081,7 +21086,7 @@
           }
         },
         "ja": {
-          "file": "6e4163089d2e",
+          "file": "5460f0227809",
           "counts": {
             "esri": 33,
             "esri-check": 1,
@@ -21090,7 +21095,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -22311,7 +22316,7 @@
           }
         },
         "ko": {
-          "file": "4c12099b695b",
+          "file": "d65274eff504",
           "counts": {
             "esri": 34,
             "esri-check": 0,
@@ -22320,7 +22325,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -23541,7 +23546,7 @@
           }
         },
         "lt": {
-          "file": "d31c7191e759",
+          "file": "efce982e2208",
           "counts": {
             "esri": 32,
             "esri-check": 3,
@@ -23550,7 +23555,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -24766,7 +24771,7 @@
           }
         },
         "lv": {
-          "file": "e3dafd61d38f",
+          "file": "f691075ba9df",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -24775,7 +24780,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -25991,7 +25996,7 @@
           }
         },
         "no": {
-          "file": "ea8e9a6bb560",
+          "file": "f29d42bb5b31",
           "counts": {
             "esri": 32,
             "esri-check": 0,
@@ -26000,7 +26005,7 @@
             "existing": 0,
             "machine": 245,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -27231,7 +27236,7 @@
           }
         },
         "nl": {
-          "file": "76eb0ff432ff",
+          "file": "c2e41bf58da6",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -27240,7 +27245,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -28456,7 +28461,7 @@
           }
         },
         "pl": {
-          "file": "665c7b122e5b",
+          "file": "21089ca30885",
           "counts": {
             "esri": 32,
             "esri-check": 3,
@@ -28465,7 +28470,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -29681,7 +29686,7 @@
           }
         },
         "pt-br": {
-          "file": "fe0880af131a",
+          "file": "5b181409d224",
           "counts": {
             "esri": 34,
             "esri-check": 0,
@@ -29690,7 +29695,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -30911,7 +30916,7 @@
           }
         },
         "pt-pt": {
-          "file": "71ebcea050d4",
+          "file": "d5d3314b2ed4",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -30920,7 +30925,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -32136,7 +32141,7 @@
           }
         },
         "ro": {
-          "file": "4e83bb4fce62",
+          "file": "5d77f7786080",
           "counts": {
             "esri": 33,
             "esri-check": 2,
@@ -32145,7 +32150,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -33361,7 +33366,7 @@
           }
         },
         "ru": {
-          "file": "fdefd80df265",
+          "file": "f894bfdb5102",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -33370,7 +33375,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -34586,7 +34591,7 @@
           }
         },
         "sk": {
-          "file": "941047201abd",
+          "file": "cb832000eed6",
           "counts": {
             "esri": 32,
             "esri-check": 2,
@@ -34595,7 +34600,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -35816,7 +35821,7 @@
           }
         },
         "sl": {
-          "file": "6710b2aa7e34",
+          "file": "2a4c5d6c1754",
           "counts": {
             "esri": 34,
             "esri-check": 1,
@@ -35825,7 +35830,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -37041,7 +37046,7 @@
           }
         },
         "sr": {
-          "file": "43ba2fba6076",
+          "file": "fe766237421b",
           "counts": {
             "esri": 34,
             "esri-check": 0,
@@ -37050,7 +37055,7 @@
             "existing": 0,
             "machine": 237,
             "stale": 0,
-            "missing": 6
+            "missing": 11
           },
           "entries": {
             "_widgetLabel": {
@@ -38241,7 +38246,7 @@
           }
         },
         "sv": {
-          "file": "f0fba0f89046",
+          "file": "f46aa932f329",
           "counts": {
             "esri": 33,
             "esri-check": 0,
@@ -38250,7 +38255,7 @@
             "existing": 0,
             "machine": 244,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -39476,7 +39481,7 @@
           }
         },
         "th": {
-          "file": "9b2e3cc87752",
+          "file": "a2401c451ba0",
           "counts": {
             "esri": 34,
             "esri-check": 0,
@@ -39485,7 +39490,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -40706,7 +40711,7 @@
           }
         },
         "tr": {
-          "file": "ec8600ede01d",
+          "file": "dad515703aa2",
           "counts": {
             "esri": 33,
             "esri-check": 1,
@@ -40715,7 +40720,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -41936,7 +41941,7 @@
           }
         },
         "zh-cn": {
-          "file": "a70bc2d0fe04",
+          "file": "89baddc4732a",
           "counts": {
             "esri": 34,
             "esri-check": 0,
@@ -41945,7 +41950,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -43166,7 +43171,7 @@
           }
         },
         "uk": {
-          "file": "9f3af854efae",
+          "file": "e962ed780447",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -43175,7 +43180,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -44391,7 +44396,7 @@
           }
         },
         "vi": {
-          "file": "974067da9d95",
+          "file": "01b59a284a70",
           "counts": {
             "esri": 35,
             "esri-check": 0,
@@ -44400,7 +44405,7 @@
             "existing": 0,
             "machine": 242,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -45616,7 +45621,7 @@
           }
         },
         "zh-hk": {
-          "file": "8e97c0e54b97",
+          "file": "1ab145a37542",
           "counts": {
             "esri": 33,
             "esri-check": 1,
@@ -45625,7 +45630,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -46846,7 +46851,7 @@
           }
         },
         "zh-tw": {
-          "file": "8e97c0e54b97",
+          "file": "1ab145a37542",
           "counts": {
             "esri": 33,
             "esri-check": 1,
@@ -46855,7 +46860,7 @@
             "existing": 0,
             "machine": 243,
             "stale": 0,
-            "missing": 0
+            "missing": 5
           },
           "entries": {
             "_widgetLabel": {
@@ -48078,8 +48083,8 @@
       }
     },
     "setting": {
-      "en": "fca715e34821",
-      "keys": 1112,
+      "en": "33b3f0bafa94",
+      "keys": 1118,
       "hashes": {
         "pleaseSelectAnImageFilePng": "bc48712f5074",
         "imageFileSizeMustBeLess": "1c5b32b48ded",
@@ -48472,6 +48477,12 @@
         "searchByShape": "e293ca50b4ed",
         "searchByShapeHint": "757cad9a1668",
         "searchByShapeNeedsHighlight": "84e80eba3f94",
+        "addCalculatedField": "97ff3718ce62",
+        "calculatedField": "ce7182a3e689",
+        "calculatedFieldHint": "ec7e9132b913",
+        "formula": "720f58fb1f93",
+        "formulaInvalid": "f82cbde0e227",
+        "formulaUnknownFields": "c141fbfdb25d",
         "bufferShapeTooltip": "b94ddc80546d",
         "bufferUnit": "545aa90376f1",
         "feet": "7037c84e3199",
@@ -49196,16 +49207,16 @@
       },
       "locales": {
         "ar": {
-          "file": "6247984deee5",
+          "file": "102b23518979",
           "counts": {
             "esri": 118,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -49757,6 +49768,11 @@
               "t": "نختار طبقة مميزة للإستفسار سيجد المستعار المميزة في موقع البحث ويعرض خصائصها في الرأس",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "أو استخدام URL مباشرة",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (e.g., https://server/arcgis/rest/services/Name/MapServer/0). بديل لاختيار مصدر البيانات.",
@@ -50827,6 +50843,41 @@
               "t": "توسيع منطقة البحث حول النقطة. Use for finding features near (not just intersecting) the search location. 0 = نقطة فقط",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "البحث",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "ما الذي تبحث عنه هذه الطبقة نقطة البحث تستخدم نقطة العنوان أو نقطة النقر على الخريطة ويستخدم شكل الممتلكات المخطط العام من شركة \" هايلاير \" ، ولذلك توجد سمة تغطي أي جزء من الممتلكات.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "نقطة البحث",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "شكل الممتلكات",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "(يستخدم مخطط الملكية من (هاي لاير ومن ضمنها المعالم التي لا تمس سوى الحدود. لتركهم خارجاً، وضع مسافة عازلة سلبية صغيرة، على سبيل المثال -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "شكل الملكية يحتاج إلى المرشد الأعلى شغله وصوبه على طبقة ملكيتك حتى ذلك الحين هذه الطبقة يتم تفتيشها حسب النقطة",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "نضج أو تقلص شكل الملكية قبل البحث A positive distance also finds features near the property. إن المسافة السلبية تتقلص الشكل الذي يترك ملامح لا تمس سوى حدودها. 0 = الشكل بالضبط.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "No Results Message",
@@ -54111,16 +54162,16 @@
           }
         },
         "bg": {
-          "file": "7f8fe772f91a",
+          "file": "494fce20c3f5",
           "counts": {
             "esri": 115,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 979,
+            "machine": 987,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -54672,6 +54723,11 @@
               "t": "Изберете функция слой (обикновено парцели) за запитване. Джаджата ще намери функцията на мястото на търсене и ще покаже атрибутите си в заглавната част.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Или да използвате директен адрес",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Layer REST крайна точка URL (напр. https://server/arcgis/rest/services/Name/MapServer/0). Алтернатива за избор на източник на данни.",
@@ -55742,6 +55798,41 @@
               "t": "Разширете зоната за търсене. Използвайте за намиране на функции близо (не само intersecting) на мястото на търсене. 0 = заявка само с точка.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Търсене по",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "С какво се търси този слой. Търсене точка използва адрес точка или на място щракна върху картата. Формата на имота използва контура от основния слой, така че функция, която обхваща всяка част от имота е намерена.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Точка на търсене",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Формат на собствеността",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Използва контура на имота от основния слой. Характеристики, които само докосват границата са включени. За да ги пропуснете, задайте малко отрицателно разстояние, например -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Формата на имота се нуждае от основния слой. Включи го и го насочи към твоя имотен слой. Дотогава този слой се претърсва по точка.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Растат или свиват формата на имота преди търсене. Положително разстояние също намира характеристики близо до имота. Отрицателното разстояние свива формата, което оставя черти, които само докосват границата. 0 = точната форма.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Няма съобщение за резултати",
@@ -59021,16 +59112,16 @@
           }
         },
         "bs": {
-          "file": "7d5d2181aaee",
+          "file": "a5ad9705907b",
           "counts": {
             "esri": 117,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 972,
+            "machine": 980,
             "stale": 0,
-            "missing": 17
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -59577,6 +59668,11 @@
               "t": "Odaberite sloj osobina (tipično parcele) za upit. Grafički element će naći osobinu na lokaciji pretraživanja i prikazati njene atribute u zaglavlju.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ili koristite direktni URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST compresion URL (npr., https://server/arcgis/rest/services/Ime/MapServer/0). Alternativa izboru izvora podataka.",
@@ -60632,6 +60728,41 @@
               "t": "Proširi područje za pretragu oko točke. Koristi se za pronalaženje osobina u blizini (ne samo presijecanja) lokacije pretrage. 0 = samo point upit.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "_Pretrage",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Ono čime se pretražuje ovaj sloj. Pretraga koristi tačku za adresu ili mjesto kliknuto na karti. Oblik osobine koristi obrise iz sloja za isticanje, tako da je osobina koja pokriva bilo koji dio objekta pronađena.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "_Pretraga",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Oblik osobine",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Koristi opis osobine iz sloja za isticanje. Karakteristike koje dodiruju granicu su uključene. Da biste ih izostavili, postavite malu negativnu udaljenost između međuspremnika, na primjer -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Oblik imovine treba sloj za isticanje. Uključite ga i uperite ga u sloj svojine. Do tada se ovaj sloj pretražuje po tački.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Povećajte ili smanjite oblik imovine prije pretraživanja. Pozitivna udaljenost također pronalazi osobine u blizini osobine. Negativna udaljenost smanjuje oblik, koji izostavlja osobine koje samo dodiruju njegovu granicu. 0 = tačan oblik.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Nema rezultata",
@@ -63896,16 +64027,16 @@
           }
         },
         "ca": {
-          "file": "48cffb377a77",
+          "file": "ec5fb3e3afd6",
           "counts": {
             "esri": 111,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 984,
+            "machine": 992,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -64462,6 +64593,11 @@
               "t": "Seleccioneu una capa de característiques (normalment parcels) per a consultar. L' estri trobarà la funció a la localització de la cerca i mostrarà els atributs a la capçalera.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "O usar un URL directe",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL del punt d' acabament de la capa directa (p. ex., https://server/arcgis/rest/ services/Name/MapServer/0). Alternativa a la selecció font de dades.",
@@ -65537,6 +65673,41 @@
               "t": "Expandeix l' àrea de cerca al voltant del punt. Useu per cercar característiques properes (no només intersecar) la ubicació de cerca. 0 = només qüestió.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Cerca per",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "El que cerca aquesta capa. El punt de cerca usa el punt d' adreça o el punt en clicar al mapa. La forma de propietat usa el contorn de la capa de ressaltat, de manera que es troba una característica que cobreix qualsevol part de la propietat.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Punt de cerca",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Forma de propietatStencils",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Usa el contorn de la propietat de la capa de ressaltat. Les característiques que només toquen el límit són incloses. Per deixar-los fora, establiu una petita distància negativa de la memòria intermèdia, per exemple - 1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "La forma de propietat necessita la capa de ressaltat. Activa-ho i apunta-ho a la capa de propietat. Fins llavors es cerca aquesta capa per punt.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Creix o encongeix la forma de propietat abans de cercar. Una distància positiva també troba característiques prop de la propietat. Una distància negativa encongeix la forma, que deixa funcionalitats que només toquen el seu límit. 0 = la forma exacta.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Sense missatge de resultats",
@@ -68831,16 +69002,16 @@
           }
         },
         "cs": {
-          "file": "2b27d1f480c3",
+          "file": "4a228b155224",
           "counts": {
             "esri": 114,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -69392,6 +69563,11 @@
               "t": "Pro dotaz zvolte celovečerní vrstvu (typicky balíky). Widget najde funkci na místě hledání a zobrazí její atributy v hlavičce.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Nebo použít přímou URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Přímé funkce Layer REST endpoint URL (např., https: / / server / arcgis / rest / service / Name / MapServer / 0). Alternativa k výběru zdroje dat.",
@@ -70462,6 +70638,41 @@
               "t": "Rozšiřte oblast pátrání. Použití pro vyhledávání funkcí v blízkosti (nejen protínání) místa vyhledávání. 0 = bod - pouze dotaz.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Hledat podle",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Čím je tato vrstva prohledávána. Místo hledání používá adresu nebo místo kliknuté na mapě. Tvar vlastnosti používá obrys z Vrstva zvýraznění, takže funkce, která pokrývá jakoukoli část vlastnosti se nachází.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Vyhledávání",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Tvar nemovitosti",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Používá nákres vlastnosti z Vrstva zvýraznění. Zahrnuty jsou funkce, které se pouze dotknou hranice. Abychom je vynechali, nastavte malou zápornou vzdálenost bufferu, například -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Tvar nemovitosti potřebuje Vrchní vrstvu. Zapněte to a namířte na vrstvu vašeho majetku. Do té doby je tato vrstva prohledávána bodem.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Roste nebo zmenšuje tvar nemovitosti před hledáním. Pozitivní vzdálenost také nachází funkce v blízkosti nemovitosti. Negativní vzdálenost zmenšuje tvar, který vynechává vlastnosti, které se pouze dotknou jeho hranice. 0 = přesný tvar.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Žádná zpráva o výsledcích",
@@ -73746,16 +73957,16 @@
           }
         },
         "da": {
-          "file": "da9cb46b0f01",
+          "file": "c010ff003cce",
           "counts": {
             "esri": 115,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 985,
+            "machine": 993,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -74307,6 +74518,11 @@
               "t": "Vælg et bonuslag (typisk pakker) til forespørgsel. Kontrollen vil finde funktionen på søgefeltet og vise dens attributter i overskriften.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Eller brug en direkte URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direkte feature Layer REST endpoint URL (f.eks. https: / / server / arcgis / rest / services / Name / MapServer / 0). Alternativ til valg af datakilde.",
@@ -75387,6 +75603,41 @@
               "t": "Udvid søgeområdet omkring punktet. Brug til at finde funktioner i nærheden (ikke bare krydser) søgning placering. 0 = punkt- kun forespørgsel.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Søg efter",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Hvad dette lag er gennemsøgt med. Søgepunkt bruger adressepunktet eller stedet klikket på kortet. Ejendomsform bruger omridset fra Highlight Layer, så en funktion, der dækker enhver del af ejendommen er fundet.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Søgepunkt",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Ejendomsform",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Bruger ejendomstegnet fra Highlight Layer. Funktioner, der kun røre grænsen er inkluderet. For at udelade dem, sæt en lille negativ bufferafstand, for eksempel -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Ejendomsformen har brug for Highlight Layer. Tænd for den og ret den mod dit ejendomslag. Indtil da er dette lag gennemsøgt af punkt.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Grow eller krympe ejendommen form før søgning. En positiv afstand finder også funktioner nær ejendommen. En negativ afstand mindsker formen, hvilket udelader funktioner, der kun rører dens grænse. 0 = den nøjagtige form.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "miles": {
               "t": "Miles Formand",
@@ -78686,16 +78937,16 @@
           }
         },
         "de": {
-          "file": "d28d0058f269",
+          "file": "46b5dfdbe433",
           "counts": {
             "esri": 109,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 987,
+            "machine": 995,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -79252,6 +79503,11 @@
               "t": "Wählen Sie eine Feature-Layer (in der Regel Pakete), um abzufragen. Das Widget findet das Feature am Suchort und zeigt seine Attribute im Header an.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Oder verwenden Sie eine direkte URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direkte Feature Layer REST-Endpunkt-URL (z. B. https://server/arcgis/rest/services/Name/MapServer/0). Alternative zur Datenquellenauswahl.",
@@ -80332,6 +80588,41 @@
               "t": "Erweitern Sie den Suchbereich um den Punkt herum. Verwenden Sie zum Finden von Funktionen in der Nähe (nicht nur zum Schneiden) des Suchstandorts. 0 = Punktabfrage.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Search by",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Womit diese Schicht gesucht wird. Der Suchpunkt verwendet den Adresspunkt oder den auf der Karte angeklickten Punkt. Property Shape verwendet den Umriss aus der Highlight-Ebene, sodass ein Feature gefunden wird, das einen beliebigen Teil der Eigenschaft abdeckt.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Suchstelle",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Eigenschaftsform",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Verwendet den Eigenschaftsumriss aus dem Highlight Layer. Features, die nur die Grenze berühren, sind enthalten. Um sie auszulassen, legen Sie einen kleinen negativen Pufferabstand fest, z. B. -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Property Shape benötigt den Highlight Layer. Schalten Sie es ein und zeigen Sie es auf Ihre Immobilienschicht. Bis dahin wird diese Schicht nach Punkt durchsucht.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Wachsen oder schrumpfen Sie die Eigenschaft Form vor der Suche. Ein positiver Abstand findet auch Merkmale in der Nähe des Grundstücks. Ein negativer Abstand schrumpft die Form, was Merkmale auslässt, die nur ihre Grenze berühren. 0 = die genaue Form.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Keine Ergebnisse Nachricht",
@@ -83636,16 +83927,16 @@
           }
         },
         "el": {
-          "file": "62eba1406482",
+          "file": "e7895f859c4e",
           "counts": {
             "esri": 121,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 979,
+            "machine": 987,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -84197,6 +84488,11 @@
               "t": "Επιλέξτε ένα στρώμα χαρακτηριστικών (συνήθως δέματα) για να ρωτήσετε. Το γραφικό συστατικό θα βρει το χαρακτηριστικό στη θέση αναζήτησης και θα εμφανίσει τα χαρακτηριστικά του στην επικεφαλίδα.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ή χρησιμοποιήστε ένα άμεσο URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (π.χ., https://server/arcgis/rest/services/Name/MapServer/0). Εναλλακτική επιλογή πηγής δεδομένων.",
@@ -85267,6 +85563,41 @@
               "t": "Επεκτείνετε την περιοχή αναζήτησης γύρω από το σημείο. Χρήση για την εύρεση χαρακτηριστικών κοντά (όχι μόνο τέμνοντας) τη θέση αναζήτησης. 0 = ερώτηση μόνο για το σημείο.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Αναζήτηση από",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Με τι ερευνάται αυτό το στρώμα. Το σημείο αναζήτησης χρησιμοποιεί το σημείο διεύθυνσης ή το σημείο που κάνει κλικ στο χάρτη. Το σχήμα ιδιοκτησίας χρησιμοποιεί το περίγραμμα από το Highlight Layer, έτσι ένα χαρακτηριστικό που καλύπτει οποιοδήποτε μέρος του ακινήτου βρίσκεται.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Σημείο αναζήτησης",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Σχήμα ιδιότητας",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Χρησιμοποιεί το περίγραμμα της ιδιότητας από το Highlight Layer. Περιλαμβάνονται χαρακτηριστικά που αγγίζουν μόνο το όριο. Για να τους αφήσουμε έξω, βάλτε μια μικρή αρνητική απόσταση, για παράδειγμα -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Το σχήμα της ιδιοκτησίας χρειάζεται το Highlight Layer. Άναψέ το και σημάδεψε το στην ιδιοκτησία σου. Μέχρι τότε αυτό το στρώμα ερευνάται από το σημείο.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Καλλιεργήστε ή συρρικνώστε το σχήμα της ιδιοκτησίας πριν την αναζήτηση. Μια θετική απόσταση βρίσκει επίσης χαρακτηριστικά κοντά στο ακίνητο. Μια αρνητική απόσταση συρρικνώνει το σχήμα, το οποίο αφήνει έξω χαρακτηριστικά που αγγίζουν μόνο τα όριά του. 0 = το ακριβές σχήμα.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Μήνυμα χωρίς αποτελέσματα",
@@ -88546,16 +88877,16 @@
           }
         },
         "es": {
-          "file": "e9de345c7d92",
+          "file": "014c5e31743f",
           "counts": {
             "esri": 118,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 982,
+            "machine": 990,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -89107,6 +89438,11 @@
               "t": "Seleccione una capa de características (típicamente paquetes) a la consulta. El widget encontrará la característica en la ubicación de búsqueda y mostrará sus atributos en el encabezado.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "O utilice una URL directa",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (por ejemplo, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa a la selección de fuentes de datos.",
@@ -90187,6 +90523,41 @@
               "t": "Ampliar el área de búsqueda alrededor del punto. Utilice para encontrar características cerca (no sólo intersección) de la ubicación de búsqueda. Sólo una pregunta.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Buscar",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Con qué capa se busca. El punto de búsqueda utiliza el punto de dirección o el punto clicado en el mapa. La forma de la propiedad utiliza el contorno de la capa Highlight, por lo que se encuentra una característica que cubre cualquier parte de la propiedad.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Punto de búsqueda",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Forma de propiedad",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Usa el contorno de la propiedad de la capa Highlight. Se incluyen características que sólo tocan el límite. Para dejarlos fuera, establecer una pequeña distancia de amortiguación negativa, por ejemplo -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "La forma de la propiedad necesita la capa Highlight. Enciende y apunte a su capa de propiedad. Hasta entonces esta capa se registra por punto.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Crece o encoge la forma de la propiedad antes de buscar. Una distancia positiva también encuentra características cerca de la propiedad. Una distancia negativa encoge la forma, que deja fuera características que sólo tocan su límite. 0 = la forma exacta.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Mensaje sin resultados",
@@ -93471,16 +93842,16 @@
           }
         },
         "et": {
-          "file": "ab1973987eab",
+          "file": "302c05faa175",
           "counts": {
             "esri": 109,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 984,
+            "machine": 992,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -94032,6 +94403,11 @@
               "t": "Vali otsinguks funktsioonikiht (tavaliselt pakid). Vidin leiab võimaluse otsingu asukohast ja näitab selle atribuute päises.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Või kasutada otse URL- i",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (nt https://server/arcgis/rest/services/Name/MapServer/0). Alternatiiv andmeallikate valimisele.",
@@ -95107,6 +95483,41 @@
               "t": "Otsinguala laiendamine punkti ümber. Kasuta funktsioonide leidmiseks otsingu asukoha lähedal (mitte ainult lõikumisel). 0 = ainult punktpäring.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Otsi",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Millega seda kihti otsitakse. Otsingupunkt kasutab aadressipunkti või kaardil klõpsatud kohta. Omaduse kuju kasutab Highlight Layer'i kontuuri, nii et leitakse omadus, mis katab kinnistu mis tahes osa.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Otsingupunkt",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Omandi kuju",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Kasutab esiletõstu kihi omaduste kontuuri. Lisatud on omadused, mis puudutavad ainult piiri. Nende väljajätmiseks määrake väike negatiivne puhverkaugus, näiteks -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Kinnisvara kuju vajab esiletõstetud kihti. Lülitage see sisse ja suunake see oma kinnisvara kihile. Seni otsitakse seda kihti punkti järgi.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Kasvata või vähendada omaduse kuju enne otsimist. Positiivne kaugus leiab ka omadused kinnisvara lähedal. Negatiivne kaugus vähendab kuju, mis jätab välja funktsioonid, mis puudutavad ainult selle piire. 0 = täpne kuju.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Tulemuste teade puudub",
@@ -98406,16 +98817,16 @@
           }
         },
         "fi": {
-          "file": "b6a97cb460b2",
+          "file": "0ad5b458d244",
           "counts": {
             "esri": 121,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 977,
+            "machine": 985,
             "stale": 0,
-            "missing": 10
+            "missing": 8
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -98967,6 +99378,11 @@
               "t": "Valitse tutkittava ominaisuuskerros (tyypillisesti paketteja). Widget löytää ominaisuuden hakupaikasta ja näyttää sen ominaisuudet otsikossa.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Tai käytä suoraa URL- osoitetta",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Ominaisuustason REST päätepisteen URL (esim. https://server/arcgis/rest/services/Name/MapServer/0). Vaihtoehto tietolähteen valintaan.",
@@ -100037,6 +100453,41 @@
               "t": "Laajenna etsintäaluetta. Käytä löytää ominaisuuksia lähellä (ei vain intersecting) hakupaikan. 0 = ainoastaan pistekysely.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Etsi",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Mitä tämä kerros on tutkittu. Etsintäpiste käyttää osoitepistettä tai karttaan napsautettua kohtaa. Kiinteistön muoto käyttää Highlight Layerin ääriviivaa, joten ominaisuus, joka kattaa kiinteistön osan, löytyy.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Etsintäpiste",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Omaisuuden muoto",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Käyttää kiinteistöjen ääriviivat Highlight Layer. Ominaisuudet, jotka koskevat vain raja on mukana. Jättää ne pois, asettaa pieni negatiivinen puskuri etäisyys, esimerkiksi -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Kiinteistön muoto tarvitsee Highlight Layerin. Laita se päälle ja osoita sitä tontillesi. Siihen asti tätä kerrosta tutkitaan pistein.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Kasva tai kutista omaisuuden muoto ennen hakua. Positiivinen etäisyys löytää myös ominaisuuksia lähellä kiinteistöä. Negatiivinen etäisyys kutistaa muotoa, joka jättää pois ominaisuuksia, jotka vain koskettavat sen rajoja. 0 = tarkka muoto.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Ei tuloksia Viesti",
@@ -103306,16 +103757,16 @@
           }
         },
         "fr": {
-          "file": "63150567ad38",
+          "file": "202a2d7e6bd0",
           "counts": {
             "esri": 113,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 986,
+            "machine": 994,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -103872,6 +104323,11 @@
               "t": "Sélectionnez un calque de fonction (généralement des paquets) pour demander. Le widget trouvera la fonction à l'emplacement de la recherche et affichera ses attributs dans l'en-tête.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ou utilisez une URL directe",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL du paramètre REST (p. ex., https://server/arcgis/rest/services/Name/MapServer/0). Alternative à la sélection des sources de données.",
@@ -104952,6 +105408,41 @@
               "t": "Élargir la zone de recherche autour du point. Utilisez pour trouver des caractéristiques proches (pas seulement l'intersection) de l'emplacement de recherche. 0 = requête ponctuelle.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Rechercher par",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Avec quoi ce calque est recherché. Le point de recherche utilise le point d'adresse ou l'endroit cliqué sur la carte. La forme de la propriété utilise le contour du calque Highlight, donc une fonctionnalité qui couvre n'importe quelle partie de la propriété est trouvée.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Point de recherche",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Forme de la propriété",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Utilise le contour de la propriété depuis le calque Highlight. Les caractéristiques qui touchent seulement la limite sont incluses. Pour les laisser dehors, définissez une petite distance tampon négative, par exemple -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "La forme de la propriété a besoin du calque Highlight. Allumez-le et pointez-le sur votre couche de propriété. D'ici là, ce calque est fouillé par point.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Développez ou rétrécissez la forme de la propriété avant de chercher. Une distance positive trouve également des caractéristiques à proximité de la propriété. Une distance négative rétrécit la forme, qui laisse les caractéristiques qui ne touchent que sa limite. 0 = la forme exacte.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "miles": {
               "t": "Miles",
@@ -108251,16 +108742,16 @@
           }
         },
         "he": {
-          "file": "38afcb4872e4",
+          "file": "05cba443c06b",
           "counts": {
             "esri": 116,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -108812,6 +109303,11 @@
               "t": "בחר שכבת תכונה (בעיקר חבילות) לשאילתה. widget ימצא את התכונה במיקום החיפוש ולהציג את התכונות שלה בראש.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "או להשתמש בכתובת URL ישירה",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "כתובת ה-URL של ה- RESTpoint (לדוגמה, TP/arcgis/rest/services/name/MapServer/0). אפשרות חלופית לבחירת מקור נתונים.",
@@ -109882,6 +110378,41 @@
               "t": "להרחיב את אזור החיפוש סביב הנקודה. השתמש במציאת תכונות ליד (לא רק ניתוק) מיקום החיפוש. 0=שאלה בלבד.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "חיפוש By",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "מה שכבה זו מחפשת. נקודת חיפוש משתמשת בנקודת הכתובת או הנקודה שלחיצה על המפה. צורת הנכס משתמשת בקווי המתאר של שכבת תאורה גבוהה, כך שתכונה מכסה כל חלק מהנכס נמצאת.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "נקודת חיפוש",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "צורת רכוש",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "השתמש את קווי המתאר של הנכס משכבת תאורה גבוהה. תכונות שנוגעות רק לגבול נכללות. כדי לעזוב אותם, להגדיר מרחק חיץ שלילי קטן, למשל 1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "צורת הנכס זקוקה לשכבת תאורה גבוהה. סובבו אותו ומצביעים על שכבת הרכוש שלכם. עד אז שכבה זו מחפשת נקודה.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "לגדול או לכווץ את צורת הנכס לפני החיפוש. מרחק חיובי מוצא גם תכונות ליד הנכס. מרחק שלילי מכווץ את הצורה, אשר משאיר תכונות כי רק לגעת הגבול שלה. 0 = הצורה המדויקת.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "לא הודעה תוצאות",
@@ -113166,16 +113697,16 @@
           }
         },
         "hr": {
-          "file": "3d1bec9761c8",
+          "file": "2124177ed66e",
           "counts": {
             "esri": 117,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 978,
+            "machine": 986,
             "stale": 0,
-            "missing": 11
+            "missing": 9
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -113727,6 +114258,11 @@
               "t": "Odaberite značajku sloj (tipično parcele) za upit. Grafički element će pronaći značajku na lokaciji pretraživanja i prikazati svoje atribute u zaglavlju.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ili koristiti izravni URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Izravni Sloj REST ishoda URL (npr. https://server/arcgis/rest/services/Name/MapServer/0).",
@@ -114787,6 +115323,41 @@
               "t": "Proširite područje pretraživanja oko točke. Koristite za pronalaženje značajki u blizini (ne samo presijecanje) lokacije pretraživanja. 0 = samo point-only upit.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Traži po",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Ono što ovaj sloj se traži s. Pretraga točka koristi adresu točka ili mjesto kliknuto na karti. Oblik nekretnine koristi obrise iz Highlighte Layer, tako da značajka koja pokriva bilo koji dio imovine je pronađen.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Pretraga",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Oblik nekretnine",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Koristi svojstvo obrise iz Highlight Layer. Značajke koje samo dodir granice su uključeni. Da bi ih izostavili, postavite malu negativnu pufer udaljenost, na primjer -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Oblik nekretnine treba Highlight Layer. Uključite ga i uperite ga u svoj sloj. Do tada ovaj sloj se pretražuje po točki.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Rastu ili smanjiti oblik imovine prije pretraživanja. Pozitivna udaljenost također pronalazi značajke u blizini imovine. Negativna udaljenost smanjuje oblik, koji izostavlja značajke koje samo dodiruju svoju granicu. 0 = točan oblik.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Nema rezultata poruke",
@@ -118071,16 +118642,16 @@
           }
         },
         "hu": {
-          "file": "3854f2da1111",
+          "file": "819c459b0045",
           "counts": {
             "esri": 119,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 979,
+            "machine": 987,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -118632,6 +119203,11 @@
               "t": "Válassza ki a funkció réteg (jellemzően parcellák) lekérdezés. A widget megtalálja a funkciót a keresési helyszínen, és megjeleníti attribútumait a fejlécben.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Vagy használja a közvetlen URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direkt funkció réteg REST végpont URL (pl. https: / / server / arcgis / rest / services / Name / MapServer / 0). Az adatforrás kiválasztásának alternatívája.",
@@ -119702,6 +120278,41 @@
               "t": "Terjesszék ki a keresést a pont körül. Használata a keresési hely közelében található (nem csak kereszteződés) funkciók megtalálásához. 0 = pont-csak kérdés.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Keresés",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "- Mi ez a réteg? Keresés pont használja a cím pont vagy a hely kattintott a térképen. Property forma használja a vázlatát a Kiemelt réteg, így egy funkció, amely kiterjed bármely részét az ingatlan található.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Keresési pont",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Tulajdoni forma",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "A kiemelt réteg tulajdonát használja. Jellemzők, amelyek csak érinteni a határ szerepelnek. Hogy kihagyjuk őket, állítsunk be egy kis negatív puffertávolságot, például -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "A tulajdoni formának szüksége van a kiemelt rétegre. Kapcsold be, és irányítsd a tulajdonodra. Addig is ezt a réteget pontról pontra átkutatják.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Növelje vagy zsugorítsa az ingatlan alakja keresése előtt. A pozitív távolság az ingatlan közelében található. A negatív távolság összezsugorítja az alakzatot, ami olyan funkciókat hagy ki, amelyek csak határait érintik. 0 = a pontos forma.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Nincs eredmény üzenet",
@@ -122981,16 +123592,16 @@
           }
         },
         "id": {
-          "file": "2f36c6ffbc46",
+          "file": "36a4d6cdd985",
           "counts": {
             "esri": 113,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 986,
+            "machine": 994,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -123547,6 +124158,11 @@
               "t": "Pilih sebuah lapis fitur (biasanya parsel) untuk diquery. Widget akan menemukan fitur di lokasi pencarian dan menampilkan atribut pada header.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Atau gunakan sebuah URL langsung",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "undo-type Alternatif untuk seleksi sumber data.",
@@ -124632,6 +125248,41 @@
               "t": "Perluas area pencarian sekitar titik. Gunakan untuk menemukan fitur di dekat (tidak hanya memotong) lokasi pencarian. 0 = point-only query.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Cari Oleh",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Apa lapisan ini dicari dengan. Titik pencarian menggunakan titik alamat atau titik yang diklik pada peta. Bentuk properti memakai garis luar dari Lapisan Penandaan, sehingga fitur yang melingkupi bagian apapun dari properti yang ditemukan.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Titik pencarian",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Bentuk properti",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Menggunakan garis luar properti dari Lapisan Penandaan. Fitur yang hanya menyentuh batas termasuk. Untuk meninggalkan mereka, mengatur jarak buffer negatif kecil, misalnya -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Bentuk properti membutuhkan Lapisan Penandaan. Nyalakan dan arahkan ke lapisan propertimu. Sampai saat itu lapisan ini dicari oleh titik.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Tumbuh atau menyusut bentuk properti sebelum mencari. Sebuah jarak positif juga menemukan fitur dekat properti. Sebuah jarak negatif menyusut bentuk, yang meninggalkan fitur yang hanya menyentuh batasnya. 0 = bentuk yang tepat.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Tak Ada Pesan Hasil",
@@ -127926,16 +128577,16 @@
           }
         },
         "it": {
-          "file": "a17edbdbb5cd",
+          "file": "339ba678212f",
           "counts": {
             "esri": 116,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -128487,6 +129138,11 @@
               "t": "Selezionare uno strato di funzionalità (tipicamente pacchi) per query. Il widget troverà la funzione nella posizione di ricerca e visualizzerà i suoi attributi nell'intestazione.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Oppure utilizzare un URL diretto",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL punto finale REST (ad esempio, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa alla selezione della sorgente dati.",
@@ -129557,6 +130213,41 @@
               "t": "Espandere l'area di ricerca intorno al punto. Utilizzare per trovare caratteristiche vicino (non solo intersecting) la posizione di ricerca. 0 = query solo punto.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Ricerca per",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Con cosa si cerca questo strato. Il punto di ricerca utilizza il punto di indirizzo o il punto cliccato sulla mappa. La forma della proprietà utilizza il profilo del livello Highlight, quindi si trova una caratteristica che copre qualsiasi parte della proprietà.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Punto di ricerca",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Forma della proprietà",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Utilizza il profilo della proprietà dal livello Highlight. Caratteristiche che toccano solo il confine sono incluse. Per lasciarli fuori, impostare una piccola distanza buffer negativa, per esempio -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "La forma della proprietà ha bisogno del livello Highlight. Accendere e puntarlo sul vostro strato di proprietà. Fino ad allora questo strato viene cercato per punto.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Crescere o ridurre la forma della proprietà prima di cercare. Una distanza positiva trova anche caratteristiche vicino alla proprietà. Una distanza negativa riduce la forma, che lascia fuori caratteristiche che toccano solo il confine. 0 = la forma esatta.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Nessun messaggio di risultati",
@@ -132841,16 +133532,16 @@
           }
         },
         "ja": {
-          "file": "aeac2407937e",
+          "file": "9241daec0458",
           "counts": {
             "esri": 118,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -133402,6 +134093,11 @@
               "t": "クエリにフィーチャーレイヤー(典型的に小包)を選択します。 ウィジェットは検索場所にある機能を見つけ、ヘッダ内の属性を表示します。",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "または直接URLを使用する",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "ダイレクト機能レイヤーRESTエンドポイントURL(https://server/arcgis/rest/services/Name/MapServer/0) データソース選択の代替。",
@@ -134472,6 +135168,41 @@
               "t": "ポイント周辺の検索エリアを拡大。 検索場所の近傍(交差するだけではありません)の機能を見つけるために使用します。 0 = ポイントのみのクエリ。",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "で検索",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "このレイヤーが検索されているもの 検索ポイントは、マップ上でクリックしたアドレスポイントまたはスポットを使用します。 プロパティ形状は、Highlightレイヤーからアウトラインを使用するので、プロパティの任意の部分をカバーする機能が発見されます。",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "検索ポイント",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "特性の形",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Highlightレイヤーからプロパティの輪郭を使用します。 境界線に触れるだけの特徴は含まれています。 それらを残すには、-1 などの小さな負のバッファ距離を設定します。",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "プロパティ形状は、ハイライトレイヤーを必要とします。 それをオンにし、あなたの特性の層でそれを置きます。 このレイヤーがポイントで検索されるまで。",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "検索する前に、プロパティの形状を成長または縮小します。 宿泊施設は、宿泊施設から数メートル離れたところにあります。 負の距離は形状を縮小し、境界線に触れるだけの特徴を残します。 0 = 正確な形状。",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "結果メッセージなし",
@@ -137756,16 +138487,16 @@
           }
         },
         "ko": {
-          "file": "6e5d636bdd2f",
+          "file": "ad11b95b31cb",
           "counts": {
             "esri": 118,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -138317,6 +139048,11 @@
               "t": "기능 레이어 선택 (일반 소포) 쿼리에. 위젯은 검색 위치에 기능을 찾을 수 있으며 헤더의 속성을 표시합니다.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "또는 직접 URL을 사용",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "직접 기능 레이어 REST 엔드포인트 URL (예: https://server/arcgis/rest/services/Name/MapServer/0). 데이터 소스 선택에 대한 대안.",
@@ -139387,6 +140123,41 @@
               "t": "지점 주변의 검색 영역을 확장합니다. 가까운 기능을 찾는 데 사용 (단일 간호) 검색 위치. 0 = 포인트만 쿼리.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "관련 기사",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "이 층은 검색됩니다. 검색 포인트는 주소를 사용하거나 지도에서 클릭 한 자리. 속성 모양은 Highlight 층에서 개요를 사용하므로 속성의 일부가 발견 된 기능을 사용합니다.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "관련 상품",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "재산 모양",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Highlight Layer의 속성 개요를 사용합니다. 경계를 만 터치하는 특징은 포함되어 있습니다. 그(것)들을 떠나기 위하여, 작은 부정적인 완충기 거리, 예를 들면 -1를 놓으십시오.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "재산 모양은 하이라이트 층을 필요로 합니다. 해당 이용 후기에 달린 코멘트가 없습니다. 그런 다음이 층은 포인트로 검색됩니다.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "검색하기 전에 속성 모양을 성장하거나 축소합니다. 이 숙박 시설은 Gemischter Schlafsaal mit 8 Betten, Gemischter Schlafsaal mit 8 Betten, Gemischter Schlafsaal mit 8 Betten, Gemischter Schlafsaal mit 8 Betten으로 구성되어 있습니다. 부정적인 거리는 모양을 수축합니다, 이는 그것의 경계를 만 접촉하는 특징을 나타낸다. 0 = 정확한 모양.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "결과 없음",
@@ -142671,16 +143442,16 @@
           }
         },
         "lt": {
-          "file": "532459569c27",
+          "file": "d3d5fb672083",
           "counts": {
             "esri": 115,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 979,
+            "machine": 987,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -143232,6 +144003,11 @@
               "t": "Pasirinkite funkcijų sluoksnį (paprastai sklypai) užklausai. Elementas ras funkciją paieškos vietoje ir savo atributus rodys antraštėje.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Arba naudoti tiesioginį URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Tiesioginių savybių sluoksnio REST vertinamosios baigties URL (pvz., https: / / server / arcgis / rest / services / Name / MapServer / 0). Alternatyvus duomenų šaltinio pasirinkimui.",
@@ -144302,6 +145078,41 @@
               "t": "Išplėsti paieškos vietą aplink tašką. Naudokite ieškant funkcijų šalia paieškos vietos (ne tik susikertančios). 0 = tik point-only užklausa.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Ieškoti pagal",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Ką šis sluoksnis ieško. Paieškos vieta naudoja adreso punktą arba vietą, nuspaustą žemėlapyje. Savybės forma naudoja kontūrus iš Highlight Layer, todėl funkcija, kuri apima bet kokią turto dalis yra rasta.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Paieškos vieta",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Savybės forma",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Naudoja nuosavybės kontūrus iš Aukštojo sluoksnio. Įtraukti tik ribą liečiantys požymiai. Naikinti juos, nustatyti nedidelį neigiamą buferinį atstumą, pavyzdžiui -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Savybės formai reikia Highlight Layer. Įjunkite ir nukreipkite jį į savo turto sluoksnį. Ligi tol šis sluoksnis apieškotas tašku.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Grow arba sumažinti nuosavybės formą prieš paiešką. Teigiamas atstumas taip pat randa funkcijų šalia turto. Neigiamas atstumas traukia formą, kuri palieka funkcijų, kurios paliečia tik jos ribą. 0 = tiksli forma.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Nėra rezultatų pranešimo",
@@ -147581,16 +148392,16 @@
           }
         },
         "lv": {
-          "file": "a5080c743e1b",
+          "file": "21226359a6a7",
           "counts": {
             "esri": 112,
             "esri-check": 13,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 975,
+            "machine": 983,
             "stale": 0,
-            "missing": 12
+            "missing": 10
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -148142,6 +148953,11 @@
               "t": "Izvēlieties funkciju slāni (parasti pakas) vaicājumam. Sīkrīks atradīs funkciju meklēšanas vietā un parādīs tās atribūtus galvenē.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Vai izmantot tiešu URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Tiešā raksturlieluma slāņa REST beigu punkta URL (piemēram, https://server/arcgis/rest/services/Name/MapServer/0). Alternatīva datu avotu izvēlei.",
@@ -149212,6 +150028,41 @@
               "t": "Izvērst meklēšanas apgabalu ap punktu. Izmantot, lai atrastu funkcijas netālu (ne tikai krustojot) meklēšanas vietu. 0 = tikai punktu vaicājums.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Meklēt pēc",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Ko šis slānis tiek meklēts. Meklēšanas punkts izmanto adreses punktu vai vietas noklikšķinot uz kartes. Īpašības forma izmanto kontūru no Izcelšanas slānis, tāpēc ir atrasta funkcija, kas aptver jebkuru īpašuma daļu.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Meklēšanas punkts",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Īpašības forma",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Izmanto izcelšanas slāņa īpašību kontūru. Iekļautas funkcijas, kas tikai pieskaras robežai. Lai atstātu tās ārpusē, noteikt nelielu negatīvu bufera attālumu, piemēram, -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Īpašības forma nepieciešama Izcelšanas slānis. Ieslēdz to un tēmē uz savu īpašuma slāni. Līdz tam šis slānis tiek pārmeklēts pa punktiem.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Palielināt vai saraut īpašības formu pirms meklēšanas. Pozitīvs attālums atrod arī iezīmes pie īpašuma. Negatīvais attālums sarauj formu, kas izlaiž iezīmes, kas tikai skar tās robežu. 0 = precīza forma.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Nav rezultātu ziņojuma",
@@ -152471,16 +153322,16 @@
           }
         },
         "no": {
-          "file": "1e50294d8a72",
+          "file": "f4c4da4607be",
           "counts": {
             "esri": 116,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 983,
+            "machine": 991,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -153037,6 +153888,11 @@
               "t": "Velg et funksjonslag (vanligvis pakker) for å spørre. Skjermelementet finner funksjonen på søkeplasseringen og viser attributtene i overskriften.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Eller bruk en direkte URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST sluttpunkt URL (f.eks. https://server/arcgis/rest/services/Name/MapServer/0). Alternativt til datakildevalg.",
@@ -154117,6 +154973,41 @@
               "t": "Utvid søkeområdet rundt punktet. Bruk for å finne funksjoner i nærheten (ikke bare krysse) søkestedet. 0 = punktbeskyttet spørring.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Søk etter",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Hva dette laget er søkt med. Søkepunkt bruker adressepunktet eller punktet som klikkes på kartet. Eiendomsform bruker omrisset fra Høydelaget, så en funksjon som dekker alle deler av egenskapen er funnet.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Søkepunkt",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Eiendomsform",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Bruker egenskapsoversikten fra Høydelaget. Funksjoner som bare berører grensen er inkludert. For å forlate dem ute, angi en liten negativ bufferavstand, for eksempel -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Eiendomsform trenger høylyslaget. Slå den på og pek den på eiendomslaget ditt. Inntil da søkes dette laget etter punkt.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Voks eller krymp egenskapsformen før du søker. En positiv avstand finner også funksjoner i nærheten av eiendommen. En negativ avstand krymper formen, som etterlater funksjoner som bare berører grensen. 0 = nøyaktig form.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "miles": {
               "t": "Miles",
@@ -157401,16 +158292,16 @@
           }
         },
         "nl": {
-          "file": "a4d69f07d74a",
+          "file": "8ce6102ba356",
           "counts": {
             "esri": 114,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 982,
+            "machine": 990,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -157962,6 +158853,11 @@
               "t": "Selecteer een feature laag (typisch pakketten) om te zoeken. Het widget zal de functie vinden op de zoeklocatie en de attributen tonen in de header.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Of gebruik een directe URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (bv. https://server/arcgis/rest/services/Name/MapServer/0). Alternatief voor gegevensbronselectie.",
@@ -159047,6 +159943,41 @@
               "t": "Breid het zoekgebied rond het punt uit. Gebruik voor het vinden van functies in de buurt (niet alleen kruisen) de zoeklocatie. 0 = punt-only query.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Zoeken op",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Waar deze laag mee wordt doorzocht. Zoekpunt gebruikt het adrespunt of de plek geklikt op de kaart. Property vorm maakt gebruik van de omtrek van de Highlight Layer, dus een functie die betrekking heeft op elk deel van de woning wordt gevonden.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Zoekpunt",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Eigenschapsvorm",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Gebruikt de eigenschap-omtrek van de markeerlaag. Kenmerken die alleen de grens raken zijn inbegrepen. Om ze weg te laten, stel je een kleine negatieve bufferafstand in, bijvoorbeeld -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Eigenschapsvorm heeft de Highlight Layer nodig. Zet het aan en richt het op je eigendomslaag. Tot dan wordt deze laag doorzocht.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Groei of verklein de eigendomsvorm voordat u gaat zoeken. Een positieve afstand vindt ook functies in de buurt van de woning. Een negatieve afstand krimpt de vorm, waardoor functies die alleen de grens raken uit het oog verloren. 0 = de exacte vorm.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Geen resultaatbericht",
@@ -162326,16 +163257,16 @@
           }
         },
         "pl": {
-          "file": "69341d794aaa",
+          "file": "8fb8dcaec6c4",
           "counts": {
             "esri": 115,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 981,
+            "machine": 989,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -162892,6 +163823,11 @@
               "t": "Wybierz warstwę funkcji (zazwyczaj paczki) do zapytania. Widget znajdzie funkcję w lokalizacji wyszukiwania i wyświetli swoje atrybuty w nagłówku.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Lub użyj bezpośredniego adresu URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Bezpośredni punkt końcowy warstw REST (np. https: / / server / arcgis / rest / services / Name / MapServer / 0). Alternatywa dla wyboru źródła danych.",
@@ -163962,6 +164898,41 @@
               "t": "Rozszerz obszar poszukiwań wokół punktu. Użyj do znalezienia funkcji w pobliżu (nie tylko przecinając) lokalizacji wyszukiwania. 0 = point- only query.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Wyszukiwanie",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Czym ta warstwa jest przeszukiwana. Punkt wyszukiwania używa punktu adresu lub miejsca klikniętego na mapie. Kształt własności wykorzystuje kontur z warstwy podświetlanej, więc znajduje się funkcja, która obejmuje dowolną część właściwości.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Punkt wyszukiwania",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Kształt własności",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Wykorzystuje kontur właściwości z warstwy podświetlanej. Cechy, które dotykają tylko granicy są zawarte. Aby je pominąć, ustaw małą ujemną odległość bufora, na przykład -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Kształt własności potrzebuje warstwy podświetlanej. Włącz go i celuj w warstwę własności. Do tego czasu ta warstwa jest przeszukiwana przez punkt.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Rosnąć lub kurczyć kształt nieruchomości przed wyszukiwaniem. Pozytywna odległość znajduje również funkcje w pobliżu nieruchomości. Negatywna odległość kurczy kształt, który pomija cechy, które dotykają tylko jego granic. 0 = dokładny kształt.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Brak wiadomości o wynikach",
@@ -167246,16 +168217,16 @@
           }
         },
         "pt-br": {
-          "file": "e55e1c4e5391",
+          "file": "98836657e7b0",
           "counts": {
             "esri": 116,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 983,
+            "machine": 991,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -167807,6 +168778,11 @@
               "t": "Selecione uma camada de recursos (tipicamente pacotes) para consultar. O widget encontrará o recurso no local de busca e mostrará seus atributos no cabeçalho.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ou usar um URL direto",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL do terminal REST de Característica Direta (por exemplo, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa à seleção de fontes de dados.",
@@ -168892,6 +169868,41 @@
               "t": "Expanda a área de busca ao redor do ponto. Use para encontrar características próximas (não apenas intersecção) do local de busca. 0 = apenas perguntas pontuais.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Procure por",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Com o que esta camada é revistada. O ponto de busca usa o ponto de endereço ou o ponto clicado no mapa. A forma da propriedade usa o contorno da Camada de Destaque, então uma característica que cobre qualquer parte da propriedade é encontrada.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Ponto de busca",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Forma de propriedade",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Usa o esboço da propriedade da Camada de Destaque. Características que só tocam o limite estão incluídas. Para deixá-los de fora, defina uma pequena distância-tampão negativa, por exemplo -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "A forma da propriedade precisa da Camada de Destaque. Ligue e aponte para a sua camada de propriedade. Até lá esta camada é revistada por ponto.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Crescer ou diminuir a forma da propriedade antes de procurar. Uma distância positiva também encontra características perto da propriedade. Uma distância negativa encolhe a forma, o que deixa de fora características que só tocam seu limite. 0 = a forma exata.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Mensagem sem resultados",
@@ -172176,16 +173187,16 @@
           }
         },
         "pt-pt": {
-          "file": "c0fd0cd1bd57",
+          "file": "6a40de84ecd8",
           "counts": {
             "esri": 111,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 982,
+            "machine": 990,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -172737,6 +173748,11 @@
               "t": "Selecione uma camada de recursos (tipicamente pacotes) para pesquisar. O widget irá encontrar o recurso no local de pesquisa e mostrar seus atributos no cabeçalho.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ou use um URL direto",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL de Endpoint REST de Característica Direta (por exemplo, https://server/arcgis/rest/services/Name/MapServer/0). Alternativa à seleção da fonte de dados.",
@@ -173817,6 +174833,41 @@
               "t": "Expanda a área de busca em torno do ponto. Use para encontrar recursos perto (não apenas intersecção) do local de pesquisa. 0 = consulta apenas com pontos.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Procurar por",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Com o que esta camada é pesquisada. O ponto de pesquisa usa o ponto de endereço ou o ponto clicado no mapa. A forma da propriedade usa o contorno da Camada de Realce, então uma característica que cobre qualquer parte da propriedade é encontrada.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Ponto de pesquisa",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Forma de propriedade",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Usa o contorno da propriedade da Camada de Realce. Características que só tocam o limite estão incluídas. Para deixá-los de fora, defina uma pequena distância de buffer negativa, por exemplo -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "A forma da propriedade precisa da Camada de Realce. Liga-o e aponta-o para a tua camada de propriedade. Até então, esta camada é pesquisada por ponto.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Crescer ou encolher a forma da propriedade antes de pesquisar. Uma distância positiva também encontra características perto da propriedade. Uma distância negativa encolhe a forma, o que deixa de fora características que só tocam seu limite. 0 = a forma exata.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Sem mensagem de resultados",
@@ -177101,16 +178152,16 @@
           }
         },
         "ro": {
-          "file": "b01b212834a3",
+          "file": "9dd64d97fa32",
           "counts": {
             "esri": 115,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 982,
+            "machine": 990,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -177662,6 +178713,11 @@
               "t": "Alegeți un strat de caracteristici (de obicei parcele) pentru interogare. Widget-ul va găsi funcția la locația de căutare și afișa atributele sale în antet.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Sau utilizați un URL direct",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL-ul de evaluare directă a caracteristicilor layerului REST (de exemplu, https://server/arcgis/rest/services/Name/MapServer/0). Alternativă la selectarea sursei de date.",
@@ -178732,6 +179788,41 @@
               "t": "Extinde zona de căutare în jurul punctului. Utilizați pentru a găsi caracteristici aproape (nu doar intersectarea) locația de căutare. 0 = cerere unică.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Caută după",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Cu ce este cercetat acest strat. Punctul de căutare utilizează punctul de adresare sau locul click pe hartă. Forma proprietatii foloseste conturul de la Highlight Layer, asa ca se gaseste o caracteristica care acopera orice parte a proprietatii.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Punct de căutare",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Forma proprietății",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Folosește conturul proprietății din Highlight Layer. Caracteristicile care ating doar limita sunt incluse. Pentru a le lăsa deoparte, setați o mică distanță tampon negativă, de exemplu -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Forma de proprietate are nevoie de Highlight Layer. Porneşte-l şi îndreaptă-l spre suprafaţa proprietăţii tale. Până atunci, acest strat este cercetat în funcţie de punct.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Cresteti sau micsorati forma proprietatii inainte de a cauta. O distanță pozitivă găsește, de asemenea, caracteristici în apropierea proprietății. O distanţă negativă micşorează forma, care lasă afară caracteristici care ating doar limita. 0 = forma exactă.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Mesaj fără rezultate",
@@ -182026,16 +183117,16 @@
           }
         },
         "ru": {
-          "file": "08a253684ce1",
+          "file": "31f4abc08747",
           "counts": {
             "esri": 112,
             "esri-check": 13,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 979,
+            "machine": 987,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -182587,6 +183678,11 @@
               "t": "Выберите слой функций (обычно посылки) для запроса. Виджет найдет функцию в месте поиска и отобразит ее атрибуты в заголовке.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Используйте прямой URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL конечной точки REST (например, https://server/arcgis/rest/services/Name/MapServer/0). Альтернатива выбору источника данных.",
@@ -183657,6 +184753,41 @@
               "t": "Расширьте область поиска вокруг точки. Используйте для поиска функций рядом (а не только пересекающих) местоположение поиска. 0 = только точечный запрос.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Поиск по",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "С чем этот слой ищется. Точка поиска использует точку адреса или точку, нажатую на карте. Форма собственности использует очертания из уровня выделения, поэтому найдена функция, которая охватывает любую часть собственности.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Поисковая точка",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Форма собственности",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Использует контур собственности с уровня освещения. Особенности, которые касаются только границы. Чтобы исключить их, установите небольшое отрицательное буферное расстояние, например -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Форма собственности требует высокого уровня. Включите его и направьте на свой имущественный слой. До тех пор этот слой ищется по точкам.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Выращивайте или уменьшайте форму собственности перед поиском. Положительная дистанция также находит признаки рядом с недвижимостью. Отрицательное расстояние сжимает форму, которая оставляет черты, которые касаются только ее границы. 0 = точная форма.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Нет результатов сообщения",
@@ -186936,16 +188067,16 @@
           }
         },
         "sk": {
-          "file": "7adac6607e18",
+          "file": "58d09f3a5b56",
           "counts": {
             "esri": 113,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 976,
+            "machine": 984,
             "stale": 0,
-            "missing": 12
+            "missing": 10
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -187497,6 +188628,11 @@
               "t": "Vyberte vrstvu funkcie (zvyčajne balíky) pre otázku. Widget nájde funkciu na mieste vyhľadávania a zobrazí svoje atribúty v hlavičke.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Alebo použite priamu URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST koncový ukazovateľ URL (napr. https://server/arcgis/rest/services/Name/MapServer/0). Alternatívne k výberu zdroja údajov.",
@@ -188567,6 +189703,41 @@
               "t": "Rozšírte oblasť vyhľadávania okolo bodu. Použitie pre nájdenie funkcií v blízkosti (nielen pretína) miesto vyhľadávania. 0 = iba bod.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Hľadať podľa",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "S čím je táto vrstva prehľadávaná. Vyhľadávací bod používa bod adresy alebo bod kliknutý na mapu. Tvar nehnuteľnosti používa obrys z Highlight Layer, takže vlastnosť, ktorá pokrýva akúkoľvek časť nehnuteľnosti je nájdená.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Bod hľadania",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Tvar nehnuteľnosti",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Používa obrys vlastnosti z Highlight Layer. Vlastnosti, ktoré sa dotýkajú len hranice sú zahrnuté. Aby sme ich vynechali, nastavte malú zápornú vzdialenosť napríklad -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Tvar nehnuteľnosti potrebuje Highlight Layer. Zapnite ho a namierte ho na vašu vrstvu. Dovtedy sa táto vrstva prehľadáva podľa bodu.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Pestovať alebo zmenšiť tvar nehnuteľnosti pred hľadaním. Pozitívny vzdialenosť tiež nájde funkcie v blízkosti nehnuteľnosti. Negatívna vzdialenosť zmenšuje tvar, ktorý vynecháva prvky, ktoré sa dotýkajú len jeho hranice. 0 = presný tvar.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Žiadna správa o výsledkoch",
@@ -191831,16 +193002,16 @@
           }
         },
         "sl": {
-          "file": "f96089b9f7a9",
+          "file": "4f53678b25ca",
           "counts": {
             "esri": 122,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 976,
+            "machine": 984,
             "stale": 0,
-            "missing": 12
+            "missing": 10
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -192397,6 +193568,11 @@
               "t": "Izberite plast funkcije (običajno parcele) za poizvedbo. Gradnik bo našel funkcijo na lokaciji iskanja in prikazal svoje atribute v glavi.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ali pa uporabite neposreden URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "URL neposredne plasti REST (npr. https://server/arcgis/rest/services/name/MapServer/0). Alternativna izbira virov podatkov.",
@@ -193467,6 +194643,41 @@
               "t": "Razširi iskalno območje okoli točke. Uporabite za iskanje funkcij v bližini (ne le seciranje) iskalne lokacije. 0 = poizvedba samo za točko.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Išči po",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "S čim se ta plast preiskuje. Iskalna točka uporablja naslovno točko ali točko klika na zemljevidu. Nepremičninska oblika uporablja obris iz poudarka Layer, tako da se najde značilnost, ki pokriva kateri koli del nepremičnine.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Iskalna točka",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Oblika nepremičnine",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Uporabi obris lastnosti iz okvirja poudarjanja. Vključene so lastnosti, ki se dotaknejo le meje. Če jih želite izpustiti, določite majhno negativno razdaljo odbojnika, na primer -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Oblika nepremičnine potrebuje poudarkovno plast. Prižgite ga in ga usmerite na vašo nepremičninsko plast. Do takrat se ta plast preiskuje po točki.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Odrasti ali skrči obliko nepremičnine pred iskanjem. Pozitivna razdalja najde tudi značilnosti v bližini nepremičnine. Negativna razdalja skrči obliko, ki pa opušča značilnosti, ki se dotaknejo le njene meje. 0 = natančna oblika.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Ni sporočila o rezultatih",
@@ -196726,16 +197937,16 @@
           }
         },
         "sr": {
-          "file": "4f6ac320132e",
+          "file": "2fa46b74ecaa",
           "counts": {
             "esri": 118,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 982,
+            "machine": 990,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -197292,6 +198503,11 @@
               "t": "Odaberite sloj mogućnosti (tipično parcele) za upit. Vidžet će pronaći značajku na lokaciji pretraživanja i prikazati njene atribute u zaglavlju.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Ili koristi direktan URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST cometer URL (нпр., https://server/arcgis/rest/services/Name/MapServer/0). алтернативно за избор извора података.",
@@ -198362,6 +199578,41 @@
               "t": "Proširi područje pretrage oko tačke. Koristi se za pronalaženje osobina u blizini (ne samo presijecanja) lokacije pretrage. 0 = samo tačka upit.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Traži po",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Sa čime se ovaj sloj pretražuje. Pretraga koristi tačku adrese ili mesto kliknuto na karti. Oblik imovine koristi obrise iz sloja za isticanje, tako da se nalazi osobina koja pokriva bilo koji deo imovine.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Pretraga",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Imovina",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Koristi ocrtavanje imovine iz sloja za isticanje. Karakteristike koje samo dodiruju granicu su uključene. Da bi ih izostavili, postavite malu negativnu rastojanje od bafera, na primer -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Obliku imovine je potreban sloj isticanja, ukljuèite ga i uperite ga u svoj sloj.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Pozitivna razdaljina takoðe nalazi osobine u blizini objekta. Negativna razdaljina smanjuje oblik, koji ostavlja osobine koje samo dodiruju njegovu granicu. 0 = tačan oblik.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Bez rezultata poruka",
@@ -201651,16 +202902,16 @@
           }
         },
         "sv": {
-          "file": "dbeb23614916",
+          "file": "202d5d855f89",
           "counts": {
             "esri": 113,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 985,
+            "machine": 993,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -202217,6 +203468,11 @@
               "t": "Välj ett funktionsskikt (typiskt paket) för att fråga. Widgeten hittar funktionen på sökplatsen och visar dess attribut i rubriken.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Använd en direkt URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Direct Feature Layer REST endpoint URL (t.ex. https://server/arcgis/rest/services/Name/MapServer/0). Alternativ till datakälla val.",
@@ -203297,6 +204553,41 @@
               "t": "Utöka sökområdet runt punkten. Använd för att hitta funktioner nära (inte bara intersecting) sökplatsen. 0 = endast poängfråga.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Sök efter",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Vad detta lager söker med. Sökpunkten använder adresspunkten eller platsen som klickas på kartan. Fastighetsform använder konturen från Highlight Layer, så en funktion som täcker någon del av fastigheten finns.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Sökpunkt",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Fastighetsform",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Använder fastigheten skiss från Highlight Layer. Funktioner som bara rör gränsen ingår. För att lämna ut dem, ange en liten negativ buffertavstånd, till exempel -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Fastighetsform behöver Highlight Layer. Slå på den och peka på det på ditt fastighetsskikt. Fram till dess är detta lager sökt efter punkt.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Växa eller krympa fastighetsformen innan du söker. Ett positivt avstånd hittar också funktioner nära fastigheten. Ett negativt avstånd krymper formen, som lämnar ut funktioner som bara rör gränsen. 0 = exakt form.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Inga resultatmeddelanden",
@@ -206591,16 +207882,16 @@
           }
         },
         "th": {
-          "file": "0e914e1acaa6",
+          "file": "d1ef2359113d",
           "counts": {
             "esri": 114,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -207152,6 +208443,11 @@
               "t": "เลือกเลเยอร์ของคุณสมบัติ (จดหมายธรรมดา) ที่จะสอบถาม วิดเจ็ตจะค้นหาคุณสมบัติในตําแหน่งการค้นหา และแสดงคุณลักษณะของมันในส่วนหัว",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "หรือใช้ที่อยู่ URL โดยตรง",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "เพิ่มเลเยอร์ใหม่ ตัวเลือกสําหรับการเลือกแหล่งข้อมูล",
@@ -208222,6 +209518,41 @@
               "t": "ขยายพื้นที่การค้นหารอบๆ จุด ใช้สําหรับค้นหาคุณสมบัติใกล้เคียง (ไม่เพียงแค่ตัด) ตําแหน่งการค้นหา 0 =แค่คําถามเดียว",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "ค้นหาโดย",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "การค้นหาในเลเยอร์นี้ การค้นหาโดยใช้ตําแหน่งที่อยู่ หรือจุดคลิกบนแผนที่ รูป ทรง ของ คุณสมบัติ จะ ใช้ โครง สร้าง จาก ส่วน ที่ ทํา ให้ มี การ เน้น ดัง นั้น จึง มี คุณสมบัติ ที่ ครอบ คลุม พื้น ที่ ส่วน ใด ส่วน หนึ่ง.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "ค้นหาจุด",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "คุณสมบัติ",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "ใช้กรอบพื้นที่จากแถบเน้น ลักษณะเฉพาะที่สัมผัสขอบเขตจะรวม เพื่อ จะ ปล่อย พวก เขา ไว้ ให้ อยู่ ห่าง ๆ โดย ตั้ง ระยะ ห่าง ที่ ไม่ ได้ รับ ความ เสีย หาย เล็ก น้อย ตัว อย่าง เช่น -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "ลักษณะคุณสมบัติต้องการเลเยอร์ที่เน้น เปิดแล้วชี้ไปที่ชั้นทรัพย์สินของคุณ จนกว่าจะมีการค้นหาเลเยอร์นี้โดยจุด",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "เติบโต หรือ ลด รูป แบบ ทรัพย์ สิน ก่อน จะ ค้น หา. นอก จาก นี้ ยัง พบ ลักษณะ เด่น ที่ อยู่ ใกล้ ที่ ดิน ด้วย. ระยะ ทาง ใน ทาง ลบ ทํา ให้ รูป ร่าง หด ตัว ซึ่ง ออก มา มี ลักษณะ เฉพาะ ที่ สัมผัส แค่ ขอบ เขต เท่า นั้น. 0 =รูปร่างที่แน่นอน",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "ไม่มีจดหมายที่มีผล",
@@ -211506,16 +212837,16 @@
           }
         },
         "tr": {
-          "file": "ecee6a788752",
+          "file": "1257788e0281",
           "counts": {
             "esri": 113,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 982,
+            "machine": 990,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -212067,6 +213398,11 @@
               "t": "Sorgu için bir özellik katmanı (tipik olarak parcels) seçin. Widget, arama pozisyonundaki özelliği bulacak ve başlıktaki özelliklerini gösterecektir.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Veya doğrudan bir URL kullanın",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Doğrudan Özel Katman REST endpoint URL (e.g., https://server/arcgis/rest/services/Name/Map/Server0). Veri kaynak seçimi için alternatif.",
@@ -213142,6 +214478,41 @@
               "t": "Aradaki arama alanını genişletin. Yakın özellikleri bulmak için kullanın (sadece gizli değil) arama yeri. 0 = nokta sadece sorgu.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Search By Tarafından",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Bu tabaka ne ile araştırılır. Arama noktası, adres noktasını veya haritada tıklama noktası kullanır. Emlak şekli Yüksek Işık Katmanından satırları kullanır, bu yüzden mülkün herhangi bir bölümünü kapsayan bir özellik bulunur.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Arama noktası",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Emlak şekli",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Highlight Katmanı'ndan mülk taslağını kullanın. Sınıra dokunan özellikler dahil edilir. Onları dışarıda bırakmak için, örneğin küçük bir negatif tampon mesafe ayarlamak -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Emlak şekli Yüksek Işık Katmanına ihtiyaç duyar. Turn it on and point it at your property katmanı. O zamana kadar bu tabaka nokta tarafından aranır.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Satın almadan önce mülk şeklini büyüt veya daraltın. Olumlu bir mesafe de mülkün yakınında özellikler bulur. Olumsuz bir mesafe şekli azaltır, bu sadece sınırına dokunan özellikleri bırakır. 0 = tam şekil.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Sonuçlar Mesaj yok",
@@ -216431,16 +217802,16 @@
           }
         },
         "zh-cn": {
-          "file": "da4f8a5e97e1",
+          "file": "aeb4850ab0b2",
           "counts": {
             "esri": 120,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -216992,6 +218363,11 @@
               "t": "选择要查询的特征层(典型的包裹)。 部件将在搜索位置找到该特性,并在标题中显示其属性 。",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "或者使用直接的 URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "直接地物层 REST 端点 URL(如 https://server/arcgis/rest/ services/Name/MapServer/0). 数据源选择的替代办法。",
@@ -218062,6 +219438,41 @@
               "t": "扩展周围的搜索区域 。 用于在搜索位置附近查找特征( 不仅仅是交叉) 。 0=只点查询.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "搜索对象",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "这层是用什么搜索的 。 搜索点使用地址点或在地图上点击的点. 属性形状使用从高亮地层取来的轮廓,因此找到一个覆盖属性任何部分的特征.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "搜索点",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "属性形状",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "使用来自高亮层的属性大纲 。 包含仅触摸边界的特征 。 将它们抛出,设置一个小的负缓冲距离,例如 -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "属性形状需要突出图层 。 打开并指向你的地盘 在此之前,这个层会按点进行搜索.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "搜索前要增长或缩小属性形状 。 正面距离也发现地产附近的地貌. 负相相会收缩外形,从而留下仅能触摸其边界的特征. 0=确切形状.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "无结果消息",
@@ -221346,16 +222757,16 @@
           }
         },
         "uk": {
-          "file": "7a69d5a7fc12",
+          "file": "5763ec1bc47b",
           "counts": {
             "esri": 119,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 979,
+            "machine": 987,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -221907,6 +223318,11 @@
               "t": "Виберіть шар функції (типово посилки) для запиту. Віджет знайде функцію в місці пошуку і відображає його атрибути в заголовку.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Або скористайтеся прямим URL",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Пряма особливість Шар REST endpoint URL (наприклад, https://server/arcgis/rest/services/Name/MapServer/0). Альтернатива вибору джерела даних.",
@@ -222977,6 +224393,41 @@
               "t": "Розгорніть область пошуку навколо точки. Використовуйте для пошуку функцій поблизу (не тільки міжсекція) розташування пошуку. 0 = точне запиту.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Пошук по",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Який цей шар розкривається. пункт пошуку використовує адресну точку або пляму, натискану на карті. Форма власності використовує контур від Highlight Layer, тому функція, яка охоплює будь-яку частину майна.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Пошук точки",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Форма власності",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Використовує об'єкт нерухомості від Highlight Layer. Особливості, що тільки доторкнутися до кордону, включені. Щоб залишити їх, встановіть невелику негативну відстань буфера, наприклад -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Форма власності потребує висотного шару. Поверніть його і поставте на свій шар нерухомості. До тих пір, поки цей шар знаходиться в місці.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Вирощування або усадка форми власності перед пошуком. Відповідна відстань також знаходить гостей поблизу готелю. Негативна відстань усаджує форму, яка залишає риси, які тільки доторкнулися її межі. 0 = точну форму.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Повідомлення про результати",
@@ -226256,16 +227707,16 @@
           }
         },
         "vi": {
-          "file": "19165d79afa2",
+          "file": "f0f188e0eb61",
           "counts": {
             "esri": 119,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 979,
+            "machine": 987,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -226817,6 +228268,11 @@
               "t": "Chọn một lớp tính năng (thường là gói) để truy vấn. Các ô điều khiển sẽ tìm thấy tính năng ở vị trí tìm kiếm và hiển thị các tính năng của nó trong đầu trang.",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "Hoặc sử dụng một URL trực tiếp",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "Địa chỉ Mạng trực tiếp cho lớp RSTpoint (v. d., https vội/arcgis/ Services/ Name Thay vì chọn mã nguồn dữ liệu.",
@@ -227887,6 +229343,41 @@
               "t": "Mở rộng khu vực tìm kiếm xung quanh điểm. Dùng để tìm các tính năng gần (không chỉ giao nhau) vị trí tìm kiếm. 0 = chỉ yêu cầu.",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "Tìm kiếm qua",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "Những gì lớp này được tìm kiếm với. Điểm tìm kiếm dùng điểm địa chỉ hoặc điểm nhấp chuột trên bản đồ. Hình bất động sản dùng đường nét từ lớp tô sáng, vì thế người ta tìm thấy một tính năng bao gồm bất cứ phần nào của tài sản.",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "Tìm kiếm điểm",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "Hình tính chấtStencils",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "Dùng nét đặc trưng từ lớp tô sáng. Những đặc điểm chỉ chạm vào ranh giới là bao gồm. Để loại bỏ chúng, hãy đặt khoảng cách nhỏ cho bộ đệm âm, chẳng hạn -1.",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "Hình dạng tài sản cần lớp tô sáng. Bật nó lên và chỉ vào tầng đất của bạn. Cho đến khi đó lớp này được tìm kiếm theo điểm.",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "Phát triển hoặc thu nhỏ hình bất động sản trước khi tìm kiếm. Một khoảng cách tích cực cũng tìm thấy các tính năng gần khu đất đó. Một khoảng cách tiêu cực thu nhỏ hình dạng, mà để lại các tính năng chỉ chạm vào ranh giới của nó. 0 = hình dạng chính xác.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "Comment",
@@ -231166,16 +232657,16 @@
           }
         },
         "zh-hk": {
-          "file": "327a5b262275",
+          "file": "74a731cd6dd3",
           "counts": {
             "esri": 117,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -231727,6 +233218,11 @@
               "t": "選擇要查詢的特征層( 通常為套件) 。 元件會在搜尋位置找到此特性, 在信頭中顯示其屬性 。",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "或使用直接網址",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "直接地物層 REST 端點網址(例如 https://server/arcgis/rest/ services/Name/MapServer/0). 取代資料來源的選擇 。",
@@ -232797,6 +234293,41 @@
               "t": "展開搜尋區域 。 用于在搜尋位置附近尋找特性( 不只是交叉) 。 0 = 單點查詢 。",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "搜尋由",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "這層被搜尋到什麼了? 搜尋點使用地址點或點擊地圖上的位置 。 有屬性外形使用自高亮地圖所取的外观, 因此可以找到能覆盖地物任何一部份的特性 。",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "搜尋點",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "屬性元件",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "使用從高亮地層取取的屬性大纲 。 包含只觸取邊界的地物 。 就把它們放出去 就放出一塊小的負式缓冲相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相相去相去相去相去相去相去相去相去相相去相去相去相去相去相去相去相去相去相去相去相相去相去相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "地物外形需要突顯地圖 。 打開并指向地盤上 在取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取相相相相相相相相相相相相相相相相相相相相已相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "在搜尋前要長出或縮小屬性外形 。 在地產相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相相接相接相接相相相相相相相相相相相接相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相 有負相距能收縮外形 它能取出能觸取地界的地點 0=正字形.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "沒有結果訊息",
@@ -236081,16 +237612,16 @@
           }
         },
         "zh-tw": {
-          "file": "327a5b262275",
+          "file": "74a731cd6dd3",
           "counts": {
             "esri": 117,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 980,
+            "machine": 988,
             "stale": 0,
-            "missing": 8
+            "missing": 6
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -236642,6 +238173,11 @@
               "t": "選擇要查詢的特征層( 通常為套件) 。 元件會在搜尋位置找到此特性, 在信頭中顯示其屬性 。",
               "src": "machine",
               "h": "9a6501ab11e6"
+            },
+            "orUseDirectUrl": {
+              "t": "或使用直接網址",
+              "src": "machine",
+              "h": "322782f9bf45"
             },
             "directFeatureLayerRestEndpointUrl": {
               "t": "直接地物層 REST 端點網址(例如 https://server/arcgis/rest/ services/Name/MapServer/0). 取代資料來源的選擇 。",
@@ -237712,6 +239248,41 @@
               "t": "展開搜尋區域 。 用于在搜尋位置附近尋找特性( 不只是交叉) 。 0 = 單點查詢 。",
               "src": "machine",
               "h": "75a313d240ad"
+            },
+            "searchBy": {
+              "t": "搜尋由",
+              "src": "machine",
+              "h": "df5b1bba18ab"
+            },
+            "searchByTooltip": {
+              "t": "這層被搜尋到什麼了? 搜尋點使用地址點或點擊地圖上的位置 。 有屬性外形使用自高亮地圖所取的外观, 因此可以找到能覆盖地物任何一部份的特性 。",
+              "src": "machine",
+              "h": "6aa75a181de1"
+            },
+            "searchByPoint": {
+              "t": "搜尋點",
+              "src": "machine",
+              "h": "5b15d86ba028"
+            },
+            "searchByShape": {
+              "t": "屬性元件",
+              "src": "machine",
+              "h": "e293ca50b4ed"
+            },
+            "searchByShapeHint": {
+              "t": "使用從高亮地層取取的屬性大纲 。 包含只觸取邊界的地物 。 就把它們放出去 就放出一塊小的負式缓冲相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相去相相去相去相去相去相去相去相去相去相相去相去相去相去相去相去相去相去相去相去相去相相去相去相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相",
+              "src": "machine",
+              "h": "757cad9a1668"
+            },
+            "searchByShapeNeedsHighlight": {
+              "t": "地物外形需要突顯地圖 。 打開并指向地盤上 在取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取取相相相相相相相相相相相相相相相相相相相相已相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相",
+              "src": "machine",
+              "h": "84e80eba3f94"
+            },
+            "bufferShapeTooltip": {
+              "t": "在搜尋前要長出或縮小屬性外形 。 在地產相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相接相相接相接相接相相相相相相相相相相相接相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相相 有負相距能收縮外形 它能取出能觸取地界的地點 0=正字形.",
+              "src": "machine",
+              "h": "b94ddc80546d"
             },
             "noResultsMessage": {
               "t": "沒有結果訊息",

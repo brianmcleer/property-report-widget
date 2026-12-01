@@ -20,6 +20,10 @@ import { hooks as __exbI18nHooks } from 'jimu-core';
 import __exbI18nMessages from './translations/default';
 import __i18nDefaults from './translations/default'
 import { __setIntl, __tc } from './i18n-t'
+import { compileFormula, unknownFormulaFields } from '../runtime/calc'
+
+// Sample shown beside the calculated field formula box. Field names go in braces.
+const FORMULA_EXAMPLE = '{OCCUPIED} / {TOTAL_HOUSING} * 100'
 let __i18nIntl: any = null
 /** Module translator: app language via the widget intl, English from default.ts, {name} values filled. */
 const __t = (id: string, values?: { [key: string]: any }): string => {
@@ -1416,7 +1420,7 @@ const Setting = (props: SettingProps) => {
             xml += '  =====================================================\n'
             xml += '  - layerId, layerTitle\n'
             xml += '  - dataSourceId, useDataSource, layerUrl\n'
-            xml += '  - fields[] (name, alias, visible, format, excludeFromPdf, hideNull)\n'
+            xml += '  - fields[] (name, alias, visible, format, excludeFromPdf, hideNull, expression for a calculated field)\n'
             xml += '  - bufferDistance, bufferUnit\n'
             xml += '  - searchGeometry (point/shape - shape searches with the Highlight Layer outline)\n'
             xml += '  - expanded (default expanded state: true=expanded, false=collapsed)\n'
@@ -1672,7 +1676,7 @@ const Setting = (props: SettingProps) => {
 
             // Enum/type strings (must stay as strings, not parsed as other types)
             'type', 'numberFormat', 'dateFormat', 'textFormat',
-            'coordinateSystem', 'coordinateFormat', 'customCoordinateLabel', 'dataLayout', 'bufferUnit', 'spatialBufferUnit', 'searchGeometry',
+            'coordinateSystem', 'coordinateFormat', 'customCoordinateLabel', 'dataLayout', 'bufferUnit', 'spatialBufferUnit', 'searchGeometry', 'expression',
             'titleMode', 'sizeMode', 'position', 'verticalAlign', 'shape',
             'legendPosition', 'pageNumberPosition', 'contactPosition', 'titlePosition', 'datePosition',
             'richTextPosition', 'headerLayout', 'pageNumberFormat', 'chartType', 'chartMode',
@@ -3467,6 +3471,50 @@ const Setting = (props: SettingProps) => {
             sections[sectionIndex].layers = layers
             updateConfig('sections', sections)
         }
+    }
+
+    // Calculated fields live in the layer's field list with an `expression`, so ordering, alias,
+    // format, PDF and hide-when-empty settings all work on them like any other field.
+    const addCalculatedField = (sectionId: string, layerId: string) => {
+        const sections = toMutableSections(config.sections)
+        const sectionIndex = sections.findIndex(s => s.sectionId === sectionId)
+        if (sectionIndex === -1) return
+
+        const layers = toMutableLayers(sections[sectionIndex].layers)
+        const layerIndex = layers.findIndex(l => l.layerId === layerId)
+        if (layerIndex === -1) return
+
+        const fields = toMutableFields(layers[layerIndex].fields)
+        const newField: FieldConfig = {
+            name: `calc_${Date.now()}`,
+            alias: t('calculatedField'),
+            visible: true,
+            expression: '',
+            format: { type: 'number', numberFormat: 'decimal', decimalPlaces: 1 } as FieldFormatConfig
+        }
+        fields.push(newField)
+        layers[layerIndex].fields = fields
+        sections[sectionIndex].layers = layers
+        updateConfig('sections', sections)
+    }
+
+    const updateFieldExpression = (sectionId: string, layerId: string, fieldName: string, expression: string) => {
+        const sections = toMutableSections(config.sections)
+        const sectionIndex = sections.findIndex(s => s.sectionId === sectionId)
+        if (sectionIndex === -1) return
+
+        const layers = toMutableLayers(sections[sectionIndex].layers)
+        const layerIndex = layers.findIndex(l => l.layerId === layerId)
+        if (layerIndex === -1) return
+
+        const fields = toMutableFields(layers[layerIndex].fields)
+        const fieldIndex = fields.findIndex(f => f.name === fieldName)
+        if (fieldIndex === -1) return
+
+        fields[fieldIndex].expression = expression
+        layers[layerIndex].fields = fields
+        sections[sectionIndex].layers = layers
+        updateConfig('sections', sections)
     }
 
     // Update field formatting
@@ -6196,6 +6244,12 @@ const Setting = (props: SettingProps) => {
                                                         const isLayerExpanded = expandedLayers.has(layer.layerId)
                                                         const layerFields = getLayerFields(layer)
                                                         const selectedFields = toMutableFields(layer.fields)
+                                                        // The field list shows the service fields, then this layer's calculated fields
+                                                        const calculatedFields = selectedFields.filter(f => typeof (f as any).expression === 'string')
+                                                        const fieldListEntries: AvailableField[] = [
+                                                            ...layerFields,
+                                                            ...calculatedFields.map(f => ({ name: f.name, alias: f.alias || f.name, type: 'calculated' }))
+                                                        ]
 
                                                         return (
                                                             <div className="nested-list-item" key={layer.layerId}>
@@ -6966,20 +7020,21 @@ const Setting = (props: SettingProps) => {
                                                                                                 >
                                                                                                     <span className="drag-handle" aria-hidden="true"><DragHandleIcon /></span>
                                                                                                     <span className="field-order-num">{orderIdx + 1}</span>
-                                                                                                    <span className="field-order-name">{orderField.alias && orderField.alias !== orderField.name ? `${orderField.name} (${orderField.alias})` : orderField.name}</span>
+                                                                                                    <span className="field-order-name">{typeof (orderField as any).expression === 'string' ? (orderField.alias || t('calculatedField')) : (orderField.alias && orderField.alias !== orderField.name ? `${orderField.name} (${orderField.alias})` : orderField.name)}</span>
                                                                                                 </div>
                                                                                             ))}
                                                                                         </div>
                                                                                     )}
                                                                                     <div className="fields-container">
-                                                                                        {layerFields.length === 0 ? (
+                                                                                        {fieldListEntries.length === 0 ? (
                                                                                             <div className="field-item" style={{ justifyContent: 'center', color: 'var(--sys-color-text-light)' }}>
                                                                                                 {layer.layerUrl && !layer.dataSourceId
                                                                                                     ? t('clickFetchFieldsOrEnterUrl')
                                                                                                     : t('noFieldsAvailableSelectAData')}
                                                                                             </div>
                                                                                         ) : (
-                                                                                            layerFields.map(field => {
+                                                                                            fieldListEntries.map(field => {
+                                                                                                const isCalculated = field.type === 'calculated'
                                                                                                 const isSelected = selectedFields.some(f => (f.name || (f as any).n) === field.name)
                                                                                                 // Show display order badge for selected fields
                                                                                                 const displayOrder = isSelected
@@ -7037,11 +7092,39 @@ const Setting = (props: SettingProps) => {
                                                                                                                     >▼</button>
                                                                                                                 </div>
                                                                                                             )}
-                                                                                                            <span className="field-name">{field.name}</span>
+                                                                                                            <span className="field-name">{isCalculated ? t('calculatedField') : field.name}</span>
                                                                                                             {displayAlias && <span className="field-alias" style={{ color: 'var(--sys-color-text-light)', fontSize: '11px' }}>{displayAlias}</span>}
                                                                                                         </div>
                                                                                                         {isSelected && (
                                                                                                             <div style={{ width: '100%', marginTop: '8px', paddingLeft: '24px' }}>
+                                                                                                                {/* Formula, for a calculated field */}
+                                                                                                                {isCalculated && (() => {
+                                                                                                                    const formulaText = String((selectedFields.find(f => f.name === field.name) as any)?.expression ?? '')
+                                                                                                                    const compiled = compileFormula(formulaText)
+                                                                                                                    const unknownNames = compiled.ok && layerFields.length > 0
+                                                                                                                        ? unknownFormulaFields(compiled, layerFields.map(f => f.name))
+                                                                                                                        : []
+                                                                                                                    const problemStyle = { marginTop: '4px', marginBottom: 0, color: 'var(--sys-color-error-main, #d32f2f)' }
+                                                                                                                    return (
+                                                                                                                        <div style={{ marginBottom: '8px' }}>
+                                                                                                                            <Label style={{ fontSize: '11px', marginBottom: '2px', display: 'block' }}>{t('formula')}</Label>
+                                                                                                                            <TextInput
+                                                                                                                                size="sm"
+                                                                                                                                value={formulaText}
+                                                                                                                                onChange={(e) => updateFieldExpression(section.sectionId, layer.layerId, field.name, e.target.value)}
+                                                                                                                                placeholder={FORMULA_EXAMPLE}
+                                                                                                                                aria-label={t('formula')}
+                                                                                                                            />
+                                                                                                                            {formulaText.trim() !== '' && !compiled.ok && (
+                                                                                                                                <p className="hint-text" role="alert" style={problemStyle}>{t('formulaInvalid')}</p>
+                                                                                                                            )}
+                                                                                                                            {unknownNames.length > 0 && (
+                                                                                                                                <p className="hint-text" role="alert" style={problemStyle}>{t('formulaUnknownFields', { names: unknownNames.join(', ') })}</p>
+                                                                                                                            )}
+                                                                                                                        </div>
+                                                                                                                    )
+                                                                                                                })()}
+
                                                                                                                 {/* Alias input */}
                                                                                                                 <div style={{ marginBottom: '8px' }}>
                                                                                                                     <Label style={{ fontSize: '11px', marginBottom: '2px', display: 'block' }}>{t('displayAlias2')}</Label>
@@ -7259,6 +7342,18 @@ const Setting = (props: SettingProps) => {
                                                                                             })
                                                                                         )}
                                                                                     </div>
+                                                                                    {/* Calculated fields: a formula over this layer's fields, shown as one more field */}
+                                                                                    <button
+                                                                                        type="button"
+                                                                                        className="add-btn"
+                                                                                        style={{ marginTop: '6px', fontSize: '11px' }}
+                                                                                        onClick={() => addCalculatedField(section.sectionId, layer.layerId)}
+                                                                                    >
+                                                                                        {t('addCalculatedField')}
+                                                                                    </button>
+                                                                                    <p className="hint-text" style={{ marginTop: '4px', marginBottom: 0 }}>
+                                                                                        {t('calculatedFieldHint')} <code>{FORMULA_EXAMPLE}</code>
+                                                                                    </p>
                                                                                 </SettingRow>
 
                                                                                 {/* Nearby Display Mode Configuration */}

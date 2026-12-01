@@ -2,6 +2,26 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.4.0 (2026-12-01)
+
+### Added
+
+- Calculated fields. Under a layer's field list, **Add calculated field** adds a field whose value is a formula over the other fields of the same record, for example `{OCCUPIED} / {TOTAL_HOUSING} * 100` for percent occupied. Field names go in curly braces. Supported: `+ - * / ^`, brackets, and `round`, `abs`, `min`, `max`, `floor`, `ceil`, `sqrt`. A calculated field has an alias, a number format (decimal, percent, currency), an order, and the PDF and hide-when-empty switches like any other field, and shows in tables, lists, cards, the PDF and CSV. The value is empty when a field it uses is missing or not a number, or when it divides by zero. Formulas are parsed, never run as code. Settings flag a formula that cannot be read or that names a field the layer does not have.
+- Report on a selection. The Generate Report action has a new switch, **Report on the whole selection**, for the Record selection changes trigger. With it on, selecting features with the Select widget (or on the map) produces one report for all of them: the layer they were selected from lists exactly the selected features, every other layer is searched with their combined shape, and the selection is outlined on the map. Off by default, so existing apps behave as before (a report at the first selected feature).
+
+### Notes
+
+- A selection report has no single address, so the header info, the recent-searches entry and the copy-link button are left out for it, and the title reads "Selection of N features".
+- A selection is limited to 2,000 features.
+
+## 1.3.2 (2026-12-01)
+
+### Fixed
+
+- PDF: a layer with several records prints one header row per band of columns with every record listed under it, instead of repeating the field names above each record. The header repeats at the top of a new page. When a layer has more fields than Max Columns, each extra band starts with the first field (usually the ID, such as a PIN) so every row can be matched to its record. A single record prints as before.
+- A text value with spaces, such as the parcel number `10026 01001`, was cut to `10026` when the field had a Number format. Values are formatted as numbers only when the whole value is a number; anything else shows as written. Sorting in the list and card views uses the same rule.
+- Fields named like a year (`SALE_YEAR`, `YearBuilt`) show `2025` rather than `2,025` under the default number format.
+
 ## 1.3.1 (2026-11-25)
 
 ### Fixed

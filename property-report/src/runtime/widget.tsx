@@ -13,6 +13,7 @@ import HelpPopup from './components/HelpPopup'
 import { buildHelpSections } from './helpSections'
 import type { HelpFeatures } from './helpSections'
 import { useTokens } from './theme'
+import { compileFormula } from './calc'
 // PDF libraries are imported statically. They used to be lazy-loaded with a
 // dynamic import(), which makes webpack emit a separate chunk fetched at click
 // time. On several deployments that chunk could not be loaded (path prefix,
@@ -2668,6 +2669,34 @@ interface NearbyResult {
     error?: string
 }
 
+// A report made from a selection of features instead of one searched point
+interface SelectionContext {
+    shape: any            // the selected features merged into one geometry
+    count: number         // how many features were selected
+    layerUrl: string | null   // service layer the selection was made on, when known
+    objectIds: number[]   // ids of the selected features on that layer, when known
+}
+
+// A selected feature's shape, as a Maps SDK geometry. Records can carry either a geometry object
+// or plain JSON, depending on which widget made the selection.
+const toSelectionGeometry = (g: any): any => {
+    try {
+        if (!g) return null
+        if (typeof g.type === 'string' && typeof g.toJSON === 'function') return g
+        const sr = g.spatialReference ? new SpatialReference(g.spatialReference) : new SpatialReference({ wkid: 4326 })
+        if (Array.isArray(g.rings)) return new Polygon({ rings: g.rings, spatialReference: sr })
+        if (Array.isArray(g.paths)) return new Polyline({ paths: g.paths, spatialReference: sr })
+        if (typeof g.x === 'number' && typeof g.y === 'number') return new Point({ x: g.x, y: g.y, spatialReference: sr })
+    } catch (e) { /* not a shape we can use */ }
+    return null
+}
+
+const sameServiceUrl = (a?: string | null, b?: string | null): boolean => {
+    if (!a || !b) return false
+    const norm = (u: string): string => u.split('?')[0].replace(/\/+$/, '').toLowerCase()
+    return norm(a) === norm(b)
+}
+
 interface SectionResult {
     sectionConfig: SectionConfig
     layerResults: LayerResult[]
@@ -2761,6 +2790,15 @@ const hexToRgb = (hex: string): number[] => {
     ] : [26, 107, 124]
 }
 
+// A string is a number only when the whole of it is one. parseFloat('10026 01001') is 10026,
+// which cut text IDs such as parcel numbers short when a Number format was applied.
+const toStrictNumber = (val: any): number => {
+    if (typeof val === 'number') return val
+    if (typeof val !== 'string') return NaN
+    const s = val.trim()
+    return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? Number(s) : NaN
+}
+
 const formatFieldValue = (val: any, fieldConfig?: FieldConfig): string => {
     if (val == null || val === '') return '—'
 
@@ -2773,7 +2811,7 @@ const formatFieldValue = (val: any, fieldConfig?: FieldConfig): string => {
     const formatType = format?.type || 'auto'
 
     if (formatType === 'number' || (formatType === 'auto' && typeof val === 'number')) {
-        const num = typeof val === 'number' ? val : parseFloat(val)
+        const num = toStrictNumber(val)
         if (isNaN(num)) {
             result = String(val)
         } else {
@@ -2811,6 +2849,9 @@ const formatFieldValue = (val: any, fieldConfig?: FieldConfig): string => {
                 default:
                     if (fieldName && /price|value|cost|tax|amount|fee/i.test(fieldName)) {
                         result = '$' + num.toLocaleString(__locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping })
+                    } else if (fieldName && /year|yr/i.test(fieldName) && Number.isInteger(num) && num >= 1000 && num <= 9999) {
+                        // A year reads 2025, not 2,025
+                        result = String(num)
                     } else {
                         result = useGrouping ? num.toLocaleString(__locale()) : String(num)
                     }
@@ -4962,6 +5003,9 @@ const Widget = (props: WidgetProps) => {
     const [projectionLoaded, setProjectionLoaded] = useState(false)
     // Store highlighted feature geometry for PDF map capture
     const [highlightedGeometry, setHighlightedGeometry] = useState<any | null>(null)
+    // True while the report on screen was made from a selection of features (message action),
+    // not from a searched address or map click. A selection has no address to save or link to.
+    const [isSelectionReport, setIsSelectionReport] = useState(false)
     // ACCESSIBILITY: Track highlighted suggestion index for keyboard navigation
     const [highlightedIndex, setHighlightedIndex] = useState(-1)
     // ACCESSIBILITY: Status message for screen readers
@@ -5567,12 +5611,12 @@ const Widget = (props: WidgetProps) => {
         return suggestions
     }, [suggestions])
 
-    const runQueryWithPointRef = useRef<((point: Point) => void) | null>(null)
+    const runQueryWithPointRef = useRef<((point: Point, selection?: SelectionContext) => void) | null>(null)
     const enabledSourcesRef = useRef<typeof enabledSources>([])
 
     // Save successful searches into recent history (fires once loading completes)
     useEffect(() => {
-        if ((config as any).enableRecentSearches !== false && !loading && results.length > 0 && displayedSearchText.trim()) {
+        if ((config as any).enableRecentSearches !== false && !loading && results.length > 0 && displayedSearchText.trim() && !isSelectionReport) {
             saveRecentSearch(displayedSearchText)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -5926,42 +5970,120 @@ const Widget = (props: WidgetProps) => {
     // When another widget triggers "Generate Report", this
     // receives the point geometry and executes the query.
     // =====================================================
+    // Merges a selection sent by the Generate Report action into one shape and runs the report on
+    // it. Resolves false when no shape could be made, so the caller can fall back to the point.
+    const runSelectionReport = async (selection: any, timestamp: number): Promise<boolean> => {
+        try {
+            const view = mapViewRef.current?.view
+            const objectIds: number[] = Array.isArray(selection?.objectIds)
+                ? selection.objectIds.filter((n: any) => typeof n === 'number' && isFinite(n))
+                : []
+            const layerUrl: string | null = typeof selection?.layerUrl === 'string' && selection.layerUrl ? selection.layerUrl : null
+            let shapes: any[] = []
+
+            setStatusMessage(t('readingSelection'))
+
+            // Prefer the shapes from the layer itself: complete, and already in the map's coordinates
+            if (layerUrl && objectIds.length > 0) {
+                try {
+                    const layer = getCachedLayer(layerUrl)
+                    await layer.load()
+                    const shapeQuery = layer.createQuery()
+                    shapeQuery.objectIds = objectIds
+                    shapeQuery.outFields = [layer.objectIdField]
+                    shapeQuery.returnGeometry = true
+                    if (view?.spatialReference) shapeQuery.outSpatialReference = view.spatialReference
+                    const shapeResult = await layer.queryFeatures(shapeQuery)
+                    shapes = shapeResult.features.map((f: any) => f.geometry).filter((g: any) => !!g)
+                } catch (e) {
+                    shapes = []
+                }
+            }
+            // Otherwise the shapes that came with the selection
+            if (shapes.length === 0 && Array.isArray(selection?.geometries)) {
+                shapes = selection.geometries.map(toSelectionGeometry).filter((g: any) => !!g)
+            }
+            // A newer action arrived while this one was loading: leave the field to it
+            if (lastActionTimestampRef.current !== timestamp) return true
+            if (shapes.length === 0) return false
+
+            let shape: any = null
+            try {
+                shape = shapes.length === 1 ? shapes[0] : geometryEngine.union(shapes)
+            } catch (e) {
+                shape = null
+            }
+            if (!shape) return false
+            const center: any = shape.type === 'point' ? shape : shape.extent?.center
+            if (!center || !runQueryWithPointRef.current) return false
+
+            const count = Number(selection?.count) > 0 ? Number(selection.count) : shapes.length
+            setIsSelectionReport(true)
+            setSearchText('')
+            setDisplayedSearchText(count === 1 ? t('selectionTitleOne') : t('selectionTitleMany', { count: String(count) }))
+            setSuggestions([])
+            setShowSuggestions(false)
+            setQueryPoint(center)
+            runQueryWithPointRef.current(center, { shape, count, layerUrl, objectIds })
+            return true
+        } catch (err) {
+            console.error('Property Report: Error preparing the selection', err)
+            return false
+        }
+    }
+
     const executeActionData = (actionData: any) => {
         try {
-            const { point: pointData, address, autoOpenSection, timestamp } = actionData
+            const { point: pointData, address, autoOpenSection, timestamp, selection } = actionData
             void autoOpenSection
             lastActionTimestampRef.current = timestamp
 
-            // Create an ArcGIS Point from the serialized data
-            const actionPoint = new Point({
-                x: pointData.x,
-                y: pointData.y,
-                spatialReference: pointData.spatialReference
-                    ? new SpatialReference(pointData.spatialReference)
-                    : new SpatialReference({ wkid: 4326 })
-            })
+            const runAtPoint = (): void => {
+                if (!pointData) return
 
-            // Update the search display text
-            if (address) {
-                setSearchText(address)
-                setDisplayedSearchText(address)
-            } else {
-                const coordText = `${pointData.y?.toFixed(6)}, ${pointData.x?.toFixed(6)}`
-                setSearchText(coordText)
-                setDisplayedSearchText(coordText)
+                // Create an ArcGIS Point from the serialized data
+                const actionPoint = new Point({
+                    x: pointData.x,
+                    y: pointData.y,
+                    spatialReference: pointData.spatialReference
+                        ? new SpatialReference(pointData.spatialReference)
+                        : new SpatialReference({ wkid: 4326 })
+                })
+
+                // Update the search display text
+                if (address) {
+                    setSearchText(address)
+                    setDisplayedSearchText(address)
+                } else {
+                    const coordText = `${pointData.y?.toFixed(6)}, ${pointData.x?.toFixed(6)}`
+                    setSearchText(coordText)
+                    setDisplayedSearchText(coordText)
+                }
+
+                // Clear suggestions
+                setSuggestions([])
+                setShowSuggestions(false)
+
+                // Set query point and run the query
+                setQueryPoint(actionPoint)
+
+                // Use ref-based runner to avoid stale closure
+                if (runQueryWithPointRef.current) {
+                    runQueryWithPointRef.current(actionPoint)
+                }
             }
 
-            // Clear suggestions
-            setSuggestions([])
-            setShowSuggestions(false)
-
-            // Set query point and run the query
-            setQueryPoint(actionPoint)
-
-            // Use ref-based runner to avoid stale closure
-            if (runQueryWithPointRef.current) {
-                runQueryWithPointRef.current(actionPoint)
+            if (selection) {
+                // The action asked for a report on everything selected. If the selection cannot be
+                // turned into a shape, report at the first feature's point as before.
+                void runSelectionReport(selection, timestamp).then((done: boolean) => {
+                    if (!done && lastActionTimestampRef.current === timestamp) {
+                        try { runAtPoint() } catch (e) { console.error('Property Report: Error processing action trigger', e) }
+                    }
+                })
+                return
             }
+            runAtPoint()
         } catch (err) {
             console.error('Property Report: Error processing action trigger', err)
         }
@@ -5969,7 +6091,7 @@ const Widget = (props: WidgetProps) => {
 
     useEffect(() => {
         const actionData = (props as any).mutableStateProps?.actionPoint
-        if (!actionData || !actionData.point) return
+        if (!actionData || (!actionData.point && !actionData.selection)) return
         // Prevent re-processing the same action
         if (lastActionTimestampRef.current === actionData.timestamp) return
         // If the map view (or the query runner) is not ready yet, QUEUE the action
@@ -6371,8 +6493,9 @@ const Widget = (props: WidgetProps) => {
         }
     }
 
-    const runQueryWithPoint = async (point: Point) => {
+    const runQueryWithPoint = async (point: Point, selection?: SelectionContext) => {
         if (!mapView) return
+        setIsSelectionReport(!!selection)
         setLoading(true)
         setError(null)
         setResults([])
@@ -6391,14 +6514,35 @@ const Widget = (props: WidgetProps) => {
             showAllFeaturesLayerRef.current.removeAll()
         }
 
-        mapView.view.goTo({ target: point, zoom: 16 })
+        if (selection && selection.shape.type !== 'point' && selection.shape.extent) {
+            Promise.resolve(mapView.view.goTo(selection.shape.extent.clone().expand(1.2))).catch(() => { /* interrupted by the user */ })
+        } else {
+            mapView.view.goTo({ target: point, zoom: 16 })
+        }
 
         // Property outline from the Highlight Layer, before any display offset. Layers set to
-        // searchGeometry 'shape' are queried with it instead of the point.
+        // searchGeometry 'shape' are queried with it instead of the point. For a report made from
+        // a selection it is the selected features merged into one shape.
         let propertyShape: any = null
 
-        // Highlight layer
-        if (config.highlightLayer?.enabled && graphicsLayerRef.current) {
+        if (selection) {
+            // Selection report: outline what was selected and search every layer with that shape
+            propertyShape = selection.shape
+            setHighlightedGeometry(selection.shape)
+            try {
+                const hl = (config.highlightLayer || {}) as any
+                const rgb = hexToRgb(hl.highlightColor || '#00FFFF')
+                const shapeType = selection.shape.type
+                const selectionSymbol: any = shapeType === 'polygon'
+                    ? { type: 'simple-fill', color: [...rgb, hl.fillOpacity ?? 0], outline: { color: [...rgb, 1], width: 3 } }
+                    : shapeType === 'polyline'
+                        ? { type: 'simple-line', color: [...rgb, 1], width: 4 }
+                        : { type: 'simple-marker', color: rgb, size: 14, outline: { color: [255, 255, 255], width: 2 } }
+                graphicsLayerRef.current?.add(new Graphic({ geometry: selection.shape, symbol: selectionSymbol }))
+            } catch (e) {
+                console.warn('Could not draw the selection outline:', e)
+            }
+        } else if (config.highlightLayer?.enabled && graphicsLayerRef.current) {
             try {
                 const hlc = config.highlightLayer as any
                 let highlightUrl: string | null = null
@@ -6526,22 +6670,25 @@ const Widget = (props: WidgetProps) => {
             }
         }
 
-        // Add point marker
-        graphicsLayerRef.current?.add(new Graphic({
-            geometry: point,
-            symbol: {
-                type: 'simple-marker',
-                color: hexToRgb(theme.sectionHeader),
-                size: 12,
-                outline: { color: [255, 255, 255], width: 2 }
-            } as any
-        }))
+        // Add point marker (a selection is outlined instead; its centre means nothing to the user)
+        if (!selection) {
+            graphicsLayerRef.current?.add(new Graphic({
+                geometry: point,
+                symbol: {
+                    type: 'simple-marker',
+                    color: hexToRgb(theme.sectionHeader),
+                    size: 12,
+                    outline: { color: [255, 255, 255], width: 2 }
+                } as any
+            }))
+        }
 
         // Query header info layer if configured.
         // PERF: this used to run to completion (layer query + reverse geocode, two
         // server roundtrips) before any section query started. It only feeds the
         // header display, so run it in parallel with the sections instead.
-        if (config.headerInfo?.enabled) {
+        // Skipped for a selection: the header describes one property at one point.
+        if (config.headerInfo?.enabled && !selection) {
             void (async () => {
                 try {
                     const hic = config.headerInfo as any
@@ -6641,7 +6788,8 @@ const Widget = (props: WidgetProps) => {
 
                     // Search by the property outline when this layer asks for it and the Highlight Layer
                     // returned a polygon; otherwise by the searched point, as before.
-                    const useShape = lc.searchGeometry === 'shape' && !!propertyShape
+                    // A selection report searches every layer with the selection, whatever Search By says.
+                    const useShape = (!!selection || lc.searchGeometry === 'shape') && !!propertyShape
                     let queryGeometry: any = useShape ? propertyShape : point
                     if (useShape) {
                         // A positive buffer widens the outline. A negative one shrinks it, which leaves out
@@ -6691,8 +6839,14 @@ const Widget = (props: WidgetProps) => {
                         layerDomainLookup = await extractDomainLookup(layer)
 
                         const query = layer.createQuery()
-                        query.geometry = queryGeometry
-                        query.spatialRelationship = 'intersects'
+                        if (selection && selection.objectIds.length > 0 && sameServiceUrl(queryUrl, selection.layerUrl)) {
+                            // This is the layer the selection was made on: list exactly the selected
+                            // records, not the neighbours that happen to touch them.
+                            query.objectIds = selection.objectIds
+                        } else {
+                            query.geometry = queryGeometry
+                            query.spatialRelationship = 'intersects'
+                        }
                         query.outFields = ['*']
                         query.returnGeometry = true
 
@@ -6718,6 +6872,19 @@ const Widget = (props: WidgetProps) => {
                             ...f.attributes,
                             __geometry: f.geometry
                         }))
+
+                        // Calculated fields: work each formula out once per record and store the value
+                        // under the field's name, so tables, cards, the PDF and CSV treat it as any field.
+                        const calcFields = (normalizeFields(toMutable<any>(layerConfig.fields)) || [])
+                            .filter((f: any) => f && typeof f.expression === 'string' && f.expression.trim() !== '' && f.name)
+                        if (calcFields.length > 0 && features.length > 0) {
+                            const compiled = calcFields.map((f: any) => ({ name: f.name as string, formula: compileFormula(f.expression) }))
+                            features.forEach((feature: any) => {
+                                compiled.forEach((c: { name: string, formula: ReturnType<typeof compileFormula> }) => {
+                                    feature[c.name] = c.formula.ok ? c.formula.evaluate(feature) : null
+                                })
+                            })
+                        }
                     }
 
                     // Query related tables if configured
@@ -7290,6 +7457,7 @@ const Widget = (props: WidgetProps) => {
         setResults([])
         setHeaderInfoData(null)
         setHighlightedGeometry(null)
+        setIsSelectionReport(false)
         // Reset animated charts tracker
         animatedChartsRef.current.clear()
 
@@ -9231,10 +9399,20 @@ const Widget = (props: WidgetProps) => {
                                 y += summaryFontSize * 0.5 + 2
                             }
 
-                            // Split fields into chunks based on maxColumns for wrapping
+                            // Split fields into bands of at most maxColumns. With several records, every
+                            // band after the first starts with the first field (usually the ID, such as a
+                            // PIN) so each row can still be matched to its record.
                             const fieldChunks: any[][] = []
-                            for (let i = 0; i < visibleFields.length; i += tableMaxColumns) {
-                                fieldChunks.push(visibleFields.slice(i, i + tableMaxColumns))
+                            const repeatKeyColumn = lr.features.length > 1 && tableMaxColumns >= 2 && visibleFields.length > tableMaxColumns
+                            if (repeatKeyColumn) {
+                                fieldChunks.push(visibleFields.slice(0, tableMaxColumns))
+                                for (let i = tableMaxColumns; i < visibleFields.length; i += tableMaxColumns - 1) {
+                                    fieldChunks.push([visibleFields[0], ...visibleFields.slice(i, i + tableMaxColumns - 1)])
+                                }
+                            } else {
+                                for (let i = 0; i < visibleFields.length; i += tableMaxColumns) {
+                                    fieldChunks.push(visibleFields.slice(i, i + tableMaxColumns))
+                                }
                             }
 
                             // Line height multiplier for wrapped text
@@ -9243,11 +9421,15 @@ const Widget = (props: WidgetProps) => {
                             // Process each feature
                             const maxRows = Math.min(lr.features.length, tableMaxRows)
 
-                            for (let rowIndex = 0; rowIndex < maxRows; rowIndex++) {
-                                const feature = lr.features[rowIndex]
-
-                                // For each field chunk, render header + data row pair
-                                fieldChunks.forEach((chunkFields, chunkIndex) => {
+                            // Several records: one header per band of columns with every record listed
+                            // under it, and the header repeated at the top of a new page. One record keeps
+                            // the header + value pair per band.
+                            const multiRecord = maxRows > 1
+                            fieldChunks.forEach((chunkFields, chunkIndex) => {
+                                let needHeader = true
+                                for (let rowIndex = 0; rowIndex < maxRows; rowIndex++) {
+                                    const feature = lr.features[rowIndex]
+                                    const drawHeader = needHeader || !multiRecord
                                     const numCols = chunkFields.length
                                     const colWidth = contentWidth / numCols
                                     const cellContentWidth = colWidth - (tableCellPadding * 2)
@@ -9331,54 +9513,59 @@ const Widget = (props: WidgetProps) => {
                                     const urlExtraHeight = maxUrlLines > 0 ? (maxUrlLines * urlLineHeight) : 0
                                     const dynamicDataRowHeight = Math.max(tableRowHeight, (maxDataLines * dataLineHeight) + urlExtraHeight + (tableCellPadding * 2))
 
-                                    // Check for page break before header + data
-                                    if (y > usableHeight - (dynamicHeaderHeight + dynamicDataRowHeight + 10)) {
+                                    // Check for page break before header + data; a new page always gets the header
+                                    let drawHeaderNow = drawHeader
+                                    if (y > usableHeight - ((drawHeaderNow ? dynamicHeaderHeight : 0) + dynamicDataRowHeight + 10)) {
                                         doc.addPage()
                                         y = margin
+                                        drawHeaderNow = true
                                     }
 
                                     // === RENDER HEADER ROW ===
-                                    doc.setFillColor(tableHeaderBgRgb[0], tableHeaderBgRgb[1], tableHeaderBgRgb[2])
-                                    doc.rect(margin, y, contentWidth, dynamicHeaderHeight, 'F')
-                                    doc.setTextColor(tableHeaderTextRgb[0], tableHeaderTextRgb[1], tableHeaderTextRgb[2])
-                                    doc.setFontSize(tableHeaderFontSize)
-                                    doc.setFont(activeFontFamily, 'bold')
+                                    if (drawHeaderNow) {
+                                        needHeader = false
+                                        doc.setFillColor(tableHeaderBgRgb[0], tableHeaderBgRgb[1], tableHeaderBgRgb[2])
+                                        doc.rect(margin, y, contentWidth, dynamicHeaderHeight, 'F')
+                                        doc.setTextColor(tableHeaderTextRgb[0], tableHeaderTextRgb[1], tableHeaderTextRgb[2])
+                                        doc.setFontSize(tableHeaderFontSize)
+                                        doc.setFont(activeFontFamily, 'bold')
 
-                                    // Draw header borders if enabled
-                                    if (tableShowBorders) {
-                                        doc.setDrawColor(tableBorderRgb[0], tableBorderRgb[1], tableBorderRgb[2])
-                                        doc.setLineWidth(0.2)
-                                        doc.rect(margin, y, contentWidth, dynamicHeaderHeight, 'S')
-                                        for (let i = 1; i < numCols; i++) {
-                                            doc.line(margin + (i * colWidth), y, margin + (i * colWidth), y + dynamicHeaderHeight)
+                                        // Draw header borders if enabled
+                                        if (tableShowBorders) {
+                                            doc.setDrawColor(tableBorderRgb[0], tableBorderRgb[1], tableBorderRgb[2])
+                                            doc.setLineWidth(0.2)
+                                            doc.rect(margin, y, contentWidth, dynamicHeaderHeight, 'S')
+                                            for (let i = 1; i < numCols; i++) {
+                                                doc.line(margin + (i * colWidth), y, margin + (i * colWidth), y + dynamicHeaderHeight)
+                                            }
                                         }
+
+                                        // Render wrapped header text with clipping to cell boundaries
+                                        headerWrappedTexts.forEach((wrappedLines, i) => {
+                                            const cellX = margin + tableCellPadding + (i * colWidth)
+                                            const cellMaxX = margin + ((i + 1) * colWidth) - tableCellPadding
+                                            let textY = y + tableCellPadding + headerLineHeight * 0.8
+                                            wrappedLines.forEach((line) => {
+                                                // Clip text if it exceeds cell boundary
+                                                let displayLine = line
+                                                let lineWidth = doc.getTextWidth(displayLine)
+                                                const maxWidth = cellMaxX - cellX
+
+                                                // Truncate with ellipsis if too wide
+                                                while (lineWidth > maxWidth && displayLine.length > 4) {
+                                                    displayLine = displayLine.slice(0, -4) + '...'
+                                                    lineWidth = doc.getTextWidth(displayLine)
+                                                }
+
+                                                doc.text(displayLine, cellX, textY)
+                                                textY += headerLineHeight
+                                            })
+                                        })
+                                        y += dynamicHeaderHeight
                                     }
 
-                                    // Render wrapped header text with clipping to cell boundaries
-                                    headerWrappedTexts.forEach((wrappedLines, i) => {
-                                        const cellX = margin + tableCellPadding + (i * colWidth)
-                                        const cellMaxX = margin + ((i + 1) * colWidth) - tableCellPadding
-                                        let textY = y + tableCellPadding + headerLineHeight * 0.8
-                                        wrappedLines.forEach((line) => {
-                                            // Clip text if it exceeds cell boundary
-                                            let displayLine = line
-                                            let lineWidth = doc.getTextWidth(displayLine)
-                                            const maxWidth = cellMaxX - cellX
-
-                                            // Truncate with ellipsis if too wide
-                                            while (lineWidth > maxWidth && displayLine.length > 4) {
-                                                displayLine = displayLine.slice(0, -4) + '...'
-                                                lineWidth = doc.getTextWidth(displayLine)
-                                            }
-
-                                            doc.text(displayLine, cellX, textY)
-                                            textY += headerLineHeight
-                                        })
-                                    })
-                                    y += dynamicHeaderHeight
-
                                     // === RENDER DATA ROW ===
-                                    const stripeIndex = rowIndex * fieldChunks.length + chunkIndex
+                                    const stripeIndex = multiRecord ? rowIndex : rowIndex * fieldChunks.length + chunkIndex
                                     if (tableStripedRows && stripeIndex % 2 === 0) {
                                         doc.setFillColor(alternateRowRgb[0], alternateRowRgb[1], alternateRowRgb[2])
                                         doc.rect(margin, y, contentWidth, dynamicDataRowHeight, 'F')
@@ -9444,13 +9631,13 @@ const Widget = (props: WidgetProps) => {
                                         }
                                     })
                                     y += dynamicDataRowHeight
-                                })
-
-                                // Add spacing between features if multiple features exist
-                                if (maxRows > 1 && rowIndex < maxRows - 1) {
-                                    y += 1
                                 }
-                            }
+
+                                // Space between bands of columns
+                                if (multiRecord && chunkIndex < fieldChunks.length - 1) {
+                                    y += 3
+                                }
+                            })
 
                             if (lr.features.length > maxRows) {
                                 doc.setTextColor(136, 136, 136)
@@ -10389,7 +10576,7 @@ const Widget = (props: WidgetProps) => {
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1" /><rect x="14" y="4" width="7" height="16" rx="1" /></svg>
                                         </button>
                                     )}
-                                    {(config as any).enablePermalink !== false && (
+                                    {(config as any).enablePermalink !== false && !isSelectionReport && (
                                         <button
                                             type="button"
                                             className="action-icon"
@@ -11206,8 +11393,8 @@ const LayerDataSection = ({ layerResult, fields, defaultOpen, tableConfig, onVie
             if (bVal == null) return defaultSortOrder === 'asc' ? -1 : 1
 
             // Detect type and compare
-            const aNum = typeof aVal === 'number' ? aVal : parseFloat(aVal)
-            const bNum = typeof bVal === 'number' ? bVal : parseFloat(bVal)
+            const aNum = toStrictNumber(aVal)
+            const bNum = toStrictNumber(bVal)
 
             let comparison: number
             if (!isNaN(aNum) && !isNaN(bNum)) {

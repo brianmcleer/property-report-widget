@@ -10,6 +10,7 @@ import __exbI18nMessages from '../runtime/translations/default';
 interface ActionConfig {
     autoOpenSection?: string
     autoScrollToResults?: boolean
+    reportOnSelection?: boolean
 }
 
 const styles = css`
@@ -51,6 +52,19 @@ const GenerateReportActionSetting = (props: ActionSettingProps<ActionConfig>) =>
                         aria-label={t('autoScrollToResults')}
                     />
                 </SettingRow>
+
+                <SettingRow label={t('reportOnWholeSelection')} flow="no-wrap">
+                    <Switch
+                        checked={config.reportOnSelection === true}
+                        onChange={(evt: React.ChangeEvent<HTMLInputElement>) => {
+                            update({ reportOnSelection: evt.target.checked })
+                        }}
+                        aria-label={t('reportOnWholeSelection')}
+                    />
+                </SettingRow>
+                <div className="setting-description">
+                    {t('reportOnWholeSelectionHint')}
+                </div>
 
                 <SettingRow label={t('autoOpenSectionOptional')} flow="wrap">
                     <TextInput

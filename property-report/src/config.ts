@@ -26,6 +26,10 @@ export interface FieldConfig {
     format?: FieldFormatConfig   // Optional formatting settings
     excludeFromPdf?: boolean     // If true, field is shown in widget but excluded from PDF export
     hideNull?: boolean           // If true, hide this field when value is NULL/empty (default: false - show NULL values)
+    // Calculated field: a formula over other fields of the same record, with field names in braces,
+    // for example "{OCCUPIED} / {TOTAL_HOUSING} * 100". When set, `name` is a made-up key (calc_...)
+    // and the value is worked out for each record after the layer is queried. See runtime/calc.ts.
+    expression?: string
 }
 
 // Header info layer configuration - for displaying parcel number, etc. in report header

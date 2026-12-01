@@ -87,6 +87,8 @@ Exact versions are pinned in `package.json` and frozen in `package-lock.json`.
 - **Charts:** bar, column, pie, donut, line, area; interactive legends and tooltips; responsive sizing; screen-reader-accessible data tables as an alternative.
 - **Related tables:** query relationship classes; display inline (collapsed/expanded) or in a separate pane, with field formatting, optional charts, and sorting.
 - **Nearby features:** distance-based analysis sorted nearest/farthest, with title, subtitle, formatted distance, and optional click-to-zoom.
+- **Calculated fields:** add a field to any layer whose value is a formula over that record's other fields, such as `{OCCUPIED} / {TOTAL_HOUSING} * 100` for a percent. It is formatted, ordered and exported like any other field.
+- **Report on a selection:** with the Generate Report action's **Report on the whole selection** switch on, features selected with the Select widget or on the map get one combined report: exactly the selected records for the layer they came from, and everything the combined shape overlaps for the other layers.
 - **Search by point or property shape:** each layer is queried with "intersects". By default the search geometry is the address point or map click (plus an optional buffer). Set a layer's **Search By** to **Property shape** to query with the property outline from the Highlight Layer instead, so overlays such as flood or bushfire zones are reported when they cover any part of the property. A small negative buffer distance leaves out features that only touch the boundary.
 
 ### Map integration
@@ -162,6 +164,8 @@ Please report bugs, ideas, questions, and enhancement requests on the [Esri Comm
 
 Full history is in `CHANGELOG.md`.
 
+- **2026-12-01 (v1.4.0):** Calculated fields (a formula over a record's other fields, such as a percent) and reports on a whole selection of features through the Generate Report action.
+- **2026-12-01 (v1.3.2):** PDF tables with several records print one header row with the records listed under it. Text IDs with spaces (parcel numbers) are no longer cut short by a Number format, and years no longer show a thousands separator.
 - **2026-11-25 (v1.3.1):** Coordinates and point projection work again on Experience Builder 1.21 (Maps SDK 5.x replaced the projection module). Map graphics layers load with the widget instead of on demand. Docs and housekeeping brought up to the widget playbook.
 - **2026-11-25 (v1.3.0):** New per-layer **Search By** setting. **Property shape** searches a layer with the property outline from the Highlight Layer instead of the search point, so overlays that cover only part of a property are found.
 - **2026-10-06 (v1.2.13):** Removes four unused dependencies (`@mantine/charts`, `@mantine/dates`, `@mantine/notifications`, `dayjs`). Smaller install, no code changes.
