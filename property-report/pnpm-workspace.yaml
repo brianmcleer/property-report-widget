@@ -1,4 +1,0 @@
-packages:
-  - .
-overrides:
-  dompurify: "^3.4.17"
