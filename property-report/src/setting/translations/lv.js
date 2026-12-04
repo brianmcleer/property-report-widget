@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "Padeves koeficients ap ģeometriju, izmantojot Fit uz Ģeometrijas režīmu. 1.0 = nav polsterējums (ģeometrija aizpilda visu karti), 1.2 = 20% polsterējums (noklusējuma), 1.5 = 50% polsterējums. Augstākas vērtības parāda vairāk konteksta ap funkciju.",
         dataLayout: "Datu izkārtojums",
         layoutStyle: "Izkārtojuma stils",
-        howSingleRecordDataIsArranged: "Kā tiek sakārtoti viena ieraksta dati: Divburtu (marķējums: vērtību pāri), Tabula (rindas/kolonnas), Kartes (kastītes grupas), Auto (izvēles, pamatojoties uz ierakstu skaitu).",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "Divburtu",
         sectionHeaders: "Sekciju galvenes",
         backgroundColorForSectionHeaderBars: "Fona krāsa sadaļas galvenes bāriem PDF. Jākontrastē ar baltu tekstu lasāmībai.",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "Ielādē...",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

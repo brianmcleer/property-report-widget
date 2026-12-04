@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "Hệ số đệm xung quanh hình học khi sử dụng phù hợp với chế độ Hình học. 1.0 = không có miếng đệm (hình học lấp đầy toàn bộ bản đồ), 1.2 = 20% đệm (mặc định), 1.5 = 50% đệm. Giá trị cao hơn cho thấy nhiều bối cảnh xung quanh tính năng.",
         dataLayout: "Bố trí dữ liệu",
         layoutStyle: "Kiểu bố trí",
-        howSingleRecordDataIsArranged: "Cách sắp xếp dữ liệu một bảng được sắp xếp: Two-Column ( Nhãn: giá trị cặp), Bảng (rows/columns), Cards (các nhóm đã hộp), Auto (các ô cửa dựa trên số kỷ lục).",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "Hai-Column",
         sectionHeaders: "Tiêu đề Phần",
         backgroundColorForSectionHeaderBars: "Màu nền cho thanh đầu trang trong PDF. Nên tương phản với văn bản màu trắng cho khả năng đọc.",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "Đang tải...",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

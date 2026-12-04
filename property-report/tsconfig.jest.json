@@ -1,0 +1,25 @@
+{
+  "//": "Used only by ts-jest (see jest.config.js). CommonJS so Node can run the compiled tests.",
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "types": [],
+    "jsx": "react-jsx",
+    "jsxImportSource": "@emotion/react"
+  },
+  "include": [
+    "tests/**/*.ts",
+    "src/exb-editor-shims.d.ts",
+    "src/vendor-shims.d.ts",
+    "src/runtime/calc.ts",
+    "src/runtime/queryHelpers.ts",
+    "src/runtime/helpSections.ts"
+  ]
+}

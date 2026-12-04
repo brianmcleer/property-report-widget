@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "使用适合几何模式时绕几何的铺设因子. 1.0=无垫(几何填充整张地图),1.2=20%垫(默认),1.5=50%垫. 更高的值显示围绕该特性的更多上下文.",
         dataLayout: "数据布局",
         layoutStyle: "版式样式",
-        howSingleRecordDataIsArranged: "单曲记录数据是如何排列的:双曲(标签:值对),表(rows/colins),卡(boxed group),Auto(根据记录计数选择).",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "二层",
         sectionHeaders: "节标题",
         backgroundColorForSectionHeaderBars: "PDF 区域标题栏的背景颜色。 应当与可读性的白文本相对应。",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "正在加载...",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

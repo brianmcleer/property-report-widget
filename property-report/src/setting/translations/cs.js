@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "Přidávání faktoru kolem geometrie při použití Fit do geometrického režimu. 1.0 = žádné polstrování (geometrie vyplní celou mapu), 1.2 = 20% polstrování (přednastaveno), 1.5 = 50% polstrování. Vyšší hodnoty ukazují více kontextu kolem funkce.",
         dataLayout: "Rozvržení dat",
         layoutStyle: "Styl rozložení",
-        howSingleRecordDataIsArranged: "Jak jsou uspořádána data single-record: Two-Colon (štítek: value pair), Table (řádky / sloupce), Cards (boxed groups), Auto (volba na základě počtu záznamů).",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "Two- Sloupec",
         sectionHeaders: "Záhlaví sekce",
         backgroundColorForSectionHeaderBars: "Barva pozadí pro lišty v záhlaví sekce ve formátu PDF. Měl by být kontrast s bílým textem pro čitelnost.",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "Nahrávání…",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

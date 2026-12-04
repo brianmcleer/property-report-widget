@@ -2,6 +2,36 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.4.1 (2026-12-04)
+
+Esri check for Experience Builder 1.22 (Maps SDK `@arcgis/core` 5.2.0), WIDGETHANDOFF Section 22.
+
+### Fixed
+
+- Buffers no longer use the deprecated `geometryEngine`. They use `bufferOperator` and `geodesicBufferOperator`, and the selection report merges shapes with `unionOperator`. On Web Mercator and geographic maps the buffer is now geodesic, so a 100 ft buffer covers 100 ft on the ground (the old planar buffer covered about 78 ft at Grand Junction's latitude).
+- Nearby features: the search circle is drawn by the service in the configured unit (it added metres to map coordinates, which searched 3.28 times too small on a feet-based map and was wrong in degrees), and distances are measured on the ground from longitude and latitude (they were about 28% long on Web Mercator maps and read feet as metres on state plane maps).
+- Type-ahead search treats `%` and `_` in the typed text literally and refuses field names that are not plain names. The where clause keeps the layer's own filter when there is one.
+- Related tables joined by key: a key with an apostrophe (O'BRIEN) no longer breaks the query, and numbers stay numbers.
+- A newer search cancels the queries of the older one, and the older one can no longer overwrite the newer results when it finishes last. Suggestion lookups replaced by a newer keystroke are cancelled too, and everything is cancelled when the widget closes. A cancelled request is not reported as a failed layer.
+- Geocoder requests go through `esri/request`, so a secured locator gets the signed-in user's token (in the form body, not the address), and the suggest location carries the map's coordinate system.
+- Projection uses the Maps SDK 5.2 names (`projectExecute`, `projectLoad`), with the 5.1 names as the fallback.
+- Charts and map moves stop animating when the visitor's system asks for reduced motion.
+- Record counts ("3 records"), the PDF's more-records, related, nearby and error lines, and the Searching status come from the translations instead of English text with an added "s".
+
+### Added
+
+- Map layer filters. When a layer in the map has a filter (a definition expression, such as "active parcels only"), the report's queries on that layer keep it, so the report matches what the map shows. On by default; turn off with **Apply map layer filters** in Performance Settings to report on every feature in the service.
+- PDF **Layout Style** now works. Table (the default, as before), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band of the table). It applies to a layer with one record; several records always use the table. The old Cards choice prints as Two-Column.
+- The help guide explains reports on a selection when the Generate Report action is set up for one.
+- Jest tests for the query helpers, calculated fields, the help guide and source rules (no esri imports in settings, every translation key exists, versions agree). Run from `client`: `npx.cmd jest --config "your-extensions/widgets/property-report/jest.config.js"`. They stay out of the release zip.
+
+### Changed
+
+- Settings read service fields with `esri/request`, so a secured layer typed in by URL loads its fields with the signed-in user's token instead of failing with 401 or 403.
+- The widget follows the app theme: its colors come from the theme's tokens, so dark and custom themes apply to the report, not only the panel background.
+- PDF metadata: the language defaults to the app language, the author to the organization name in the PDF header, and the creator to "Property Report" in the app language. Values typed in settings still win. The Table of Contents, map, chart and table text defaults follow the app language too.
+- Settings messages that were English only (field fetch errors, settings file errors, Loading...) come from the translations.
+
 ## 1.4.0 (2026-12-01)
 
 ### Added

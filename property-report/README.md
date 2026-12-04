@@ -2,7 +2,7 @@
 
 A comprehensive property lookup and reporting widget for ArcGIS Experience Builder applications. Search for a property by address, parcel number, or map click, then view detailed information from multiple data sources in a unified, configurable report, and export it to an accessible, branded PDF.
 
-Built for **ArcGIS Experience Builder Developer Edition 1.21** (Maps SDK 5.x, React 19). Earlier releases ran on 1.19 and 1.20; 1.18 and below (React 18) are not supported. The design and functionality were heavily informed by the reporting tool on [PortlandMaps.com](https://www.portlandmaps.com/).
+Built for **ArcGIS Experience Builder Developer Edition 1.22** (Maps SDK 5.2, React 19). Earlier releases ran on 1.19 to 1.21; 1.18 and below (React 18) are not supported. The design and functionality were heavily informed by the reporting tool on [PortlandMaps.com](https://www.portlandmaps.com/).
 
 - **Author:** Brian McLeer, GIS Administrator/Developer, City of Grand Junction, CO
 - **License:** Apache-2.0
@@ -98,6 +98,7 @@ Exact versions are pinned in `package.json` and frozen in `package-lock.json`.
 ### PDF export
 - Branded header (logo, title/subtitle with field tokens, colors), property summary, tables, charts as images, related data, optional table of contents, page numbers, and footer with disclaimer.
 - Page size (Letter, Legal, A4, Tabloid), orientation, margins, colors, fonts, large-text accessibility mode, and section numbering are all configurable.
+- **Layout Style** for a layer with one record: Table, Two-Column (label then value) or Auto.
 - **Accessible output:** tagged structure, document language, alt text for images/logos/charts, and marked table headers.
 
 ### Coordinate display
@@ -118,6 +119,7 @@ All configuration happens in the widget's **Settings** panel in Experience Build
 - **Property Preview:** image dimensions, basemap, zoom, action buttons, logo.
 - **Sections & Layers:** titles, table/chart options, rich text, buffers, field selection/ordering/aliases, row interactions, related tables, nearby features, and per-section alert rules.
 - **Report Options:** plain-language summary template, shareable-link URL parameter and auto-open behavior, and individual on/off switches for comparison, report links, CSV export, and recent searches (all on by default).
+- **Performance Settings:** client-side querying, and **Apply map layer filters** (on by default) so the report keeps the filter a map layer has.
 - **Highlight Layer:** point/line/polygon symbols and auto-clear behavior.
 - **PDF Export:** header, footer, style, table of contents, content toggles, and accessibility (language, title metadata, alt-text templates).
 - **Coordinate Display:** coordinate system, format, precision.
@@ -150,6 +152,8 @@ This widget records anonymous usage counts and errors so the GIS Division can se
 
 **Every page shows "the widget could not load due to an unexpected error" after adding the widget (Experience Builder 1.21).** The widget's dependencies did not install, and the failure is printed in the `pnpm start` window above the webpack output, not in the browser. Look for `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH` or `LIFECYCLE Command failed with exit code 1` under a line that says `Installing dependencies in ...\property-report`. This happens when a `pnpm-lock.yaml` from an earlier install (versions before 1.2.6 carried an `overrides` entry) meets a newer pnpm. Stop the client, delete `property-report\node_modules` and `property-report\pnpm-lock.yaml`, make sure `property-report\package-lock.json` is present (re-download this release if not), then run `pnpm ci` and `pnpm start` in `client` again. Once the install succeeds, every page comes back, including pages that never used this widget.
 
+**Report shows fewer records than the service has.** The map layer has a filter, and the report keeps it (1.4.1). Turn off **Apply map layer filters** in Performance Settings to report on every feature.
+
 **Export PDF highlights but nothing happens.** Fixed in 1.2.5. If you still see it, your browser is running an older compiled build: stop and restart the client (`pnpm start`), then hard-reload the page (Ctrl+Shift+R).
 
 ---
@@ -164,6 +168,7 @@ Please report bugs, ideas, questions, and enhancement requests on the [Esri Comm
 
 Full history is in `CHANGELOG.md`.
 
+- **2026-12-04 (v1.4.1):** Esri check for Experience Builder 1.22: geometry operators instead of the deprecated geometry engine, correct buffer and nearby distances on Web Mercator and state plane maps, safer search queries, cancelled stale searches, signed-in geocoder requests, reduced motion, and translated counts in the widget and PDF. Also: the report keeps map layer filters, the PDF Layout Style setting works, secured layers load fields in settings, the widget follows the app theme colors, and a Jest test suite.
 - **2026-12-01 (v1.4.0):** Calculated fields (a formula over a record's other fields, such as a percent) and reports on a whole selection of features through the Generate Report action.
 - **2026-12-01 (v1.3.2):** PDF tables with several records print one header row with the records listed under it. Text IDs with spaces (parcel numbers) are no longer cut short by a Number format, and years no longer show a thousands separator.
 - **2026-11-25 (v1.3.1):** Coordinates and point projection work again on Experience Builder 1.21 (Maps SDK 5.x replaced the projection module). Map graphics layers load with the widget instead of on demand. Docs and housekeeping brought up to the widget playbook.

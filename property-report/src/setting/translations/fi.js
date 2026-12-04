@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "Peittokerroin geometrian ympärillä, kun käytetään Fit to Geometry -tilaa. 1,0 = ei pehmustetta (geometria täyttää koko kartan), 1,2 = 20% pehmustetta (oletusarvo), 1,5 = 50% pehmustetta. Korkeammat arvot näyttävät enemmän kontekstia ominaisuuden ympärillä.",
         dataLayout: "Tietojen asettelu",
         layoutStyle: "Asettelutyyli",
-        howSingleRecordDataIsArranged: "Miten yhden tietueen tiedot on järjestetty: Kaksi-Column (merkki: arvo paria), taulukko (rivit/sarakkeet), kortit (laatikkoryhmät), Auto (valinnat perustuu tietueen määrä).",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "Kahden sarakkeen summa",
         sectionHeaders: "Jaoston otsikot",
         backgroundColorForSectionHeaderBars: "Taustaväri osion otsikkopalkkien PDF. Sen pitäisi olla ristiriidassa luettavuutta koskevan valkoisen tekstin kanssa.",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "Ladataan...",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

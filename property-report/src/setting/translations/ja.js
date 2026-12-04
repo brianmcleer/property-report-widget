@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "Fit を Geometry モードに使用するとジオメトリの周りのパディング係数。 1.0 = パディングなし (ジオメトリはマップ全体を満たします), 1.2 = 20% パディング (デフォルト), 1.5 = 50% パディング. より高い値は、機能の周りのより多くのコンテキストを表示します。",
         dataLayout: "データレイアウト",
         layoutStyle: "レイアウトスタイル",
-        howSingleRecordDataIsArranged: "シングルレコードのデータ配置方法:2列(ラベル:値ペア)、テーブル(列/列)、カード(ボックスグループ)、オート(レコードカウントに基づいて選択)。",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "2列コラム",
         sectionHeaders: "セクションヘッダ",
         backgroundColorForSectionHeaderBars: "PDFのセクションヘッダバーの背景色。 読みやすさのための白いテキストと対照的である必要があります。",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "読み込んでいます...",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

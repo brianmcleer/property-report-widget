@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "Facteur de padding autour de la géométrie lors de l'utilisation du mode Fit to Geometry. 1,0 = pas de rembourrage (la géométrie remplit la carte entière), 1,2 = 20 % de rembourrage (par défaut), 1,5 = 50 % de rembourrage. Les valeurs plus élevées montrent plus de contexte autour de la fonctionnalité.",
         dataLayout: "Présentation des données",
         layoutStyle: "Style de présentation",
-        howSingleRecordDataIsArranged: "Comment les données d'un seul enregistrement sont disposées : deux colonnes (étiquette : paires de valeurs), tableau (lignes/colonnes), cartes (groupes encadrés), auto (choix basées sur le nombre d'enregistrements).",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "Deux colonnes",
         sectionHeaders: "En-têtes de section",
         backgroundColorForSectionHeaderBars: "Couleur de fond pour les barres d'en-tête de section dans le PDF. Doit contraster avec le texte blanc pour la lisibilité.",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "Chargement...",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

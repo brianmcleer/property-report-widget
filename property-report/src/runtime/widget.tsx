@@ -14,6 +14,7 @@ import { buildHelpSections } from './helpSections'
 import type { HelpFeatures } from './helpSections'
 import { useTokens } from './theme'
 import { compileFormula } from './calc'
+import { isPlainFieldName, sqlLiteral, searchWhere, andWhere, toStrictNumber, haversineMeters, normalizeServiceUrl, layerServiceUrl, findLayerFilter } from './queryHelpers'
 // PDF libraries are imported statically. They used to be lazy-loaded with a
 // dynamic import(), which makes webpack emit a separate chunk fetched at click
 // time. On several deployments that chunk could not be loaded (path prefix,
@@ -46,7 +47,10 @@ import {
 import Point from 'esri/geometry/Point'
 import Extent from 'esri/geometry/Extent'
 import Graphic from 'esri/Graphic'
-import * as geometryEngine from 'esri/geometry/geometryEngine'
+import * as bufferOperator from 'esri/geometry/operators/bufferOperator'
+import * as geodesicBufferOperator from 'esri/geometry/operators/geodesicBufferOperator'
+import * as unionOperator from 'esri/geometry/operators/unionOperator'
+import esriRequest from 'esri/request'
 import SpatialReference from 'esri/geometry/SpatialReference'
 import FeatureLayer from 'esri/layers/FeatureLayer'
 import GraphicsLayer from 'esri/layers/GraphicsLayer'
@@ -55,7 +59,7 @@ import Polyline from 'esri/geometry/Polyline'
 import { beacon } from '../shared/beacon'
 import type { BeaconHandle } from '../shared/beacon'
 import __i18nDefaults from './translations/default'
-import { __locale, __setIntl, __tc } from './i18n-t'
+import { __locale, __setIntl, __tc, __m } from './i18n-t'
 let __i18nIntl: any = null
 /** Module translator: app language via the widget intl, English from default.ts, {name} values filled. */
 const __t = (id: string, values?: { [key: string]: any }): string => {
@@ -98,29 +102,117 @@ const html2canvas: any = (html2canvasModule as any) || null
 const pdfLibsReady = (): boolean => typeof jsPDF === 'function' && typeof html2canvas === 'function'
 const loadPdfLibs = async (): Promise<void> => {
     if (pdfLibsReady()) return
-    throw new Error('the PDF libraries did not load. In the Experience Builder client folder run "pnpm ci" (1.21 and later) or "npm ci" (1.20 and earlier), restart the client, then hard-reload the page')
+    throw new Error(__t('pdfLibrariesMissing'))
 }
 
 const { useState, useRef, useMemo, useCallback, useEffect } = React
 
+// =====================================================
+// MAPS SDK HELPERS (Experience Builder 1.22, Maps SDK 5.2)
+// =====================================================
+
+// Maps SDK 5.2 renamed the operator functions (bufferExecute, unionExecuteMany, projectExecute,
+// geodesicBufferLoad ...) and deprecated the bare execute()/load(). 5.1 (Experience Builder 1.21)
+// only has the bare names, so take the new one when it exists.
+const opFn = (mod: any, name: string, legacyName: string): any =>
+    (mod && typeof mod[name] === 'function') ? mod[name] : (mod ? mod[legacyName] : undefined)
+
+let geodesicBufferReady: Promise<void> | null = null
+const loadGeodesicBuffer = (): Promise<void> => {
+    if (!geodesicBufferReady) {
+        const isLoaded = opFn(geodesicBufferOperator, 'geodesicBufferIsLoaded', 'isLoaded')
+        const load = opFn(geodesicBufferOperator, 'geodesicBufferLoad', 'load')
+        geodesicBufferReady = (typeof isLoaded === 'function' && isLoaded()) || typeof load !== 'function'
+            ? Promise.resolve()
+            : Promise.resolve(load()).catch((e: any) => { geodesicBufferReady = null; throw e })
+    }
+    return geodesicBufferReady
+}
+
+/**
+ * Buffers a geometry by a ground distance. Maps in Web Mercator or a geographic system are
+ * buffered geodesically: a planar buffer there is measured in stretched map units, so 100 ft
+ * covered only about 78 ft on the ground at Grand Junction's latitude. Local systems (state
+ * plane, UTM) use a planar buffer in the given unit. Resolves null when the buffer fails or
+ * comes back empty, for example a negative distance on a narrow parcel.
+ */
+const bufferGeometry = async (geometry: any, distance: number, unit: string): Promise<any | null> => {
+    try {
+        if (!geometry || !distance || !isFinite(distance)) return null
+        const sr = geometry.spatialReference
+        let out: any
+        if (sr && (sr.isGeographic || sr.isWebMercator)) {
+            await loadGeodesicBuffer()
+            out = opFn(geodesicBufferOperator, 'geodesicBufferExecute', 'execute')(geometry, distance, { unit })
+        } else {
+            out = opFn(bufferOperator, 'bufferExecute', 'execute')(geometry, distance, { unit })
+        }
+        return out && Array.isArray(out.rings) && out.rings.length > 0 ? out : null
+    } catch (e) {
+        return null
+    }
+}
+
+/** Merges several geometries into one, or null. */
+const unionGeometries = (geometries: any[]): any | null => {
+    try {
+        if (!geometries || geometries.length === 0) return null
+        if (geometries.length === 1) return geometries[0]
+        return opFn(unionOperator, 'unionExecuteMany', 'executeMany')(geometries) ?? null
+    } catch (e) {
+        return null
+    }
+}
+
+/** True for the error a cancelled request rejects with. Not a failure: newer work replaced it. */
+const isAbortError = (e: any): boolean => !!e && (e.name === 'AbortError' || e.name === 'request:aborted' || /abort/i.test(String(e.message || '')))
+
+/** The visitor asked the system for less motion: no chart animation, no animated map moves. */
+const reduceMotion = (): boolean => {
+    try { return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch (e) { return false }
+}
+const goToMotion = (): { animate: boolean } => ({ animate: !reduceMotion() })
+
+/** A counted phrase from the translations: `<id>One` for 1, `<id>Many` otherwise, with {count} filled. */
+const countText = (id: string, count: number, values?: { [key: string]: any }): string =>
+    __t(`${id}${count === 1 ? 'One' : 'Many'}`, { ...(values || {}), count: String(count) })
+
+/** Longitude and latitude of a point in any system, or null when it cannot be worked out. */
+const toLonLat = (p: any): [number, number] | null => {
+    try {
+        if (!p || typeof p.x !== 'number' || typeof p.y !== 'number') return null
+        const sr = p.spatialReference
+        if (!sr || sr.isGeographic || sr.wkid === 4326 || sr.wkid === 4269) return [p.x, p.y]
+        // Web Mercator points carry their longitude and latitude
+        if (sr.isWebMercator && typeof p.longitude === 'number' && typeof p.latitude === 'number' && isFinite(p.longitude) && isFinite(p.latitude)) {
+            return [p.longitude, p.latitude]
+        }
+        if (projection) {
+            const q = projection.project(p, new SpatialReference({ wkid: 4326 }))
+            if (q && isFinite(q.x) && isFinite(q.y)) return [q.x, q.y]
+        }
+    } catch (e) { /* fall through */ }
+    return null
+}
 
 // =====================================================
 // REST GEOCODING HELPERS
-// Use ArcGIS REST API directly; avoids esri/rest/Locator
-// module casing conflict on Windows in JSAPI 5.x
+// Call the geocode service operations directly; avoids esri/rest/Locator
+// module casing conflict on Windows in JSAPI 5.x. esri/request (not fetch)
+// so a secured locator gets the signed-in user's token, sent in the form
+// body rather than the address, and so a request can be cancelled.
 // =====================================================
+
+const postGeocoder = async (url: string, params: Record<string, string>, signal?: AbortSignal): Promise<any> => {
+    const response: any = await esriRequest(url, { method: 'post', query: { f: 'json', ...params }, responseType: 'json', signal })
+    return response?.data ?? {}
+}
 
 const restGeocode = async (geocoderUrl: string, singleLine: string): Promise<Point | null> => {
     try {
-        const params = new URLSearchParams({
-            f: 'json', SingleLine: singleLine, maxLocations: '1', outFields: 'Match_addr'
+        const data = await postGeocoder(`${geocoderUrl}/findAddressCandidates`, {
+            SingleLine: singleLine, maxLocations: '1', outFields: 'Match_addr'
         })
-        const resp = await fetch(`${geocoderUrl}/findAddressCandidates`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: params.toString()
-        })
-        const data = await resp.json()
         if (data.candidates?.length > 0) {
             const loc = data.candidates[0].location
             return new Point({ x: loc.x, y: loc.y, spatialReference: data.spatialReference ?? { wkid: 4326 } })
@@ -131,33 +223,25 @@ const restGeocode = async (geocoderUrl: string, singleLine: string): Promise<Poi
 
 const restReverseGeocode = async (geocoderUrl: string, point: Point): Promise<string | null> => {
     try {
-        const params = new URLSearchParams({
-            f: 'json',
+        const data = await postGeocoder(`${geocoderUrl}/reverseGeocode`, {
             location: JSON.stringify({ x: point.x, y: point.y, spatialReference: { wkid: point.spatialReference?.wkid ?? 4326 } })
         })
-        const resp = await fetch(`${geocoderUrl}/reverseGeocode`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: params.toString()
-        })
-        const data = await resp.json()
         return data.address?.Match_addr || data.address?.Address || null
     } catch (e) { console.warn('Reverse geocoding failed:', e) }
     return null
 }
 
-const restSuggest = async (geocoderUrl: string, text: string, location?: any): Promise<Array<{ text: string }>> => {
+const restSuggest = async (geocoderUrl: string, text: string, location?: any, signal?: AbortSignal): Promise<Array<{ text: string }>> => {
     try {
-        const params = new URLSearchParams({ f: 'json', text, maxSuggestions: '5' })
-        if (location) params.set('location', JSON.stringify({ x: location.x, y: location.y }))
-        const resp = await fetch(`${geocoderUrl}/suggest`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: params.toString()
-        })
-        const data = await resp.json()
+        const params: Record<string, string> = { text, maxSuggestions: '5' }
+        if (location) {
+            // A bare {x, y} is read as WGS84 by the service; send the map's system with it
+            const wkid = location.spatialReference?.wkid
+            params.location = JSON.stringify(wkid ? { x: location.x, y: location.y, spatialReference: { wkid } } : { x: location.x, y: location.y })
+        }
+        const data = await postGeocoder(`${geocoderUrl}/suggest`, params, signal)
         return data.suggestions ?? []
-    } catch (e) { console.warn('Suggest failed:', e) }
+    } catch (e) { if (!isAbortError(e)) console.warn('Suggest failed:', e) }
     return []
 }
 
@@ -167,9 +251,11 @@ const restSuggest = async (geocoderUrl: string, text: string, location?: any): P
 // =====================================================
 const PDF_ACCESSIBILITY_DEFAULTS = {
     // Document metadata (WCAG 2.4.2 Page Titled)
-    documentLanguage: 'en-US',
-    documentAuthor: 'GIS Division',
-    documentCreator: 'Property Report Widget',
+    // Language, author and creator are filled at export time: the app language, the organization
+    // name from the PDF header settings, and the widget name. Empty here means "use those".
+    documentLanguage: '',
+    documentAuthor: '',
+    documentCreator: '',
 
     // Alt text settings (WCAG 1.1.1 Non-text Content)
     includeMapAltText: true,
@@ -225,6 +311,9 @@ const theme = {
     sectionHeader: '#1A6B7C',
     sectionHeaderBg: '#E8F4F8',
 
+    // Text on a primary-colored fill
+    onPrimary: '#FFFFFF',
+
     // Status - meets 4.5:1 on respective backgrounds
     error: '#B81C1C',
     errorBg: '#FFF5F5',
@@ -238,6 +327,35 @@ const theme = {
 }
 
 const CHART_COLORS = theme.chart
+
+/**
+ * Point the widget's palette at the Experience's theme (WIDGETHANDOFF 11.2), so text, surfaces,
+ * borders, links and focus rings follow the app's colors and light or dark mode. Runs on every
+ * render of the widget, before anything reads `theme`. The values above stay as the fallback when
+ * a theme lacks one. Chart colors stay the accessible palette; colors set in the widget settings
+ * (PDF, highlights) are the builder's choice and are not touched.
+ */
+const syncThemeFromTokens = (tk: any): void => {
+    if (!tk) return
+    const set = (key: string, value: any): void => { if (typeof value === 'string' && value.trim()) (theme as any)[key] = value }
+    set('white', tk.surface)
+    set('bg', tk.surface)
+    set('bgAlt', tk.background)
+    set('border', tk.divider)
+    set('borderLight', tk.divider)
+    set('textPrimary', tk.text)
+    set('textSecondary', tk.textSecondary)
+    set('textMuted', tk.textSecondary)
+    set('link', tk.primary)
+    set('linkHover', tk.primary)
+    set('focus', tk.primary)
+    set('focusOutline', tk.primary)
+    set('onPrimary', tk.primaryText)
+    set('error', tk.danger)
+    set('sectionHeaderBg', tk.infoBg)
+    // Map symbols read this through hexToRgb, so only take a hex value
+    if (typeof tk.primary === 'string' && /^#?[0-9a-f]{6}$/i.test(tk.primary.trim())) set('sectionHeader', tk.primary)
+}
 
 // =====================================================
 // UTILITY: Click protection handlers
@@ -922,7 +1040,7 @@ const getStyles = (themeColors: { primary: string; primaryDark: string; primaryL
 
     .rich-text-btn-primary {
         background: var(--theme-primary);
-        color: ${theme.white};
+        color: ${theme.onPrimary};
         border-color: var(--theme-primary);
     }
 
@@ -1257,7 +1375,7 @@ const getStyles = (themeColors: { primary: string; primaryDark: string; primaryL
 
     .row-zoom-btn:hover {
         background: var(--theme-primary);
-        color: ${theme.white};
+        color: ${theme.onPrimary};
         border-color: var(--theme-primary);
     }
 
@@ -2691,11 +2809,22 @@ const toSelectionGeometry = (g: any): any => {
     return null
 }
 
-const sameServiceUrl = (a?: string | null, b?: string | null): boolean => {
-    if (!a || !b) return false
-    const norm = (u: string): string => u.split('?')[0].replace(/\/+$/, '').toLowerCase()
-    return norm(a) === norm(b)
+/** True when some widget in the app runs this widget's Generate Report action with "Report on the whole selection" on. */
+const selectionReportConfigured = (widgetId: string): boolean => {
+    try {
+        const configs: any = (getAppStore().getState() as any)?.appConfig?.messageConfigs || {}
+        return Object.keys(configs).some((key: string) => {
+            const actions: any[] = configs[key]?.actions || []
+            return (Array.isArray(actions) ? actions : Object.values(actions)).some((a: any) =>
+                a && a.widgetId === widgetId && a.actionName === 'generateReport' && a.config?.reportOnSelection === true)
+        })
+    } catch (e) {
+        return false
+    }
 }
+
+const sameServiceUrl = (a?: string | null, b?: string | null): boolean =>
+    !!a && !!b && normalizeServiceUrl(a) === normalizeServiceUrl(b)
 
 interface SectionResult {
     sectionConfig: SectionConfig
@@ -2788,15 +2917,6 @@ const hexToRgb = (hex: string): number[] => {
         parseInt(result[2], 16),
         parseInt(result[3], 16)
     ] : [26, 107, 124]
-}
-
-// A string is a number only when the whole of it is one. parseFloat('10026 01001') is 10026,
-// which cut text IDs such as parcel numbers short when a Number format was applied.
-const toStrictNumber = (val: any): number => {
-    if (typeof val === 'number') return val
-    if (typeof val !== 'string') return NaN
-    const s = val.trim()
-    return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? Number(s) : NaN
 }
 
 const formatFieldValue = (val: any, fieldConfig?: FieldConfig): string => {
@@ -3457,7 +3577,7 @@ const NearbySeparateTrigger = ({ nearbyResult, sourceGeometry, parentTitle, onVi
             >
                 <div className="nearby-separate-content">
                     <p className="nearby-separate-count">
-                        {featureCount} {__t("uiNearbyRecord")}{featureCount !== 1 ? 's' : ''} {__t("uiAvailable")}
+                        {countText('nearbyRecordsAvailable', featureCount)}
                     </p>
                     <button
                         type="button"
@@ -3779,7 +3899,7 @@ const RelatedTableDisplay = ({ relatedTable, records, chartConfig, onViewSeparat
             >
                 <div className="related-table-header-left">
                     <span className="related-table-title">{relatedTable.tableName}</span>
-                    <span className="related-table-count">{records.length} {__t("uiRecord")}{records.length !== 1 ? 's' : ''}</span>
+                    <span className="related-table-count">{countText('recordCount', records.length)}</span>
                 </div>
                 <span className={`related-table-toggle ${isOpen ? 'open' : ''}`} aria-hidden="true">▼</span>
             </div>
@@ -3796,7 +3916,7 @@ const RelatedTableDisplay = ({ relatedTable, records, chartConfig, onViewSeparat
                 {relatedTable.displayPane === 'separate' && onViewSeparatePane ? (
                     <div className="related-table-separate-pane-trigger">
                         <p style={{ margin: '0 0 8px', fontSize: '12px', color: theme.textSecondary }}>
-                            {records.length} {__t("uiRelatedRecord")}{records.length !== 1 ? 's' : ''} {__t("uiAvailable")}
+                            {countText('relatedRecordsAvailable', records.length)}
                         </p>
                         <button
                             type="button"
@@ -3851,7 +3971,7 @@ const RelatedTableDisplay = ({ relatedTable, records, chartConfig, onViewSeparat
                             aria-label={__t("uiRecords", { tableName: relatedTable.tableName, length: records.length })}
                         >
                             <caption className="sr-only">
-                                {relatedTable.tableName} - {records.length} {__t("uiRecord")}{records.length !== 1 ? 's' : ''}
+                                {relatedTable.tableName} - {countText('recordCount', records.length)}
                             </caption>
                             <thead>
                                 <tr>
@@ -4067,14 +4187,14 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                                     dataKey={key}
                                     fill={getSeriesColor(key, idx)}
                                     stackId={config.stacked ? 'stack' : undefined}
-                                    isAnimationActive={config.animate}
+                                    isAnimationActive={config.animate && !reduceMotion()}
                                     label={config.showValues ? { position: 'top', fontSize: 10 } : undefined}
                                 />
                             ))
                         ) : (
                             <Bar
                                 dataKey="value"
-                                isAnimationActive={config.animate}
+                                isAnimationActive={config.animate && !reduceMotion()}
                                 label={config.showValues ? { position: 'top', fontSize: 10 } : undefined}
                             >
                                 {data.map((entry: any, index: number) => (
@@ -4103,7 +4223,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                                     stroke={getSeriesColor(key, idx)}
                                     fillOpacity={0.3}
                                     stackId={config.stacked ? 'stack' : undefined}
-                                    isAnimationActive={config.animate}
+                                    isAnimationActive={config.animate && !reduceMotion()}
                                 />
                             ))
                         ) : (
@@ -4113,7 +4233,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                                 fill={config.colorScheme[0]}
                                 stroke={config.colorScheme[0]}
                                 fillOpacity={0.3}
-                                isAnimationActive={config.animate}
+                                isAnimationActive={config.animate && !reduceMotion()}
                             />
                         )}
                     </RechartsAreaChart>
@@ -4136,7 +4256,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                                     stroke={getSeriesColor(key, idx)}
                                     strokeWidth={2}
                                     dot={{ fill: getSeriesColor(key, idx), r: 4 }}
-                                    isAnimationActive={config.animate}
+                                    isAnimationActive={config.animate && !reduceMotion()}
                                 />
                             ))
                         ) : (
@@ -4146,7 +4266,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                                 stroke={config.colorScheme[0]}
                                 strokeWidth={2}
                                 dot={{ fill: config.colorScheme[0], r: 4 }}
-                                isAnimationActive={config.animate}
+                                isAnimationActive={config.animate && !reduceMotion()}
                             />
                         )}
                     </RechartsLineChart>
@@ -4185,7 +4305,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                             cy="50%"
                             outerRadius={Math.min(config.height * 0.32, 70)}
                             dataKey="value"
-                            isAnimationActive={config.animate}
+                            isAnimationActive={config.animate && !reduceMotion()}
                             label={config.showValues ? renderPieLabel : undefined}
                             labelLine={config.showValues ? { stroke: theme.textMuted, strokeWidth: 1 } : false}
                         >
@@ -4232,7 +4352,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                             outerRadius={Math.min(config.height * 0.32, 70)}
                             paddingAngle={2}
                             dataKey="value"
-                            isAnimationActive={config.animate}
+                            isAnimationActive={config.animate && !reduceMotion()}
                             label={config.showValues ? renderDonutLabel : undefined}
                             labelLine={config.showValues ? { stroke: theme.textMuted, strokeWidth: 1 } : false}
                         >
@@ -4260,7 +4380,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                             label={config.showValues ? { position: 'insideStart', fill: '#fff', fontSize: 10 } : undefined}
                             background
                             dataKey="value"
-                            isAnimationActive={config.animate}
+                            isAnimationActive={config.animate && !reduceMotion()}
                         />
                         <RechartsTooltip content={<CustomTooltip />} />
                         {config.showLegend && <RechartsLegend {...legendProps} />}
@@ -4275,7 +4395,7 @@ const EnhancedChart = ({ data, chartConfig, title, skipAnimation }: EnhancedChar
                         <YAxis tick={{ fontSize: 10, fill: theme.textSecondary }} />
                         <RechartsTooltip content={<CustomTooltip />} />
                         {config.showLegend && <RechartsLegend {...legendProps} />}
-                        <Bar dataKey="value" fill={config.colorScheme[0]} isAnimationActive={config.animate} />
+                        <Bar dataKey="value" fill={config.colorScheme[0]} isAnimationActive={config.animate && !reduceMotion()} />
                         <Line type={config.curveType} dataKey="value" stroke={config.colorScheme[1]} strokeWidth={2} />
                     </ComposedChart>
                 )
@@ -4621,7 +4741,10 @@ const Widget = (props: WidgetProps) => {
     // PERF: the widget stylesheet below is a ~2000-line template string. Without
     // memoization it is re-interpolated and re-hashed by emotion on every render,
     // and progressive rendering triggers a render per section. Build it once per theme.
-    const widgetStyles = useMemo(() => getStyles(themeColors), [themeColors])
+    const tokens = useTokens()
+    syncThemeFromTokens(tokens)
+    const themeKey = `${tokens.surface}|${tokens.background}|${tokens.text}|${tokens.textSecondary}|${tokens.divider}|${tokens.primary}|${tokens.primaryText}|${tokens.danger}|${tokens.infoBg}`
+    const widgetStyles = useMemo(() => getStyles(themeColors), [themeColors, themeKey])
 
     const primaryColor = themeColors.primary
     const primaryColorDark = themeColors.primaryDark
@@ -4632,7 +4755,6 @@ const Widget = (props: WidgetProps) => {
     // ---- Recent searches (stored locally in this browser) ----
     const RECENT_SEARCHES_KEY = 'property-report-recent-searches'
     // ---- In-widget help guide (WIDGETHANDOFF Section 10) ----
-    const tokens = useTokens()
     const t = (id: string, values?: Record<string, string>): string => {
         const fallback = (defaultMessages as any)[id] ?? id
         try {
@@ -4677,7 +4799,8 @@ const Widget = (props: WidgetProps) => {
             propertyPreview: !!(config as any).propertyPreview?.enabled,
             csvExport: (config as any).enableCsvExport !== false,
             permalink: (config as any).enablePermalink !== false,
-            comparison: (config as any).enableComparison !== false
+            comparison: (config as any).enableComparison !== false,
+            selectionReports: selectionReportConfigured(props.id)
         }
     }, [config])
 
@@ -4702,6 +4825,10 @@ const Widget = (props: WidgetProps) => {
     const widgetRootRef = useRef<HTMLDivElement>(null)
     const [linkCopied, setLinkCopied] = useState(false)
     const queryRunIdRef = useRef(0)
+    // Cancels the report queries of an older run when a newer search starts, and everything on unmount
+    const reportAbortRef = useRef<AbortController | null>(null)
+    // Cancels suggestion lookups that a newer keystroke has replaced
+    const suggestAbortRef = useRef<AbortController | null>(null)
     // Find ancestor container widgets (sidebars/controllers) of this widget in the app config.
     // Handles widget layouts, sections/views, pages, screens, header, footer, and dialogs,
     // and both layout-reference shapes ({sizeMode: layoutId} or a plain layoutId string).
@@ -5060,10 +5187,14 @@ const Widget = (props: WidgetProps) => {
         const loadProjection = async (): Promise<any> => {
             try {
                 const [op] = await loadArcGISJSAPIModules(['esri/geometry/operators/projectOperator'])
-                if (op && typeof op.execute === 'function') {
+                // 5.2 names (projectExecute, projectLoad, projectIsLoaded), 5.1 names as the fallback
+                const execute = opFn(op, 'projectExecute', 'execute')
+                const isLoaded = opFn(op, 'projectIsLoaded', 'isLoaded')
+                const load = opFn(op, 'projectLoad', 'load')
+                if (typeof execute === 'function') {
                     return {
-                        load: (): Promise<void> => (typeof op.isLoaded === 'function' && op.isLoaded()) ? Promise.resolve() : op.load(),
-                        project: (geometry: any, outSpatialReference: any): any => op.execute(geometry, outSpatialReference)
+                        load: (): Promise<void> => (typeof isLoaded === 'function' && isLoaded()) || typeof load !== 'function' ? Promise.resolve() : load(),
+                        project: (geometry: any, outSpatialReference: any): any => execute(geometry, outSpatialReference)
                     }
                 }
             } catch (e) { /* 4.x: no operators, use the projection module below */ }
@@ -5248,7 +5379,8 @@ const Widget = (props: WidgetProps) => {
                 scale: zoomScale
             }, {
                 duration: 500,
-                easing: 'ease-in-out'
+                easing: 'ease-in-out',
+                ...goToMotion()
             }).catch(err => console.warn('Zoom failed:', err))
         } else {
             // For polygons/lines, zoom to extent with padding, then apply scale if specified
@@ -5259,7 +5391,8 @@ const Widget = (props: WidgetProps) => {
                     scale: zoomScale
                 }, {
                     duration: 500,
-                    easing: 'ease-in-out'
+                    easing: 'ease-in-out',
+                    ...goToMotion()
                 }).catch(err => console.warn('Zoom failed:', err))
             } else {
                 // Otherwise fit to extent with padding
@@ -5268,7 +5401,8 @@ const Widget = (props: WidgetProps) => {
                     padding: { top: 50, bottom: 50, left: 50, right: 50 }
                 }, {
                     duration: 500,
-                    easing: 'ease-in-out'
+                    easing: 'ease-in-out',
+                    ...goToMotion()
                 }).catch(err => console.warn('Zoom failed:', err))
             }
         }
@@ -5284,7 +5418,7 @@ const Widget = (props: WidgetProps) => {
         // Create an array of geometries to zoom to
         const geometries = [sourceGeometry, nearbyGeometry]
 
-        // Use geometryEngine to compute the combined extent
+        // Combine the extents of both geometries
         try {
             // Get extents for both geometries
             const extents: Extent[] = []
@@ -5315,7 +5449,8 @@ const Widget = (props: WidgetProps) => {
                     padding: { top: 50, bottom: 50, left: 50, right: 50 }
                 }, {
                     duration: 500,
-                    easing: 'ease-in-out'
+                    easing: 'ease-in-out',
+                    ...goToMotion()
                 }).catch(err => console.warn('Zoom failed:', err))
                 return
             }
@@ -5335,7 +5470,8 @@ const Widget = (props: WidgetProps) => {
                 padding: { top: 50, bottom: 50, left: 50, right: 50 }
             }, {
                 duration: 500,
-                easing: 'ease-in-out'
+                easing: 'ease-in-out',
+                ...goToMotion()
             }).catch(err => console.warn('Zoom to both features failed:', err))
 
         } catch (err) {
@@ -5346,7 +5482,8 @@ const Widget = (props: WidgetProps) => {
                 padding: { top: 50, bottom: 50, left: 50, right: 50 }
             }, {
                 duration: 500,
-                easing: 'ease-in-out'
+                easing: 'ease-in-out',
+                ...goToMotion()
             }).catch(zoomErr => console.warn('Fallback zoom failed:', zoomErr))
         }
     }, [])
@@ -5891,6 +6028,9 @@ const Widget = (props: WidgetProps) => {
     // Cleanup: remove graphics layer when widget unmounts/closes
     useEffect(() => {
         return () => {
+            // Cancel report and suggestion requests still running
+            reportAbortRef.current?.abort()
+            suggestAbortRef.current?.abort()
             // Clear any pending search timeout
             if (searchTimeout.current) {
                 clearTimeout(searchTimeout.current)
@@ -5993,7 +6133,7 @@ const Widget = (props: WidgetProps) => {
                     shapeQuery.outFields = [layer.objectIdField]
                     shapeQuery.returnGeometry = true
                     if (view?.spatialReference) shapeQuery.outSpatialReference = view.spatialReference
-                    const shapeResult = await layer.queryFeatures(shapeQuery)
+                    const shapeResult = await layer.queryFeatures(shapeQuery)  // whole selection: not cancelled by a newer search
                     shapes = shapeResult.features.map((f: any) => f.geometry).filter((g: any) => !!g)
                 } catch (e) {
                     shapes = []
@@ -6009,7 +6149,7 @@ const Widget = (props: WidgetProps) => {
 
             let shape: any = null
             try {
-                shape = shapes.length === 1 ? shapes[0] : geometryEngine.union(shapes)
+                shape = unionGeometries(shapes)
             } catch (e) {
                 shape = null
             }
@@ -6132,6 +6272,11 @@ const Widget = (props: WidgetProps) => {
 
     const fetchSuggestions = async (text: string) => {
         if (!text.trim() || enabledSources.length === 0) return
+        // Only the newest keystroke's suggestions are shown: cancel the lookups it replaces
+        suggestAbortRef.current?.abort()
+        const suggestController = new AbortController()
+        suggestAbortRef.current = suggestController
+        const suggestSignal = suggestController.signal
         setSearching(true)
         setShowSuggestions(true)
         const allSuggestions: SearchSuggestion[] = []
@@ -6143,7 +6288,7 @@ const Widget = (props: WidgetProps) => {
                     if (mapView?.view?.center) {
                         suggestParams.location = mapView.view.center
                     }
-                    const suggestions = await restSuggest(source.config.geocoderUrl, text, mapView?.view?.center)
+                    const suggestions = await restSuggest(source.config.geocoderUrl, text, mapView?.view?.center, suggestSignal)
                     suggestions.forEach((s: any) => {
                         allSuggestions.push({ text: s.text, sourceName: source.sourceName, sourceType: 'geocoder' })
                     })
@@ -6167,8 +6312,10 @@ const Widget = (props: WidgetProps) => {
                     if (searchFields.length === 0) continue
 
                     const query = layer.createQuery()
-                    const whereClauses = searchFields.map((f: string) => `UPPER(${f}) LIKE '%${text.toUpperCase().replace(/'/g, "''")}%'`)
-                    query.where = whereClauses.join(' OR ')
+                    const where = searchWhere(searchFields, text, query.where)
+                    if (!where) continue
+                    query.where = where
+                    applyMapFilter(query, layerServiceUrl((layer as any).url, (layer as any).layerId))
                     query.outFields = ['*']
                     query.returnGeometry = true
                     query.num = cfg.maxSuggestions || 6
@@ -6178,7 +6325,7 @@ const Widget = (props: WidgetProps) => {
                         query.outSpatialReference = mapView.view.spatialReference
                     }
 
-                    const result = await layer.queryFeatures(query)
+                    const result = await layer.queryFeatures(query, { signal: suggestSignal })
                     result.features.forEach((f: any) => {
                         const displayField = cfg.displayField || searchFields[0]
                         const displayVal = f.attributes[displayField]
@@ -6202,8 +6349,10 @@ const Widget = (props: WidgetProps) => {
                     if (searchFields.length === 0) continue
 
                     const query = layer.createQuery()
-                    const whereClauses = searchFields.map((f: string) => `UPPER(${f}) LIKE '%${text.toUpperCase().replace(/'/g, "''")}%'`)
-                    query.where = whereClauses.join(' OR ')
+                    const where = searchWhere(searchFields, text, query.where)
+                    if (!where) continue
+                    query.where = where
+                    applyMapFilter(query, layerServiceUrl((layer as any).url, (layer as any).layerId))
                     query.outFields = ['*']
                     query.returnGeometry = true
                     query.num = cfg.maxSuggestions || 6
@@ -6213,7 +6362,7 @@ const Widget = (props: WidgetProps) => {
                         query.outSpatialReference = mapView.view.spatialReference
                     }
 
-                    const result = await layer.queryFeatures(query)
+                    const result = await layer.queryFeatures(query, { signal: suggestSignal })
                     result.features.forEach((f: any) => {
                         const displayField = cfg.displayField || searchFields[0]
                         const displayVal = f.attributes[displayField]
@@ -6231,10 +6380,13 @@ const Widget = (props: WidgetProps) => {
                     })
                 }
             } catch (e) {
+                if (suggestSignal.aborted || isAbortError(e)) return
                 console.warn(`Search source ${source.sourceName} failed:`, e)
             }
         }
 
+        // A newer keystroke replaced this lookup; its own results will show
+        if (suggestSignal.aborted) return
         setSuggestions(allSuggestions)
         setSearching(false)
 
@@ -6409,7 +6561,7 @@ const Widget = (props: WidgetProps) => {
         if (geocoderSource?.config.geocoderUrl) {
             try {
                 setLoading(true)
-                setStatusMessage('Searching...')
+                setStatusMessage(t('searching'))
                 const location = await restGeocode(geocoderSource.config.geocoderUrl, effectiveText)
                 if (location) {
                     // Only update displayed text after successful geocode
@@ -6445,10 +6597,45 @@ const Widget = (props: WidgetProps) => {
     // Queries features from layers already loaded in the map
     // Much faster than server queries for visible layers
     // =====================================================
+    // =====================================================
+    // MAP LAYER FILTERS
+    // The report queries each service directly, so a filter the map puts on a layer (its
+    // definition expression, such as "active parcels only") is added to the report's query.
+    // Builders can turn this off in Performance Settings to report on every feature.
+    // =====================================================
+    const mapLayerFilter = (url: string | null | undefined): string | null => {
+        try {
+            if (!url || (config as any).applyMapLayerFilters === false) return null
+            const map = mapViewRef.current?.view?.map
+            if (!map) return null
+            const layers: any[] = []
+            map.allLayers.forEach((layer: any) => {
+                if (layer?.type === 'feature' && layer.url) {
+                    layers.push({ url: layer.url, layerId: layer.layerId, definitionExpression: layer.definitionExpression })
+                }
+                // Map image layers carry the filter on their sublayers
+                const subs = layer?.allSublayers
+                if (subs && typeof subs.forEach === 'function') {
+                    subs.forEach((sub: any) => {
+                        if (sub?.url) layers.push({ url: sub.url, definitionExpression: sub.definitionExpression })
+                    })
+                }
+            })
+            return findLayerFilter(url, layers)
+        } catch (e) {
+            return null
+        }
+    }
+    const applyMapFilter = (query: any, url: string | null | undefined): void => {
+        const filter = mapLayerFilter(url)
+        if (filter) query.where = andWhere(query.where, filter)
+    }
+
     const queryLayerClientSide = async (
         layerUrl: string,
         query: any,
-        mapViewRef: JimuMapView
+        mapViewRef: JimuMapView,
+        signal?: AbortSignal
     ): Promise<any | null> => {
         try {
             // Find the layer in the map by URL
@@ -6482,12 +6669,13 @@ const Widget = (props: WidgetProps) => {
             // Check if layer view supports client-side queries
             if (layerView && typeof layerView.queryFeatures === 'function') {
                 // Perform client-side query
-                const result = await layerView.queryFeatures(query)
+                const result = await layerView.queryFeatures(query, { signal })
                 return result
             }
 
             return null
         } catch (error) {
+            if (isAbortError(error)) throw error
             console.warn('Client-side query failed, will fall back to server:', error)
             return null
         }
@@ -6495,6 +6683,14 @@ const Widget = (props: WidgetProps) => {
 
     const runQueryWithPoint = async (point: Point, selection?: SelectionContext) => {
         if (!mapView) return
+        // A newer search replaces this one: cancel the older run's requests, and number this run
+        // so anything the older run still finishes is thrown away instead of shown.
+        reportAbortRef.current?.abort()
+        const reportController = new AbortController()
+        reportAbortRef.current = reportController
+        const signal = reportController.signal
+        const queryRunId = ++queryRunIdRef.current
+        const isCurrentRun = (): boolean => queryRunId === queryRunIdRef.current
         setIsSelectionReport(!!selection)
         setLoading(true)
         setError(null)
@@ -6515,9 +6711,9 @@ const Widget = (props: WidgetProps) => {
         }
 
         if (selection && selection.shape.type !== 'point' && selection.shape.extent) {
-            Promise.resolve(mapView.view.goTo(selection.shape.extent.clone().expand(1.2))).catch(() => { /* interrupted by the user */ })
+            Promise.resolve(mapView.view.goTo(selection.shape.extent.clone().expand(1.2), goToMotion())).catch(() => { /* interrupted by the user */ })
         } else {
-            mapView.view.goTo({ target: point, zoom: 16 })
+            Promise.resolve(mapView.view.goTo({ target: point, zoom: 16 }, goToMotion())).catch(() => { /* interrupted by the user */ })
         }
 
         // Property outline from the Highlight Layer, before any display offset. Layers set to
@@ -6576,6 +6772,7 @@ const Widget = (props: WidgetProps) => {
                     query.spatialRelationship = 'intersects'
                     query.outFields = ['*']
                     query.returnGeometry = true
+                    applyMapFilter(query, highlightUrl)
 
                     const viewSR = mapView.view.spatialReference
 
@@ -6585,7 +6782,8 @@ const Widget = (props: WidgetProps) => {
                         query.outSpatialReference = viewSR
                     }
 
-                    const result = await highlightFeatureLayer.queryFeatures(query)
+                    const result = await highlightFeatureLayer.queryFeatures(query, { signal })
+                    if (!isCurrentRun()) return
 
                     if (result.features.length > 0) {
                         let geometry = result.features[0].geometry
@@ -6721,18 +6919,20 @@ const Widget = (props: WidgetProps) => {
                         query.spatialRelationship = 'intersects'
                         query.outFields = ['*']
                         query.returnGeometry = false
+                        applyMapFilter(query, headerUrl)
 
                         let result: any | null = null
 
                         // Try client-side query if enabled
                         if (config.enableClientSideQuery && mapView) {
-                            result = await queryLayerClientSide(headerUrl, query, mapView)
+                            result = await queryLayerClientSide(headerUrl, query, mapView, signal)
                         }
 
                         // Fall back to server query
                         if (!result) {
-                            result = await headerLayer.queryFeatures(query)
+                            result = await headerLayer.queryFeatures(query, { signal })
                         }
+                        if (!isCurrentRun()) return
 
                         if (result.features.length > 0) {
                             const attributes = result.features[0].attributes
@@ -6761,7 +6961,6 @@ const Widget = (props: WidgetProps) => {
         // Section queries
         const sections = toMutable<SectionConfig>(config.sections)
         // Progressive rendering: stream each section into the UI the moment its queries finish
-        const queryRunId = ++queryRunIdRef.current
         const streamedSections: (SectionResult | null)[] = new Array(sections.length).fill(null)
         const streamSection = (idx: number, resSec: SectionResult) => {
             if (queryRunId !== queryRunIdRef.current) return
@@ -6798,15 +6997,15 @@ const Widget = (props: WidgetProps) => {
                         const shapeBuffer = Number(lc.bufferDistance) || 0
                         if (shapeBuffer !== 0) {
                             const bufferUnit = lc.bufferUnit || 'feet'
-                            const buffered: any = (() => { try { return geometryEngine.buffer(propertyShape, shapeBuffer, bufferUnit as any) } catch (e) { return null } })()
-                            const bufferedShape: any = Array.isArray(buffered) ? buffered[0] : buffered
+                            const bufferedShape: any = await bufferGeometry(propertyShape, shapeBuffer, bufferUnit)
                             if (bufferedShape && Array.isArray(bufferedShape.rings) && bufferedShape.rings.length > 0) {
                                 queryGeometry = bufferedShape
                             }
                         }
                     } else if (lc.bufferDistance && lc.bufferDistance > 0) {
                         const bufferUnit = lc.bufferUnit || 'feet'
-                        queryGeometry = (() => { try { return geometryEngine.buffer(point, lc.bufferDistance, bufferUnit as any) } catch (e) { return null } })()
+                        // A failed buffer searches at the point rather than sending no geometry (every feature)
+                        queryGeometry = (await bufferGeometry(point, lc.bufferDistance, bufferUnit)) || point
                     }
 
                     // Determine the URL to use - try DataSource first, fall back to layerUrl
@@ -6847,6 +7046,7 @@ const Widget = (props: WidgetProps) => {
                             query.geometry = queryGeometry
                             query.spatialRelationship = 'intersects'
                         }
+                        applyMapFilter(query, queryUrl)
                         query.outFields = ['*']
                         query.returnGeometry = true
 
@@ -6859,12 +7059,12 @@ const Widget = (props: WidgetProps) => {
 
                         // Try client-side query if enabled
                         if (config.enableClientSideQuery && mapView) {
-                            result = await queryLayerClientSide(queryUrl, query, mapView)
+                            result = await queryLayerClientSide(queryUrl, query, mapView, signal)
                         }
 
                         // Fall back to server query if client-side not available or not enabled
                         if (!result) {
-                            result = await layer.queryFeatures(query)
+                            result = await layer.queryFeatures(query, { signal })
                         }
 
                         // Store geometry with attributes for spatial related queries
@@ -6930,7 +7130,7 @@ const Widget = (props: WidgetProps) => {
                                     // Apply buffer if configured
                                     if (relTable.spatialBuffer && relTable.spatialBuffer > 0) {
                                         const bufferUnit = relTable.spatialBufferUnit || 'feet'
-                                        queryGeometry = (() => { try { return geometryEngine.buffer(queryGeometry as Point | any | any, relTable.spatialBuffer, bufferUnit as any) as any } catch (e) { return null } })()
+                                        queryGeometry = (await bufferGeometry(queryGeometry, relTable.spatialBuffer, bufferUnit)) || queryGeometry
                                     }
 
                                     relQuery.geometry = queryGeometry
@@ -6940,10 +7140,10 @@ const Widget = (props: WidgetProps) => {
 
                                 } else if (relTable.relationshipType === 'key' && relTable.primaryKeyField && relTable.foreignKeyField) {
                                     // KEY-BASED RELATIONSHIP - foreign key join
-                                    const keyValues = [...new Set(features.map(f => f[relTable.primaryKeyField!]).filter(v => v != null))]
-                                    if (keyValues.length > 0) {
-                                        const quotedValues = keyValues.map(v => typeof v === 'string' ? `'${v}'` : v)
-                                        relQuery.where = `${relTable.foreignKeyField} IN (${quotedValues.join(',')})`
+                                    const keyValues = [...new Set(features.map(f => f[relTable.primaryKeyField!]).filter(v => v != null && v !== ''))]
+                                    if (keyValues.length > 0 && isPlainFieldName(relTable.foreignKeyField)) {
+                                        // Quotes in a key (O'BRIEN) are doubled; numbers stay numbers
+                                        relQuery.where = `${relTable.foreignKeyField} IN (${keyValues.map(sqlLiteral).join(',')})`
                                     } else {
                                         relQuery.where = '1=0' // No matching keys
                                     }
@@ -6964,7 +7164,7 @@ const Widget = (props: WidgetProps) => {
                                 // Extract domain lookup for related table
                                 const relDomainLookup = await extractDomainLookup(relLayer)
 
-                                const relResult = await relLayer.queryFeatures(relQuery)
+                                const relResult = await relLayer.queryFeatures(relQuery, { signal })
                                 relatedData.push({
                                     tableConfig: relTable,
                                     records: relResult.features.map(f => f.attributes),
@@ -6983,7 +7183,8 @@ const Widget = (props: WidgetProps) => {
 
                     return { layerConfig, features, relatedData, domainLookup: layerDomainLookup }
                 } catch (e) {
-                    console.error(`Query failed for ${layerConfig.layerTitle}:`, e)
+                    // A cancelled run is not a failed layer; its results are thrown away below
+                    if (!isAbortError(e)) console.error(`Query failed for ${layerConfig.layerTitle}:`, e)
                     return { layerConfig, features: [] }
                 }
             }))).filter((lr): lr is LayerResult => lr !== null)
@@ -7196,49 +7397,24 @@ const Widget = (props: WidgetProps) => {
                     const nearbyLayer = getCachedLayer(nearbyLayerUrl)
                     const query = nearbyLayer.createQuery()
 
-                    // Convert search radius to meters for buffer
                     const searchRadiusUnit = nearbyConfig.searchRadiusUnit || 'miles'
                     const searchRadius = nearbyConfig.searchRadius || 5
-                    let searchRadiusMeters = searchRadius
-                    switch (searchRadiusUnit) {
-                        case 'feet': searchRadiusMeters = searchRadius * 0.3048; break
-                        case 'miles': searchRadiusMeters = searchRadius * 1609.34; break
-                        case 'kilometers': searchRadiusMeters = searchRadius * 1000; break
-                    }
 
                     // Await projection module with 2s timeout (resolves immediately if already loaded)
                     await Promise.race([
                         projectionReady,
                         new Promise<void>(resolve => setTimeout(resolve, 2000))
                     ])
-                    let pointLon = point.x
-                    let pointLat = point.y
-                    const pointIsGeographic = (point.spatialReference?.wkid === 4326 || point.spatialReference?.wkid === 4269)
-                    if (!pointIsGeographic && projection) {
-                        try {
-                            const wgs84SR = new SpatialReference({ wkid: 4326 })
-                            const projected = projection.project(point, wgs84SR) as Point
-                            if (projected) { pointLon = projected.x; pointLat = projected.y }
-                        } catch (_e) { /* use raw coords - projection unavailable */ }
-                    }
+                    const pointLonLat = toLonLat(point)
 
-                    // Build extent in native SR using meter offset directly
-                    const bufferedGeometry: any = {
-                        type: 'extent',
-                        xmin: point.x - searchRadiusMeters,
-                        ymin: point.y - searchRadiusMeters,
-                        xmax: point.x + searchRadiusMeters,
-                        ymax: point.y + searchRadiusMeters,
-                        spatialReference: point.spatialReference
-                    }
-
-                    if (!bufferedGeometry) {
-                        console.warn('Nearby query: Failed to create buffer geometry')
-                        return null
-                    }
-
-                    query.geometry = bufferedGeometry
+                    // Let the service draw the search circle: the radius in its real unit around the
+                    // point. Adding meters to map coordinates was only right in a metre-based system;
+                    // it searched 3.28 times too small in a feet system and was badly wrong in degrees.
+                    query.geometry = point
+                    query.distance = searchRadius
+                    query.units = searchRadiusUnit as any
                     query.spatialRelationship = 'intersects'
+                    applyMapFilter(query, nearbyLayerUrl)
                     query.outFields = ['*']
                     query.returnGeometry = true
 
@@ -7249,7 +7425,7 @@ const Widget = (props: WidgetProps) => {
                     } else {
                         query.outSpatialReference = point.spatialReference
                     }
-                    const result = await nearbyLayer.queryFeatures(query)
+                    const result = await nearbyLayer.queryFeatures(query, { signal })
 
                     // Calculate distances and format features
                     const distanceUnit = nearbyConfig.distanceUnit || 'miles'
@@ -7273,39 +7449,18 @@ const Widget = (props: WidgetProps) => {
                                 featurePoint = (f.geometry as any).centroid || (f.geometry as any).extent?.center
                             }
 
-                            // Calculate distance using Haversine (projection already awaited above)
+                            // Ground distance on the sphere from longitude and latitude (projection awaited
+                            // above). Straight-line distance in map units was wrong in Web Mercator (about
+                            // 28% long at this latitude) and in feet systems (read as metres).
                             let distanceMeters = 0
-                            if (featurePoint) {
-                                let fLon = featurePoint.x
-                                let fLat = featurePoint.y
-                                const fWkid = featurePoint.spatialReference?.wkid
-                                const fIsGeographic = (fWkid === 4326 || fWkid === 4269)
-                                const pointWkid = point.spatialReference?.wkid
-                                const sameSR = fWkid && fWkid === pointWkid
-
-                                if (sameSR && !fIsGeographic) {
-                                    // Same projected SR (e.g. UTM 32612): Euclidean distance is accurate in meters
-                                    const dx = fLon - point.x
-                                    const dy = fLat - point.y
-                                    distanceMeters = Math.sqrt(dx * dx + dy * dy)
-                                } else {
-                                    // Project feature to WGS84 if needed and projection is available
-                                    if (!fIsGeographic && projection) {
-                                        try {
-                                            const wgs84SR = new SpatialReference({ wkid: 4326 })
-                                            const proj = projection.project(featurePoint, wgs84SR) as Point
-                                            if (proj) { fLon = proj.x; fLat = proj.y }
-                                        } catch (_e) { /* use raw coords */ }
-                                    }
-                                    // Haversine on geographic coords
-                                    const R = 6371000
-                                    const dLat = (fLat - pointLat) * Math.PI / 180
-                                    const dLon = (fLon - pointLon) * Math.PI / 180
-                                    const aa = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                                        Math.cos(pointLat * Math.PI / 180) * Math.cos(fLat * Math.PI / 180) *
-                                        Math.sin(dLon / 2) * Math.sin(dLon / 2)
-                                    distanceMeters = R * 2 * Math.atan2(Math.sqrt(aa), Math.sqrt(1 - aa))
-                                }
+                            const featureLonLat = toLonLat(featurePoint)
+                            if (pointLonLat && featureLonLat) {
+                                distanceMeters = haversineMeters(pointLonLat, featureLonLat)
+                            } else if (featurePoint) {
+                                // No projection available: map units times the system's metres per unit
+                                const dx = featurePoint.x - point.x
+                                const dy = featurePoint.y - point.y
+                                distanceMeters = Math.sqrt(dx * dx + dy * dy) * (Number(point.spatialReference?.metersPerUnit) || 1)
                             }
 
                             // Convert distance to display unit
@@ -7361,12 +7516,12 @@ const Widget = (props: WidgetProps) => {
                     }
 
                 } catch (err) {
-                    console.error(`Error querying nearby features for ${layerConfig.layerTitle}:`, err)
+                    if (!isAbortError(err)) console.error(`Error querying nearby features for ${layerConfig.layerTitle}:`, err)
                     return {
                         layerConfig,
                         nearbyConfig,
                         features: [],
-                        error: `Failed to query ${layerConfig.layerTitle}`
+                        error: __t('nearbyQueryFailed', { name: layerConfig.layerTitle || '' })
                     }
                 }
             }))).filter((nr): nr is NearbyResult => nr !== null)
@@ -7375,6 +7530,9 @@ const Widget = (props: WidgetProps) => {
             streamSection(sectionIndex, sectionResult)
             return sectionResult
         }))
+
+        // A newer search started while this one ran: its results are the ones to show
+        if (!isCurrentRun()) return
 
         // Determine which sections should be expanded by default
         // Honor the section.expanded config setting (defaults to true if not specified)
@@ -7588,7 +7746,8 @@ const Widget = (props: WidgetProps) => {
                             zoom: 18
                         }, {
                             duration: 500,
-                            easing: 'ease-in-out'
+                            easing: 'ease-in-out',
+                            ...goToMotion()
                         }).catch(err => console.warn('Zoom to current location failed:', err))
                     }
 
@@ -7643,7 +7802,7 @@ const Widget = (props: WidgetProps) => {
             beaconRef.current?.error(libErr, 'export-pdf')
             console.error('PDF export could not start:', libErr)
             setGeneratingPdf(false)
-            setError(__t("pdfExportIsUnavailableValueReload", { value: libErr?.message || 'the PDF libraries could not be loaded' }))
+            setError(__t("pdfExportIsUnavailableValueReload", { value: libErr?.message || __t('pdfLibrariesMissing') }))
             setStatusMessage(t('pdfExportFailedToStart'))
             return
         }
@@ -7754,6 +7913,22 @@ const Widget = (props: WidgetProps) => {
                 ...PDF_ACCESSIBILITY_DEFAULTS,
                 ...configPdfAccessibility
             }
+            // Templates left at their English default follow the app language
+            const pdfTemplate = (value: any, id: string): string =>
+                (typeof value !== 'string' || !value.trim() || value === (__i18nDefaults as any)[id]) ? String(__m[id] ?? value ?? '') : value
+            pdfAccessibility.mapAltTextTemplate = pdfTemplate(pdfAccessibility.mapAltTextTemplate, 'pdfMapAltTemplate')
+            pdfAccessibility.chartAltTextTemplate = pdfTemplate(pdfAccessibility.chartAltTextTemplate, 'pdfChartAltTemplate')
+            pdfAccessibility.tableSummaryTemplate = pdfTemplate(pdfAccessibility.tableSummaryTemplate, 'pdfTableSummaryTemplate')
+            pdfAccessibility.relatedTableSummaryTemplate = pdfTemplate(pdfAccessibility.relatedTableSummaryTemplate, 'pdfRelatedSummaryTemplate')
+            if (!pdfAccessibility.documentLanguage || pdfAccessibility.documentLanguage === 'en-US') {
+                pdfAccessibility.documentLanguage = __locale() || 'en-US'
+            }
+            if (!pdfAccessibility.documentAuthor || pdfAccessibility.documentAuthor === 'GIS Division') {
+                pdfAccessibility.documentAuthor = String((config as any).pdfHeader?.organizationName || '')
+            }
+            if (!pdfAccessibility.documentCreator || pdfAccessibility.documentCreator === 'Property Report Widget') {
+                pdfAccessibility.documentCreator = __t('pdfDocumentCreator')
+            }
 
             // Set document language (WCAG 3.1.1 Language of Page)
             // This helps screen readers announce content in the correct language
@@ -7769,10 +7944,10 @@ const Widget = (props: WidgetProps) => {
             try {
                 doc.setDocumentProperties({
                     title: documentTitle,
-                    subject: 'Property Information Report',
+                    subject: __t('pdfDocumentSubject'),
                     author: pdfAccessibility.documentAuthor,
                     creator: pdfAccessibility.documentCreator,
-                    keywords: 'property, report, GIS, accessibility, WCAG'
+                    keywords: __t('pdfDocumentKeywords')
                 })
             } catch (propError) {
                 console.warn('Could not set PDF properties:', propError)
@@ -8783,7 +8958,7 @@ const Widget = (props: WidgetProps) => {
                 doc.setTextColor(100, 100, 100)
                 doc.setFontSize(9)
                 safeSetFont(activeFontFamily, 'italic')
-                doc.text('(See sections below)', margin + 3, y)
+                doc.text(transliterate(__t('pdfSeeSectionsBelow')), margin + 3, y)
                 y += 8
 
                 // Page break after TOC if configured
@@ -9350,7 +9525,7 @@ const Widget = (props: WidgetProps) => {
                                 doc.text(transliterate(lr.layerConfig.layerTitle), margin + 3, y + 4)
 
                                 // Add record count on the right
-                                const recordCountText = `${lr.features.length} record${lr.features.length !== 1 ? 's' : ''}`
+                                const recordCountText = transliterate(countText('recordCount', lr.features.length))
                                 doc.setFontSize(pdfStyle.largeTextMode ? 9 : 8)
                                 doc.setFont(activeFontFamily, 'normal')
                                 const recordCountWidth = doc.getTextWidth(recordCountText)
@@ -9425,7 +9600,115 @@ const Widget = (props: WidgetProps) => {
                             // under it, and the header repeated at the top of a new page. One record keeps
                             // the header + value pair per band.
                             const multiRecord = maxRows > 1
-                            fieldChunks.forEach((chunkFields, chunkIndex) => {
+
+                            // Layout Style setting. Two column (label | value rows) applies to one record;
+                            // Auto uses it when the fields would not fit in one band of the table. Cards
+                            // (an older choice) is drawn as two column. Not set keeps the table.
+                            const layoutChoice = pdfStyle.dataLayout === 'cards' ? 'two-column' : (pdfStyle.dataLayout || 'table')
+                            const useTwoColumn = !multiRecord && maxRows === 1 &&
+                                (layoutChoice === 'two-column' || (layoutChoice === 'auto' && visibleFields.length > tableMaxColumns))
+                            if (useTwoColumn) {
+                                const feature = lr.features[0]
+                                const labelColWidth = Math.round(contentWidth * 0.35 * 10) / 10
+                                const valueColWidth = contentWidth - labelColWidth
+                                const labelTextWidth = labelColWidth - (tableCellPadding * 2)
+                                const valueTextWidth = valueColWidth - (tableCellPadding * 2)
+                                const lineH = tableDataFontSize * 0.4 * lineHeightMultiplier
+                                const urlFontSize = Math.max(6, minFontSize - 3)
+                                const urlLineHeight = urlFontSize * 0.4
+                                visibleFields.forEach((field: any, rowIndex: number) => {
+                                    const rawValue = feature[field.name]
+                                    let displayText: string
+                                    let cellIsUrl = false
+                                    let cellUrl = ''
+                                    if (rawValue == null || rawValue === '') {
+                                        displayText = '—'
+                                    } else if (field.format?.type === 'link' || isUrl(rawValue)) {
+                                        cellIsUrl = true
+                                        cellUrl = (field.format?.type === 'link' && field.format?.useLinkBaseUrl && field.format?.linkBaseUrl)
+                                            ? field.format.linkBaseUrl + String(rawValue)
+                                            : String(rawValue)
+                                        displayText = transliterate(field.format?.linkText || String(rawValue))
+                                    } else {
+                                        displayText = transliterate(formatFieldValueWithDomain(rawValue, field as FieldConfig, lr.domainLookup))
+                                    }
+
+                                    doc.setFontSize(tableDataFontSize)
+                                    doc.setFont(activeFontFamily, 'bold')
+                                    const labelLines: string[] = doc.splitTextToSize(transliterate(field.alias || field.name), labelTextWidth)
+                                    doc.setFont(activeFontFamily, 'normal')
+                                    const valueLines: string[] = doc.splitTextToSize(String(displayText), valueTextWidth)
+                                    let urlLines: string[] = []
+                                    if (cellIsUrl && pdfStyle.showFullUrlsInPdf && displayText !== cellUrl) {
+                                        doc.setFontSize(urlFontSize)
+                                        urlLines = (doc.splitTextToSize(`(${cellUrl})`, valueTextWidth) as string[]).slice(0, 6)
+                                        doc.setFontSize(tableDataFontSize)
+                                    }
+                                    const rowHeight = Math.max(
+                                        tableRowHeight,
+                                        Math.max(labelLines.length, valueLines.length) * lineH + urlLines.length * urlLineHeight + (tableCellPadding * 2)
+                                    )
+
+                                    if (y > usableHeight - (rowHeight + 10)) {
+                                        doc.addPage()
+                                        y = margin
+                                    }
+
+                                    // Label cell
+                                    doc.setFillColor(tableHeaderBgRgb[0], tableHeaderBgRgb[1], tableHeaderBgRgb[2])
+                                    doc.rect(margin, y, labelColWidth, rowHeight, 'F')
+                                    // Value cell
+                                    if (tableStripedRows && rowIndex % 2 === 0) {
+                                        doc.setFillColor(alternateRowRgb[0], alternateRowRgb[1], alternateRowRgb[2])
+                                        doc.rect(margin + labelColWidth, y, valueColWidth, rowHeight, 'F')
+                                    }
+                                    if (tableShowBorders) {
+                                        doc.setDrawColor(tableBorderRgb[0], tableBorderRgb[1], tableBorderRgb[2])
+                                        doc.setLineWidth(0.2)
+                                        doc.rect(margin, y, contentWidth, rowHeight, 'S')
+                                        doc.line(margin + labelColWidth, y, margin + labelColWidth, y + rowHeight)
+                                    }
+
+                                    let textY = y + tableCellPadding + lineH * 0.8
+                                    doc.setFont(activeFontFamily, 'bold')
+                                    doc.setTextColor(tableHeaderTextRgb[0], tableHeaderTextRgb[1], tableHeaderTextRgb[2])
+                                    labelLines.forEach((line) => {
+                                        doc.text(line, margin + tableCellPadding, textY)
+                                        textY += lineH
+                                    })
+
+                                    textY = y + tableCellPadding + lineH * 0.8
+                                    const valueX = margin + labelColWidth + tableCellPadding
+                                    doc.setFont(activeFontFamily, 'normal')
+                                    if (cellIsUrl) {
+                                        doc.setTextColor(linkRgb[0], linkRgb[1], linkRgb[2])
+                                        valueLines.forEach((line, lineIdx) => {
+                                            if (lineIdx === 0) renderPdfLink(line, valueX, textY, cellUrl)
+                                            else doc.text(line, valueX, textY)
+                                            textY += lineH
+                                        })
+                                        if (urlLines.length > 0) {
+                                            doc.setFontSize(urlFontSize)
+                                            doc.setTextColor(100, 100, 100)
+                                            urlLines.forEach((urlLine) => {
+                                                doc.text(urlLine, valueX, textY)
+                                                textY += urlLineHeight
+                                            })
+                                            doc.setFontSize(tableDataFontSize)
+                                        }
+                                    } else {
+                                        doc.setTextColor(tableDataTextRgb[0], tableDataTextRgb[1], tableDataTextRgb[2])
+                                        valueLines.forEach((line) => {
+                                            doc.text(line, valueX, textY)
+                                            textY += lineH
+                                        })
+                                    }
+                                    doc.setTextColor(tableDataTextRgb[0], tableDataTextRgb[1], tableDataTextRgb[2])
+                                    y += rowHeight
+                                })
+                            }
+
+                            ;(useTwoColumn ? [] as any[][] : fieldChunks).forEach((chunkFields, chunkIndex) => {
                                 let needHeader = true
                                 for (let rowIndex = 0; rowIndex < maxRows; rowIndex++) {
                                     const feature = lr.features[rowIndex]
@@ -9643,7 +9926,7 @@ const Widget = (props: WidgetProps) => {
                                 doc.setTextColor(136, 136, 136)
                                 doc.setFontSize(tableDataFontSize - 1)
                                 safeSetFont(activeFontFamily, 'italic')
-                                doc.text(`... and ${lr.features.length - maxRows} more record${lr.features.length - maxRows !== 1 ? 's' : ''}`, margin + tableCellPadding, y + 4)
+                                doc.text(transliterate(countText('pdfMoreRecords', lr.features.length - maxRows)), margin + tableCellPadding, y + 4)
                                 y += 5
                             }
                             y += 1
@@ -9700,7 +9983,7 @@ const Widget = (props: WidgetProps) => {
                                     doc.setTextColor(51, 51, 51)
                                     doc.setFontSize(tableHeaderFontSize - 1)
                                     doc.setFont(activeFontFamily, 'bold')
-                                    doc.text(`Related: ${relatedTableName} (${relatedRecordCount} record${relatedRecordCount !== 1 ? 's' : ''})`, margin + relatedIndent + 3, y + 4)
+                                    doc.text(transliterate(countText('pdfRelatedTitle', relatedRecordCount, { name: relatedTableName })), margin + relatedIndent + 3, y + 4)
                                     y += 8
 
                                     // Get visible fields for related table in PDF
@@ -9865,7 +10148,7 @@ const Widget = (props: WidgetProps) => {
                                         doc.setTextColor(136, 136, 136)
                                         doc.setFontSize(tableDataFontSize - 2)
                                         safeSetFont(activeFontFamily, 'italic')
-                                        doc.text(`... and ${relData.records.length - relatedMaxRows} more related record${relData.records.length - relatedMaxRows !== 1 ? 's' : ''}`, margin + 8, y + 3)
+                                        doc.text(transliterate(countText('pdfMoreRelatedRecords', relData.records.length - relatedMaxRows)), margin + 8, y + 3)
                                         y += 5
                                     }
                                     y += 2
@@ -9915,14 +10198,14 @@ const Widget = (props: WidgetProps) => {
                         doc.setFontSize(9)
                         safeSetFont(activeFontFamily, 'italic')
                         doc.setTextColor(120, 120, 120)
-                        doc.text('Nearby', margin + 3 + titleWidth + 4, y + 3)
+                        doc.text(transliterate(__t('pdfNearby')), margin + 3 + titleWidth + 4, y + 3)
                         y += 8
 
                         if (nearbyResult.error) {
                             doc.setFontSize(9)
                             safeSetFont(activeFontFamily, 'italic')
                             doc.setTextColor(150, 80, 80)
-                            doc.text(`Error: ${nearbyResult.error}`, margin + 6, y + 3)
+                            doc.text(transliterate(__t('pdfError', { message: nearbyResult.error })), margin + 6, y + 3)
                             y += 6
                             continue
                         }
@@ -9931,7 +10214,7 @@ const Widget = (props: WidgetProps) => {
                             doc.setFontSize(9)
                             safeSetFont(activeFontFamily, 'italic')
                             doc.setTextColor(120, 120, 120)
-                            doc.text(`No nearby ${layerTitle?.toLowerCase() || 'features'} found`, margin + 6, y + 3)
+                            doc.text(transliterate(__t('pdfNoNearbyFeatures')), margin + 6, y + 3)
                             y += 6
                             continue
                         }
@@ -10036,7 +10319,7 @@ const Widget = (props: WidgetProps) => {
                             doc.setFontSize(nearbyDataFontSize - 2)
                             safeSetFont(activeFontFamily, 'italic')
                             const moreCount = nearbyResult.features.length - pdfMaxFeatures
-                            doc.text(`... and ${moreCount} more nearby ${layerTitle?.toLowerCase() || 'feature'}${moreCount !== 1 ? 's' : ''}`, margin + 6, y + 3)
+                            doc.text(transliterate(countText('pdfMoreNearby', moreCount)), margin + 6, y + 3)
                             y += 5
                         }
 
@@ -10674,7 +10957,7 @@ const Widget = (props: WidgetProps) => {
                                     address={displayedSearchText}
                                     onZoom={() => {
                                         if (queryPoint && mapView) {
-                                            mapView.view.goTo({ target: queryPoint, zoom: 18 })
+                                            mapView.view.goTo({ target: queryPoint, zoom: 18 }, goToMotion())
                                         }
                                     }}
                                     mapView={mapView?.view}
@@ -11878,7 +12161,7 @@ const LayerDataSection = ({ layerResult, fields, defaultOpen, tableConfig, onVie
             >
                 <span className="layer-title">{layerResult.layerConfig.layerTitle}</span>
                 <div className="layer-header-right">
-                    <span className="layer-count">{layerResult.features.length} {__t("uiRecord")}{layerResult.features.length !== 1 ? 's' : ''}</span>
+                    <span className="layer-count">{countText('recordCount', layerResult.features.length)}</span>
                     <span className={`layer-toggle ${isOpen ? 'open' : ''}`} aria-hidden="true">▼</span>
                 </div>
             </div>

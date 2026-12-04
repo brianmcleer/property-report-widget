@@ -23,6 +23,7 @@ export interface HelpFeatures {
   csvExport: boolean         // per-section CSV buttons are shown
   permalink: boolean         // the copy-link button is shown
   comparison: boolean        // the compare button is shown
+  selectionReports: boolean  // another widget's selection runs a report on everything selected
 }
 
 type T = (id: string, values?: Record<string, string>) => string
@@ -40,6 +41,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       ...when(f.mapConnected, 'helpFindMapClick'),
       ...when(f.currentLocation, 'helpFindLocation'),
       ...when(f.recentSearches, 'helpFindRecent'),
+      ...when(f.selectionReports, 'helpFindSelection'),
       t('helpFindClear')
     ]
   }

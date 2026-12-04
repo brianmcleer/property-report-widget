@@ -2,6 +2,7 @@
 /** @jsxFrag React.Fragment */
 import { React, jsx, css, Immutable, DataSourceTypes, DataSourceManager, type UseDataSource, type ImmutableArray } from 'jimu-core'
 import { MapWidgetSelector, SettingRow } from 'jimu-ui/advanced/setting-components'
+import { loadArcGISJSAPIModules } from 'jimu-arcgis'
 // DataSourceSelector loaded lazily inside component to avoid module-load failure
 import {
     TextInput,
@@ -34,6 +35,42 @@ const __t = (id: string, values?: { [key: string]: any }): string => {
   return msg.replace(/\{(\w+)\}/g, (m: string, k: string) => (values && values[k] != null ? String(values[k]) : m))
 }
 
+
+/**
+ * Service JSON (f=json) for a layer or table URL. Uses esri/request so the signed-in user's
+ * token goes with the request for secured services; plain fetch only when esri/request cannot load.
+ * Errors come back translated.
+ */
+const fetchServiceJson = async (url: string): Promise<any> => {
+  const statusError = (status: number, text?: string): Error => {
+    if (status === 401 || status === 403 || status === 498 || status === 499) return new Error(__t('fetchAuthRequired', { status }))
+    if (status === 404) return new Error(__t('fetchNotFound'))
+    return new Error(__t('fetchHttpError', { status, text: text || '' }))
+  }
+  let esriRequest: any = null
+  try { [esriRequest] = await loadArcGISJSAPIModules(['esri/request']) } catch (e) { esriRequest = null }
+  let data: any
+  if (typeof esriRequest === 'function') {
+    try {
+      const res = await esriRequest(url, { query: { f: 'json' }, responseType: 'json' })
+      data = res?.data
+    } catch (err: any) {
+      const status = Number(err?.details?.httpStatus || err?.details?.messageCode || err?.details?.raw?.code || 0)
+      if (status) throw statusError(status, err?.message)
+      throw new Error(err?.message || __t('fetchFieldsFailed'))
+    }
+  } else {
+    const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}f=json`)
+    if (!response.ok) throw statusError(response.status, response.statusText)
+    data = await response.json()
+  }
+  if (data?.error) {
+    const code = Number(data.error.code || 0)
+    if (code === 401 || code === 403 || code === 498 || code === 499) throw statusError(code)
+    throw new Error(data.error.message || __t('fetchServiceError', { code: data.error.code }))
+  }
+  return data
+}
 
 // Tip aliased to Tooltip: the component was renamed in ExB 1.20
 const Tip = Tooltip
@@ -1505,7 +1542,7 @@ const Setting = (props: SettingProps) => {
             xml += '      - alternateRowColor, borderColor, linkColor\n'
             xml += '      - fontFamily (helvetica/times/courier/Noto Sans/Roboto/etc/custom)\n'
             xml += '      - customFont (name, regularBase64, boldBase64)\n'
-            xml += '      - dataLayout (table/two-column/cards/auto), twoColumnGap\n'
+            xml += '      - dataLayout (table/two-column/auto; one record only, default: table)\n'
             xml += '      - showSectionBorders, compactMode\n'
             xml += '      - tableHeaderBgColor, tableHeaderTextColor, tableHeaderFontSize\n'
             xml += '      - layerTitleBgColor, layerTitleTextColor\n'
@@ -1559,6 +1596,7 @@ const Setting = (props: SettingProps) => {
             xml += '  PERFORMANCE SETTINGS\n'
             xml += '  =====================================================\n'
             xml += '  - enableClientSideQuery (use LayerView for faster queries)\n'
+            xml += '  - applyMapLayerFilters (keep the map layer filter on report queries, default: true)\n'
             xml += '  \n'
             xml += '  =====================================================\n'
             xml += '  SEARCH & DISPLAY SETTINGS\n'
@@ -1761,12 +1799,12 @@ const Setting = (props: SettingProps) => {
                 // Check for parse errors
                 const parseError = xmlDoc.querySelector('parsererror')
                 if (parseError) {
-                    throw new Error('Invalid XML file format')
+                    throw new Error(__t('invalidXmlFile'))
                 }
 
                 const root = xmlDoc.documentElement
                 if (root.tagName !== 'WidgetSettings') {
-                    throw new Error('Invalid settings file format - missing WidgetSettings root element')
+                    throw new Error(__t('invalidSettingsFile'))
                 }
 
                 // Get version for compatibility handling
@@ -1911,7 +1949,7 @@ const Setting = (props: SettingProps) => {
                 if (importedSettings.defaultTableConfig) details.push('table defaults')
                 if (importedSettings.coordinateSystem || importedSettings.coordinateFormat || importedSettings.showCoordinates !== undefined || importedSettings.enableUseCurrentLocation !== undefined) details.push('coordinate settings')
                 if (importedSettings.combinedMaxSuggestions || importedSettings.showSourceLabels !== undefined) details.push('search settings')
-                if (importedSettings.enableClientSideQuery !== undefined) details.push('performance settings')
+                if (importedSettings.enableClientSideQuery !== undefined || importedSettings.applyMapLayerFilters !== undefined) details.push('performance settings')
                 if (importedSettings.resultsPanelTitle) details.push('panel title')
 
                 const detailStr = details.length > 0 ? ` (${details.join(', ')})` : ''
@@ -1952,23 +1990,7 @@ const Setting = (props: SettingProps) => {
             clearFetchError(errorKey)
 
             try {
-                const response = await fetch(`${layerUrl}?f=json`)
-
-                if (!response.ok) {
-                    if (response.status === 401 || response.status === 403) {
-                        throw new Error(`Authentication required (${response.status}). Use "Select data" for secured services.`)
-                    } else if (response.status === 404) {
-                        throw new Error(`Service not found (404). Check the URL is correct.`)
-                    } else {
-                        throw new Error(`HTTP error ${response.status}: ${response.statusText}`)
-                    }
-                }
-
-                const data = await response.json()
-
-                if (data.error) {
-                    throw new Error(data.error.message || `Service error: ${data.error.code}`)
-                }
+                const data = await fetchServiceJson(layerUrl)
 
                 if (data.fields && data.fields.length > 0) {
                     const fields: AvailableField[] = data.fields.map((f: any) => ({
@@ -1978,10 +2000,10 @@ const Setting = (props: SettingProps) => {
                     }))
                     setHeaderInfoUrlFields(fields)
                 } else {
-                    throw new Error('No fields returned. This may not be a feature layer endpoint.')
+                    throw new Error(__t('fetchNoFields'))
                 }
             } catch (e) {
-                const message = e instanceof Error ? e.message : 'Failed to fetch fields. Check URL and network.'
+                const message = e instanceof Error ? e.message : __t('fetchFieldsFailed')
                 console.error('Failed to fetch header info layer fields:', e)
                 setHeaderInfoUrlFields([])
                 setFetchError(errorKey, message)
@@ -2071,8 +2093,7 @@ const Setting = (props: SettingProps) => {
                 const urlKey = `url:${url}`
                 if (availableFieldsMap[urlKey]) continue // Skip if already loaded
                 try {
-                    const response = await fetch(`${url}?f=json`)
-                    const data = await response.json()
+                    const data = await fetchServiceJson(url)
                     if (data.fields) {
                         const fields: AvailableField[] = data.fields.map((f: any) => ({
                             name: f.name,
@@ -2120,8 +2141,7 @@ const Setting = (props: SettingProps) => {
                 const mapKey = `related-table:${tableId}`
                 if (availableFieldsMap[mapKey]) continue // Skip if already loaded
                 try {
-                    const response = await fetch(`${url}?f=json`)
-                    const data = await response.json()
+                    const data = await fetchServiceJson(url)
                     if (data.fields) {
                         const fields: AvailableField[] = data.fields.map((f: any) => ({
                             name: f.name,
@@ -2155,23 +2175,7 @@ const Setting = (props: SettingProps) => {
         setFetchLoading(prev => ({ ...prev, [errorKey]: true }))
 
         try {
-            const response = await fetch(`${layerUrl}?f=json`)
-
-            if (!response.ok) {
-                if (response.status === 401 || response.status === 403) {
-                    throw new Error(`Authentication required (${response.status}). Use "Select data" for secured services.`)
-                } else if (response.status === 404) {
-                    throw new Error(`Service not found (404). Check the URL is correct.`)
-                } else {
-                    throw new Error(`HTTP error ${response.status}: ${response.statusText}`)
-                }
-            }
-
-            const data = await response.json()
-
-            if (data.error) {
-                throw new Error(data.error.message || `Service error: ${data.error.code}`)
-            }
+            const data = await fetchServiceJson(layerUrl)
 
             if (data.fields && data.fields.length > 0) {
                 const fields: AvailableField[] = data.fields.map((f: any) => ({
@@ -2184,10 +2188,10 @@ const Setting = (props: SettingProps) => {
                     [urlKey]: fields
                 }))
             } else {
-                throw new Error('No fields returned. This may not be a feature layer endpoint.')
+                throw new Error(__t('fetchNoFields'))
             }
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to fetch fields. Check URL and network.'
+            const message = err instanceof Error ? err.message : __t('fetchFieldsFailed')
             console.error('Error fetching fields from URL:', layerUrl, err)
             setFetchError(errorKey, message)
         } finally {
@@ -2208,23 +2212,7 @@ const Setting = (props: SettingProps) => {
         setUrlSourceFieldsLoading(prev => ({ ...prev, [sourceId]: true }))
 
         try {
-            const response = await fetch(`${url}?f=json`)
-
-            if (!response.ok) {
-                if (response.status === 401 || response.status === 403) {
-                    throw new Error(`Authentication required (${response.status}). Use "Select data" for secured services.`)
-                } else if (response.status === 404) {
-                    throw new Error(`Service not found (404). Check the URL is correct.`)
-                } else {
-                    throw new Error(`HTTP error ${response.status}: ${response.statusText}`)
-                }
-            }
-
-            const data = await response.json()
-
-            if (data.error) {
-                throw new Error(data.error.message || `Service error: ${data.error.code}`)
-            }
+            const data = await fetchServiceJson(url)
 
             if (data.fields && data.fields.length > 0) {
                 const fields: AvailableField[] = data.fields.map((f: any) => ({
@@ -2237,10 +2225,10 @@ const Setting = (props: SettingProps) => {
                     [urlKey]: fields
                 }))
             } else {
-                throw new Error('No fields returned. This may not be a feature layer endpoint.')
+                throw new Error(__t('fetchNoFields'))
             }
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to fetch fields. Check URL and network.'
+            const message = err instanceof Error ? err.message : __t('fetchFieldsFailed')
             console.error('Error fetching fields from search source URL:', url, err)
             setFetchError(errorKey, message)
         } finally {
@@ -2867,23 +2855,7 @@ const Setting = (props: SettingProps) => {
         setFetchLoading(prev => ({ ...prev, [errorKey]: true }))
 
         try {
-            const response = await fetch(`${url}?f=json`)
-
-            if (!response.ok) {
-                if (response.status === 401 || response.status === 403) {
-                    throw new Error(`Authentication required (${response.status}). Use "Select data" for secured services.`)
-                } else if (response.status === 404) {
-                    throw new Error(`Service not found (404). Check the URL is correct.`)
-                } else {
-                    throw new Error(`HTTP error ${response.status}: ${response.statusText}`)
-                }
-            }
-
-            const data = await response.json()
-
-            if (data.error) {
-                throw new Error(data.error.message || `Service error: ${data.error.code}`)
-            }
+            const data = await fetchServiceJson(url)
 
             if (data.fields && data.fields.length > 0) {
                 const fields: AvailableField[] = data.fields.map((f: any) => ({
@@ -2896,10 +2868,10 @@ const Setting = (props: SettingProps) => {
                     [urlKey]: fields
                 }))
             } else {
-                throw new Error('No fields returned. This may not be a feature layer/table endpoint.')
+                throw new Error(__t('fetchNoFields'))
             }
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to fetch fields. Check URL and network.'
+            const message = err instanceof Error ? err.message : __t('fetchFieldsFailed')
             console.error('Error fetching related table fields:', url, err)
             setFetchError(errorKey, message)
         } finally {
@@ -3980,6 +3952,22 @@ const Setting = (props: SettingProps) => {
                         <p className="hint-text" style={{ marginTop: '4px' }}>
                             <strong>{t('tip')}</strong> {t('enableThisForSignificantlyFasterQueries')}
                         </p>
+
+                        <SettingRow flow="wrap" label={(
+                            <TooltipLabel
+                                label={t('applyMapLayerFilters')}
+                                tooltip={t('applyMapLayerFiltersTip')}
+                            />
+                        )}>
+                            <Switch
+                                checked={config.applyMapLayerFilters !== false}
+                                onChange={(e) => updateConfig('applyMapLayerFilters', (e.target as HTMLInputElement).checked)}
+                                aria-label={t('applyMapLayerFilters')}
+                            />
+                        </SettingRow>
+                        <p className="hint-text" style={{ marginTop: '4px' }}>
+                            {t('applyMapLayerFiltersHint')}
+                        </p>
                     </div>
                 </div>
             </div>
@@ -4503,7 +4491,7 @@ const Setting = (props: SettingProps) => {
                                                                     onClick={() => fetchSearchSourceUrlFields(source.sourceId, source.url)}
                                                                     aria-label={t('loadFieldsFromUrl')}
                                                                 >
-                                                                    {urlSourceFieldsLoading[source.sourceId] ? 'Loading...' : t('loadFields')}
+                                                                    {urlSourceFieldsLoading[source.sourceId] ? t('loadingEllipsis') : t('loadFields')}
                                                                 </Button>
                                                             </div>
                                                             {fetchErrors[`search:${source.sourceId}`] && (
@@ -6344,7 +6332,7 @@ const Setting = (props: SettingProps) => {
                                                                                     onClick={() => fetchFieldsFromUrl(layer.layerUrl)}
                                                                                     disabled={fetchLoading[`layer:${layer.layerUrl}`]}
                                                                                 >
-                                                                                    {fetchLoading[`layer:${layer.layerUrl}`] ? 'Loading...' : t('fetchFields')}
+                                                                                    {fetchLoading[`layer:${layer.layerUrl}`] ? t('loadingEllipsis') : t('fetchFields')}
                                                                                 </button>
                                                                             )}
                                                                             {fetchErrors[`layer:${layer.layerUrl}`] && (
@@ -7857,7 +7845,7 @@ const Setting = (props: SettingProps) => {
                                                                                                             }}
                                                                                                             disabled={fetchLoading[`related-table:${relTable.tableId}`]}
                                                                                                         >
-                                                                                                            {fetchLoading[`related-table:${relTable.tableId}`] ? 'Loading...' : t('reloadFields')}
+                                                                                                            {fetchLoading[`related-table:${relTable.tableId}`] ? t('loadingEllipsis') : t('reloadFields')}
                                                                                                         </button>
                                                                                                     )}
                                                                                                 </SettingRow>
@@ -7889,7 +7877,7 @@ const Setting = (props: SettingProps) => {
                                                                                                             onClick={() => fetchRelatedTableFields(relTable.tableId, relTable.tableUrl)}
                                                                                                             disabled={fetchLoading[`related-table:${relTable.tableId}`]}
                                                                                                         >
-                                                                                                            {fetchLoading[`related-table:${relTable.tableId}`] ? 'Loading...' : t('fetchFields')}
+                                                                                                            {fetchLoading[`related-table:${relTable.tableId}`] ? t('loadingEllipsis') : t('fetchFields')}
                                                                                                         </button>
                                                                                                     )}
                                                                                                     {fetchErrors[`related-table:${relTable.tableId}`] && (
@@ -8139,7 +8127,7 @@ const Setting = (props: SettingProps) => {
                                                                                                                     onClick={() => fetchRelatedTableFields(relTable.tableId, relTable.tableUrl)}
                                                                                                                     disabled={fetchLoading[`related-table:${relTable.tableId}`]}
                                                                                                                 >
-                                                                                                                    {fetchLoading[`related-table:${relTable.tableId}`] ? 'Loading...' : t('fetchFields')}
+                                                                                                                    {fetchLoading[`related-table:${relTable.tableId}`] ? t('loadingEllipsis') : t('fetchFields')}
                                                                                                                 </Button>
                                                                                                             )}
                                                                                                         </div>
@@ -9150,12 +9138,11 @@ const Setting = (props: SettingProps) => {
 
                                 <Select
                                     size="sm"
-                                    value={pdfStyle.dataLayout || 'two-column'}
+                                    value={pdfStyle.dataLayout === 'cards' ? 'two-column' : (pdfStyle.dataLayout || 'table')}
                                     onChange={(e) => updatePdfStyle({ dataLayout: e.target.value as any })}
                                 >
-                                    <Option value="two-column">{t('twoColumn')}</Option>
                                     <Option value="table">{t('table')}</Option>
-                                    <Option value="cards">{t('cards')}</Option>
+                                    <Option value="two-column">{t('twoColumn')}</Option>
                                     <Option value="auto">{t('auto')}</Option>
                                 </Select>
                             </SettingRow>
@@ -9641,9 +9628,10 @@ const Setting = (props: SettingProps) => {
                                 <SettingRow flow="wrap" label={t('documentLanguage')}>
                                     <Select
                                         size="sm"
-                                        value={pdfAccessibility.documentLanguage || 'en-US'}
+                                        value={pdfAccessibility.documentLanguage || ''}
                                         onChange={(e) => updatePdfAccessibility({ documentLanguage: e.target.value })}
                                     >
+                                        <Option value="">{t('pdfLanguageFromApp')}</Option>
                                         <Option value="af">{t('afrikaans')}</Option>
                                         <Option value="sq">{t('albanianShqip')}</Option>
                                         <Option value="am">{t('amharic')}</Option>
@@ -9787,7 +9775,7 @@ const Setting = (props: SettingProps) => {
                                         size="sm"
                                         value={pdfAccessibility.documentAuthor || ''}
                                         onChange={(e) => updatePdfAccessibility({ documentAuthor: e.target.value })}
-                                        placeholder={t('eGGisDivision')}
+                                        placeholder={t('pdfAuthorPlaceholder')}
                                     />
                                 </SettingRow>
                                 <p className="hint-text" style={{ marginTop: '2px', marginBottom: '0' }}>
@@ -9801,7 +9789,7 @@ const Setting = (props: SettingProps) => {
                                         size="sm"
                                         value={pdfAccessibility.documentCreator || ''}
                                         onChange={(e) => updatePdfAccessibility({ documentCreator: e.target.value })}
-                                        placeholder={t('eGPropertyReportWidget')}
+                                        placeholder={t('pdfCreatorPlaceholder')}
                                     />
                                 </SettingRow>
                                 <p className="hint-text" style={{ marginTop: '2px', marginBottom: '0' }}>

@@ -755,7 +755,7 @@ System.register([], function (e) {
         paddingFactorAroundTheGeometryWhen: "Geometry 모드에 적합 할 때 기하학 주변의 패딩 요소. 1.0 = 패딩 없음 (대칭 전체지도를 채우기), 1.2 = 20 % 패딩 (기본), 1.5 = 50 % 패딩. 더 높은 값은 기능 주위에 더 많은 컨텍스트를 보여줍니다.",
         dataLayout: "데이터 레이아웃",
         layoutStyle: "관련 상품",
-        howSingleRecordDataIsArranged: "단 하나 기록 자료가 배열되는 방법: 2 열 (상표: 가치 쌍), 테이블 (rows/columns), 카드 (boxed 그룹), 자동 (기록 조사에 근거를 두는 선택).",
+        howSingleRecordDataIsArranged: "How a layer with one record is arranged in the PDF: Table (columns, split into bands), Two-Column (one row per field, label then value) or Auto (Two-Column when the fields would not fit in one band). Several records always use the table.",
         twoColumn: "2 열",
         sectionHeaders: "회사 소개",
         backgroundColorForSectionHeaderBars: "PDF의 섹션 헤더 바의 배경 색상. readability를 위한 백색 원본과 대조해야 합니다.",
@@ -1120,7 +1120,22 @@ System.register([], function (e) {
         layerTitle3: "{layerTitle}",
         recordCount: "{recordCount}",
         columnCount: "{columnCount}",
-        tableName2: "{tableName}"
+        tableName2: "{tableName}",
+        fetchAuthRequired: "Authentication required ({status}). Sign in to the portal that hosts this service, or use \"Select data\".",
+        fetchNotFound: "Service not found (404). Check the URL is correct.",
+        fetchHttpError: "HTTP error {status}: {text}",
+        fetchServiceError: "Service error: {code}",
+        fetchNoFields: "No fields returned. This may not be a feature layer or table endpoint.",
+        fetchFieldsFailed: "Failed to fetch fields. Check URL and network.",
+        invalidXmlFile: "Invalid XML file format",
+        invalidSettingsFile: "Invalid settings file format: missing WidgetSettings root element",
+        loadingEllipsis: "불러오는 중...",
+        applyMapLayerFilters: "Apply map layer filters",
+        applyMapLayerFiltersTip: "When a layer in the map has a filter, report queries on that layer keep it, so the report matches what the map shows.",
+        applyMapLayerFiltersHint: "Turn off to report on every feature in the service, ignoring the map filter.",
+        pdfLanguageFromApp: "App language",
+        pdfAuthorPlaceholder: "Empty: organization name from the PDF header",
+        pdfCreatorPlaceholder: "Empty: Property Report"
       })
     }
   }

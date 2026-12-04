@@ -5,7 +5,7 @@ A comprehensive property lookup and reporting widget for ArcGIS Experience Build
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 - **Author:** Brian McLeer, GIS Administrator/Developer, City of Grand Junction, CO
-- **Built for:** ArcGIS Experience Builder Developer Edition 1.21 (Maps SDK 5.x, React 19). Earlier builds ran on 1.19 and 1.20.
+- **Built for:** ArcGIS Experience Builder Developer Edition 1.22 (Maps SDK 5.2, React 19). Earlier builds ran on 1.19 to 1.21.
 - **Discussion, feedback, and original post:** [Property Report Widget on Esri Community](https://community.esri.com/t5/experience-builder-custom-widgets/property-report-widget/bc-p/1705989)
 
 > The widget folder itself lives in [`property-report/`](property-report). This repo wraps it with project files (license, this readme) so it works for both downloading a release and cloning.
@@ -61,7 +61,7 @@ If you clone the repository instead of using the zip, delete `property-report/sr
 
 ## Requirements
 
-- ArcGIS Experience Builder Developer Edition 1.21 (Maps SDK 5.x). Earlier releases of this widget ran on 1.19 and 1.20.
+- ArcGIS Experience Builder Developer Edition 1.22 (Maps SDK 5.2). Earlier releases of this widget ran on 1.19 to 1.21.
 - Earlier editions (1.18 and below) run React 18 and are not supported by this build.
 
 Dependencies (installed automatically, pinned in `property-report/package-lock.json` and `property-report/pnpm-lock.yaml`): recharts, @tanstack/react-table, html2canvas, jspdf.

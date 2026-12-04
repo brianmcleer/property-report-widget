@@ -3,8 +3,8 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "19f500d7125a",
-      "keys": 282,
+      "en": "b5419ba50f30",
+      "keys": 310,
       "hashes": {
         "_widgetLabel": "6107713b546d",
         "_action_generateReport_label": "7ff2ef7dfeb8",
@@ -27,6 +27,7 @@
         "helpFindType": "64c039c94f68",
         "helpFindMapClick": "fd110f5f506d",
         "helpFindLocation": "79e375ef12e5",
+        "helpFindSelection": "23689ca0a6d5",
         "helpFindRecent": "b7b22a42bf76",
         "helpFindClear": "edccdbd27326",
         "helpReadTitle": "b72e3dd94937",
@@ -204,6 +205,33 @@
         "uiViewRecordsInDetailPane": "8431436b1ff3",
         "uiOpensInNewTab2": "975de79084f0",
         "uiRecord": "275a700078f0",
+        "recordCountOne": "7c9da7b86989",
+        "recordCountMany": "add0cff8e70b",
+        "nearbyRecordsAvailableOne": "a57029def3d0",
+        "nearbyRecordsAvailableMany": "2dc94f917e24",
+        "relatedRecordsAvailableOne": "d7829446f6b2",
+        "relatedRecordsAvailableMany": "12df14f0f280",
+        "nearbyQueryFailed": "a1729c7f0539",
+        "pdfLibrariesMissing": "aa7e53d52403",
+        "pdfDocumentCreator": "6107713b546d",
+        "pdfDocumentSubject": "d4256c9ad8ef",
+        "pdfDocumentKeywords": "441133a9fe46",
+        "pdfMapAltTemplate": "3af284ea3a0e",
+        "pdfChartAltTemplate": "9ae782b43339",
+        "pdfTableSummaryTemplate": "b34010fefd78",
+        "pdfRelatedSummaryTemplate": "68b29b76e342",
+        "pdfSeeSectionsBelow": "8d61859aa9c9",
+        "pdfMoreRecordsOne": "da29f0226a2f",
+        "pdfMoreRecordsMany": "76d3239d3441",
+        "pdfRelatedTitleOne": "2cfb13e52570",
+        "pdfRelatedTitleMany": "79baee013b3b",
+        "pdfMoreRelatedRecordsOne": "ebeae1ac40ad",
+        "pdfMoreRelatedRecordsMany": "a69bb4fb2b2a",
+        "pdfNearby": "f1536c351720",
+        "pdfError": "f3d310b8c299",
+        "pdfNoNearbyFeatures": "feb217283ebc",
+        "pdfMoreNearbyOne": "550384a9a9a8",
+        "pdfMoreNearbyMany": "481cf812c366",
         "uiRelatedRecord": "cbcfc7639707",
         "uiViewAllRecordsInDetailView2": "3500911cf568",
         "uiViewRecordsInDetailPane2": "0f0f645341c1",
@@ -291,16 +319,16 @@
       },
       "locales": {
         "ar": {
-          "file": "fe1c4876abdf",
+          "file": "5ef3a6e2a0f4",
           "counts": {
-            "esri": 30,
+            "esri": 31,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -1198,6 +1226,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} السجلات",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "تقرير الممتلكات",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "خريطة تبين موقع {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "الرسم البياني {chartType} تصور {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "جدول البيانات: {layerTitle} - {recordCount} السجلات {columnCount} الأعمدة",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "البيانات ذات الصلة: {tableName} - {recordCount} السجلات {columnCount} الأعمدة",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "تقريبا",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "السجلات ذات الصلة",
               "src": "machine",
@@ -1556,16 +1619,16 @@
           }
         },
         "bg": {
-          "file": "f2cbb834a4cf",
+          "file": "c454698de88c",
           "counts": {
-            "esri": 33,
+            "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -2458,6 +2521,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} записи",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Доклад за собствеността",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Карта, показваща местоположението на {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Показване на диаграмата {chartType} визуализация на {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Таблица с данни: {layerTitle} - {recordCount} записи, {columnCount} колони",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Свързани данни: {tableName} - {recordCount} записи, {columnCount} колони",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Наблизо",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "свързан запис",
               "src": "machine",
@@ -2816,16 +2914,16 @@
           }
         },
         "bs": {
-          "file": "2daf6cf9af7e",
+          "file": "4528f9c51629",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 234,
+            "machine": 240,
             "stale": 0,
-            "missing": 15
+            "missing": 36
           },
           "entries": {
             "_widgetLabel": {
@@ -3703,6 +3801,36 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} zapisa",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Izvješće o svojstvima",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Grafikon prikazuje {chartType} vizualizaciju {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabela podataka: {layerTitle} - {recordCount} zapisi, {columnCount} kolone",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Vezani podaci: {tableName} - {recordCount} zapisi, {columnCount} kolone",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "U blizini",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "Snimljeni zabilješke",
               "src": "machine",
@@ -4001,16 +4129,16 @@
           }
         },
         "ca": {
-          "file": "a2d6cca13133",
+          "file": "e1c0274058e1",
           "counts": {
             "esri": 31,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 21
           },
           "entries": {
             "_widgetLabel": {
@@ -4903,6 +5031,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} registre",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Informe de propietats",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa que mostra la ubicació de {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Visualització de diagrama {chartType} Visualització de {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Taula de dades: {layerTitle} - {recordCount} Registres. {columnCount} Columnes",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Dades relacionades: {tableName} - {recordCount} Registres. {columnCount} Columnes",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "A prop debyCity name (optional, probably does not need a translation)",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "Registre relacionat",
               "src": "machine",
@@ -5261,16 +5424,16 @@
           }
         },
         "cs": {
-          "file": "3ff0324a22f7",
+          "file": "6708ae5053e1",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -6163,6 +6326,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} záznamy",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Zpráva o vlastnictví",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa znázorňující umístění {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Zobrazení grafu {chartType} vizualizace {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabulka údajů: {layerTitle} - {recordCount} záznamy, {columnCount} sloupce",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Související údaje: {tableName} - {recordCount} záznamy, {columnCount} sloupce",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Blízko",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "související záznam",
               "src": "machine",
@@ -6526,16 +6724,16 @@
           }
         },
         "da": {
-          "file": "c1ff4d57eee5",
+          "file": "b47d83423a98",
           "counts": {
-            "esri": 30,
+            "esri": 31,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 251,
+            "machine": 258,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -7433,6 +7631,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} records",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Ejendomsrapport",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Kort der viser placeringen af {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Figur viser {chartType} visualisering af {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Datatabel: {layerTitle} - {recordCount} optegnelser {columnCount} Kolonner",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Relaterede data: {tableName} - {recordCount} optegnelser {columnCount} Kolonner",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "I nærheden",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "relateret record",
               "src": "machine",
@@ -7796,16 +8029,16 @@
           }
         },
         "de": {
-          "file": "5422790624c3",
+          "file": "9752152c9506",
           "counts": {
-            "esri": 33,
+            "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -8698,6 +8931,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} Aufzeichnungen",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Immobilienbericht",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Karte mit dem Standort des {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Karte {chartType} Visualisierung von {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Datentabelle: {layerTitle} - {recordCount} Aufzeichnungen, {columnCount} Spalten",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Verwandte Daten: {tableName} - {recordCount} Aufzeichnungen, {columnCount} Spalten",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "In der Nähe",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "zugehörige Aufzeichnungen",
               "src": "machine",
@@ -9056,16 +9324,16 @@
           }
         },
         "el": {
-          "file": "f47e11eb86b1",
+          "file": "d781003d3c66",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -9958,6 +10226,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} αρχεία",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Έκθεση Ιδιοκτησίας",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Χάρτης που δείχνει τη θέση του {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Γράφημα που δείχνει {chartType} Οπτικοακουστική {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Πίνακας δεδομένων: {layerTitle} - Ναι. {recordCount} αρχεία, {columnCount} στήλες",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Σχετικά δεδομένα: {tableName} - Ναι. {recordCount} αρχεία, {columnCount} στήλες",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Κοντά",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "σχετικό αρχείο",
               "src": "machine",
@@ -10316,16 +10619,16 @@
           }
         },
         "es": {
-          "file": "d9c590a10396",
+          "file": "a72e0d19b04a",
           "counts": {
             "esri": 31,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 251,
+            "machine": 258,
             "stale": 0,
-            "missing": 0
+            "missing": 21
           },
           "entries": {
             "_widgetLabel": {
@@ -11223,6 +11526,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} registros",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Property Report",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa que muestra la ubicación de {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Gráfico mostrando {chartType} visualización de {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Cuadro de datos: {layerTitle} - {recordCount} registros, {columnCount} columnas",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Datos relacionados: {tableName} - {recordCount} registros, {columnCount} columnas",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Cerca",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "conexa",
               "src": "machine",
@@ -11586,16 +11924,16 @@
           }
         },
         "et": {
-          "file": "794443b3d763",
+          "file": "f3cb0a5e9ab0",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -12488,6 +12826,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} dokumendid",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Kinnisvaraaruanne",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Kaart asukohaga {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Diagrammi näitamine {chartType} visualiseerimine {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Andmetabel: {layerTitle} - {recordCount} dokumendid, {columnCount} veerge",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Seotud andmed: {tableName} - {recordCount} dokumendid, {columnCount} veerge",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Läheduses",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "seotud andmed",
               "src": "machine",
@@ -12846,16 +13219,16 @@
           }
         },
         "fi": {
-          "file": "d5a65961d4b4",
+          "file": "56c51cd3b6fd",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -13748,6 +14121,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} tiedot",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Omaisuusraportti",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Kartta, josta käy ilmi sijainti {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Kaavio {chartType} visualisointi {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Taulukko: {layerTitle} - {recordCount} tiedot, {columnCount} sarakkeet",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Lisätietoja: {tableName} - {recordCount} tiedot, {columnCount} sarakkeet",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Lähellä",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "liittyvä tietue",
               "src": "machine",
@@ -14106,16 +14514,16 @@
           }
         },
         "fr": {
-          "file": "1d05f632d3f6",
+          "file": "038671a5a86d",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 251,
+            "machine": 258,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -15013,6 +15421,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} Enregistrements",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Déclaration de biens",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Carte montrant l'emplacement de {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Graphique {chartType} visualisation des {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tableau des données : {layerTitle} - Oui. {recordCount} enregistrements, {columnCount} colonnes",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Données connexes: {tableName} - Oui. {recordCount} enregistrements, {columnCount} colonnes",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "À proximité",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "enregistrement connexe",
               "src": "machine",
@@ -15376,16 +15819,16 @@
           }
         },
         "he": {
-          "file": "a0e50b440bd8",
+          "file": "23fd27298106",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -16283,6 +16726,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} רשומות",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "דיווח רכוש",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "המפה מציגה את המיקום {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "טבלה show {chartType} הדמיה של {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "שולחן נתונים: {layerTitle} - - {recordCount} תקליטים, {columnCount} עמודות",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "נתונים קשורים: {tableName} - - {recordCount} תקליטים, {columnCount} עמודות",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "בקרבת מקום",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "רשומות קשורות",
               "src": "machine",
@@ -16641,16 +17119,16 @@
           }
         },
         "hr": {
-          "file": "69e3f33d5308",
+          "file": "3b6aa56c84a3",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 245,
+            "machine": 252,
             "stale": 0,
-            "missing": 4
+            "missing": 24
           },
           "entries": {
             "_widgetLabel": {
@@ -17538,6 +18016,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} zapisi",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Izvješće o svojini",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Karta koja prikazuje lokaciju {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Grafikon {chartType} vizualizacije {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tablica podataka: {layerTitle} - {recordCount} zapisi, {columnCount} stupci",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Vezani podaci: {tableName} - {recordCount} zapisi, {columnCount} stupci",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "U blizini",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "Vezani zapis",
               "src": "machine",
@@ -17881,16 +18394,16 @@
           }
         },
         "hu": {
-          "file": "4e6534e575d7",
+          "file": "aebe6570c642",
           "counts": {
-            "esri": 30,
+            "esri": 31,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -18783,6 +19296,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} nyilvántartások",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Ingatlanjelentés",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Térkép a hely {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Táblázat {chartType} vizualizáció {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Adattáblázat: {layerTitle} - {recordCount} nyilvántartások, {columnCount} oszlop",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Kapcsolódó adatok: {tableName} - {recordCount} nyilvántartások, {columnCount} oszlop",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "A közelben",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "kapcsolódó nyilvántartás",
               "src": "machine",
@@ -19141,16 +19689,16 @@
           }
         },
         "id": {
-          "file": "58a15ca9255f",
+          "file": "b8a6936cbffd",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 251,
+            "machine": 258,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -20043,6 +20591,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} catatan",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Laporan Properti",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Peta menunjukkan lokasi {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Bagan yang ditampilkan {chartType} visualisasi {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabel data: {layerTitle} - {recordCount} catatan, {columnCount} kolom",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Data terkait: {tableName} - {recordCount} catatan, {columnCount} kolom",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Dekat",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "catatan terkait",
               "src": "machine",
@@ -20411,16 +20994,16 @@
           }
         },
         "it": {
-          "file": "9a168fb5a860",
+          "file": "28dc8e102266",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -21318,6 +21901,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} record",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Relazione sulla proprietà",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mappa che mostra la posizione di {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Grafico mostra {chartType} visualizzazione di {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabella dati: {layerTitle} - No. {recordCount} record, {columnCount} colonne",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Dati correlati: {tableName} - No. {recordCount} record, {columnCount} colonne",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Nelle vicinanze",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "relativo record",
               "src": "machine",
@@ -21676,16 +22294,16 @@
           }
         },
         "ja": {
-          "file": "43b4dcf40ea5",
+          "file": "fcea81be4415",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -22583,6 +23201,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} レコード",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "不動産レポート",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "サイトマップ {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "チャート表示 {chartType} ビジュアル化 {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "データ テーブル: {layerTitle} - - - {recordCount} レコード, {columnCount} コラム",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "関連データ: {tableName} - - - {recordCount} レコード, {columnCount} コラム",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "アクセス",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "関連レコード",
               "src": "machine",
@@ -22941,16 +23594,16 @@
           }
         },
         "ko": {
-          "file": "7192ccb64ac4",
+          "file": "9e5724787cda",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -23848,6 +24501,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} 이름 *",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "재산 보고",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "지도의 위치 표시 {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "차트 표시 {chartType} 영상정보처리기기 {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "자료표: {layerTitle} - - - {recordCount} 기록, {columnCount} 사이트맵",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "관련 자료: {tableName} - - - {recordCount} 기록, {columnCount} 사이트맵",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "이름 *",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "관련 기록",
               "src": "machine",
@@ -24206,16 +24894,16 @@
           }
         },
         "lt": {
-          "file": "3102d9a7a29d",
+          "file": "f11148ad3580",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -25108,6 +25796,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} įrašai",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Turto ataskaita",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Žemėlapis, kuriame nurodoma {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Žemėlapis {chartType} Regėjimas {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Duomenų lentelė: {layerTitle} - {recordCount} įrašai, {columnCount} Skiltys",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Susiję duomenys: {tableName} - {recordCount} įrašai, {columnCount} Skiltys",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Beveik",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "susijęs įrašas",
               "src": "machine",
@@ -25466,16 +26189,16 @@
           }
         },
         "lv": {
-          "file": "e318eb7a6054",
+          "file": "8549211011ef",
           "counts": {
-            "esri": 33,
+            "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -26368,6 +27091,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} ieraksti",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Īpašības pārskats",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Karte, kurā attēlota atrašanās vieta {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Diagramma, kurā redzams {chartType} redzes {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Datu tabula {layerTitle} - {recordCount} uzskaiti, {columnCount} Kolonnas",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Saistītie dati: {tableName} - {recordCount} uzskaiti, {columnCount} Kolonnas",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Tuvumā",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "saistītie ieraksti",
               "src": "machine",
@@ -26726,16 +27484,16 @@
           }
         },
         "no": {
-          "file": "30db6c14ab65",
+          "file": "303fd8d6def4",
           "counts": {
-            "esri": 30,
+            "esri": 31,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 252,
+            "machine": 259,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -27633,6 +28391,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} rekorder",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Eiendomsrapporten",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Kart som viser plasseringen av {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Diagramvisning {chartType} Visualisering av {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Datatabell: {layerTitle} - {recordCount} register, {columnCount} kolonner",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Relaterte data: {tableName} - {recordCount} register, {columnCount} kolonner",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "I nærheten",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "relatert rekord",
               "src": "machine",
@@ -28001,16 +28794,16 @@
           }
         },
         "nl": {
-          "file": "e887a770255d",
+          "file": "faafbbae8f30",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -28903,6 +29696,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} records",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Eigenschapsrapport",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Kaart met de locatie van {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Grafiek toont {chartType} visualisatie van {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Gegevenstabel: {layerTitle} - {recordCount} verslagen, {columnCount} Kolommen",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Gerelateerde gegevens: {tableName} - {recordCount} verslagen, {columnCount} Kolommen",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "In de buurt",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "gerelateerd record",
               "src": "machine",
@@ -29261,16 +30089,16 @@
           }
         },
         "pl": {
-          "file": "0c19e6c83eb6",
+          "file": "f43bdb4e2060",
           "counts": {
-            "esri": 30,
+            "esri": 31,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -30163,6 +30991,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} rejestry",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Sprawozdanie z nieruchomości",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa pokazująca lokalizację {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Wykres pokazujący {chartType} wizualizacja {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabela danych: {layerTitle} - {recordCount} zapisy, {columnCount} kolumny",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Dane powiązane: {tableName} - {recordCount} zapisy, {columnCount} kolumny",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Niedaleko",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "powiązane zapisy",
               "src": "machine",
@@ -30521,16 +31384,16 @@
           }
         },
         "pt-br": {
-          "file": "de9b5d5d3643",
+          "file": "26865268ebe2",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -31428,6 +32291,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} Registros",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Relatório da Propriedade",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa mostrando a localização de {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Gráfico mostrando {chartType} Visualização de {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabela de dados: {layerTitle} - Não. {recordCount} discos, {columnCount} colunas",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Dados relacionados: {tableName} - Não. {recordCount} discos, {columnCount} colunas",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Perto.",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "Registro relacionado",
               "src": "machine",
@@ -31786,16 +32684,16 @@
           }
         },
         "pt-pt": {
-          "file": "1eb6d73e17b6",
+          "file": "0cdf261cbe26",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -32688,6 +33586,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} registos",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Relatório de Propriedade",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa que mostra a localização de {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Gráfico mostrando {chartType} visualização de {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabela de dados: {layerTitle} - Não. {recordCount} registos, {columnCount} colunas",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Dados relacionados: {tableName} - Não. {recordCount} registos, {columnCount} colunas",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Perto",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "registo relacionado",
               "src": "machine",
@@ -33046,16 +33979,16 @@
           }
         },
         "ro": {
-          "file": "045806f00264",
+          "file": "9ee99c91c2d5",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -33948,6 +34881,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} înregistrări",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Raportul privind proprietatea",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Hartă care arată locația {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Arată graficul {chartType} vizualizarea {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabel de date: {layerTitle} - {recordCount} înregistrări; {columnCount} Coloane",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Date conexe: {tableName} - {recordCount} înregistrări; {columnCount} Coloane",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "În apropiere",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "înregistrări aferente",
               "src": "machine",
@@ -34306,16 +35274,16 @@
           }
         },
         "ru": {
-          "file": "c68e5c8786b5",
+          "file": "85d14058e470",
           "counts": {
-            "esri": 33,
+            "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -35208,6 +36176,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} рекорды",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Отчет о собственности",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Карта, показывающая местоположение {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Показ диаграммы {chartType} визуализация {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Таблица данных: {layerTitle} - {recordCount} записи, {columnCount} колонны",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Соответствующие данные: {tableName} - {recordCount} записи, {columnCount} колонны",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Рядом",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "относящийся к делу",
               "src": "machine",
@@ -35566,16 +36569,16 @@
           }
         },
         "sk": {
-          "file": "19c723b20981",
+          "file": "73118784aeec",
           "counts": {
-            "esri": 30,
+            "esri": 31,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -36468,6 +37471,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} záznamy",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Správa o majetku",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa zobrazujúca umiestnenie {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Graf {chartType} vizualizácia {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabuľka údajov: {layerTitle} - {recordCount} záznamy, {columnCount} stĺpce",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Súvisiace údaje: {tableName} - {recordCount} záznamy, {columnCount} stĺpce",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Blízko",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "súvisiace záznamy",
               "src": "machine",
@@ -36831,16 +37869,16 @@
           }
         },
         "sl": {
-          "file": "088529772f3c",
+          "file": "cb43ed0593a5",
           "counts": {
-            "esri": 33,
+            "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -37733,6 +38771,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} evidence",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Poročilo o lastništvu",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Zemljevid z lokacijo {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Prikaz diagrama {chartType} vizualizacija {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabela podatkov: {layerTitle} -Kaj? {recordCount} evidence, {columnCount} Stolpci",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Povezani podatki: {tableName} -Kaj? {recordCount} evidence, {columnCount} Stolpci",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "V bližini",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "povezana evidenca",
               "src": "machine",
@@ -38091,16 +39164,16 @@
           }
         },
         "sr": {
-          "file": "45a7cfb9a508",
+          "file": "28d13058d096",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 244,
+            "machine": 251,
             "stale": 0,
-            "missing": 6
+            "missing": 26
           },
           "entries": {
             "_widgetLabel": {
@@ -38988,6 +40061,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} zapisi",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Izveštaj o svojini",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Mapa koja prikazuje lokaciju {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Grafikon koji prikazuje {chartType} vizualizaciju {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Tabela podataka: {layerTitle} - {recordCount} zapisi, {columnCount} kolone",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Vezani podaci: {tableName} - {recordCount} zapisi, {columnCount} kolone",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "U blizini",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "Srodni zapis",
               "src": "machine",
@@ -39326,16 +40434,16 @@
           }
         },
         "sv": {
-          "file": "7e44aad076a7",
+          "file": "7a02affdf1d8",
           "counts": {
-            "esri": 30,
+            "esri": 31,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 251,
+            "machine": 258,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -40228,6 +41336,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} Records",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Fastighetsrapport",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Karta som visar platsen för {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Diagram som visar {chartType} visualisering av {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Datatabell: {layerTitle} - {recordCount} rekord, {columnCount} Kolumner",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Relaterade data: {tableName} - {recordCount} rekord, {columnCount} Kolumner",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "I närheten",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "relaterad rekord",
               "src": "machine",
@@ -40596,16 +41739,16 @@
           }
         },
         "th": {
-          "file": "330580615df9",
+          "file": "6b3028f45959",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -41503,6 +42646,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} บันทึก",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "รายงานคุณสมบัติ",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "แผนที่แสดงตําแหน่งของ {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "แสดงแผนภูมิ K {chartType} สร้างภาพ {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "ตารางข้อมูล: {layerTitle} - {recordCount} บันทึก {columnCount} คอลัมน์",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "ข้อมูลที่เกี่ยวข้อง: {tableName} - {recordCount} บันทึก {columnCount} คอลัมน์",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "ใกล้",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "บันทึกที่เกี่ยวข้อง",
               "src": "machine",
@@ -41861,16 +43039,16 @@
           }
         },
         "tr": {
-          "file": "4cb70e918ec0",
+          "file": "8f21f5c2d84c",
           "counts": {
-            "esri": 29,
+            "esri": 30,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -42763,6 +43941,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} Kayıt kayıtları",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Emlak Raporu",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Harita, yerini gösteriyor {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Grafik gösteriyor {chartType} Görselleştirme {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Data table: {layerTitle} - {recordCount} Kayıtlar, {columnCount} sütun sütun sütunları sütun sütun sütunları",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "İlgili veriler: {tableName} - {recordCount} Kayıtlar, {columnCount} sütun sütun sütunları sütun sütun sütunları",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Nearby",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "İlgili rekor",
               "src": "machine",
@@ -43126,16 +44339,16 @@
           }
         },
         "zh-cn": {
-          "file": "ba842441e7e0",
+          "file": "142b57d20022",
           "counts": {
-            "esri": 32,
+            "esri": 33,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -44033,6 +45246,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} 记录",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "财产报告",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "显示位置的地图 {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "图表显示 {chartType} 图像化 {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "数据表 : {layerTitle} - 怎么样? {recordCount} 记录, {columnCount} 栏",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "相关数据: {tableName} - 怎么样? {recordCount} 记录, {columnCount} 栏",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "临近",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "相关记录",
               "src": "machine",
@@ -44391,16 +45639,16 @@
           }
         },
         "uk": {
-          "file": "814542332c16",
+          "file": "adb84a244cb4",
           "counts": {
-            "esri": 33,
+            "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -45293,6 +46541,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} запис",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Звіт про майно",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Карта, що показує розташування {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Графік відображення {chartType} візуалізація {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Таблиця даних: {layerTitle} до {recordCount} записів, {columnCount} колонки",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Схожі дані: {tableName} до {recordCount} записів, {columnCount} колонки",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Про нас",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "запис",
               "src": "machine",
@@ -45651,16 +46934,16 @@
           }
         },
         "vi": {
-          "file": "1172bcc1f474",
+          "file": "74769efe7e20",
           "counts": {
-            "esri": 33,
+            "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 249,
+            "machine": 256,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -46553,6 +47836,41 @@
               "src": "machine",
               "h": "275a700078f0"
             },
+            "recordCountMany": {
+              "t": "{count} thu",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "Báo cáo tính chất",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "Bản đồ hiển thị vị trí {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "Biểu đồ Đường {chartType} Hình ảnh hoá {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "Bảng dữ liệu: {layerTitle} - {recordCount} Hồ sơ, {columnCount} Cột",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "Dữ liệu liên quan: {tableName} - {recordCount} Hồ sơ, {columnCount} Cột",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "Gần đây",
+              "src": "machine",
+              "h": "f1536c351720"
+            },
             "uiRelatedRecord": {
               "t": "hồ sơ liên quan",
               "src": "machine",
@@ -46911,16 +48229,16 @@
           }
         },
         "zh-hk": {
-          "file": "6c80627855b5",
+          "file": "9e1dc405b11c",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -47817,6 +49135,41 @@
               "t": "紀錄",
               "src": "machine",
               "h": "275a700078f0"
+            },
+            "recordCountMany": {
+              "t": "{count} 紀錄",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "屬性報告",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "顯示位置的地圖 {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "顯示的圖 {chartType} 視覺化 {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "資料表 : {layerTitle} - – {recordCount} 記錄, {columnCount} 列",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "相關資料 : {tableName} - – {recordCount} 記錄, {columnCount} 列",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "附近",
+              "src": "machine",
+              "h": "f1536c351720"
             },
             "uiRelatedRecord": {
               "t": "相關記錄",
@@ -48176,16 +49529,16 @@
           }
         },
         "zh-tw": {
-          "file": "6c80627855b5",
+          "file": "9e1dc405b11c",
           "counts": {
-            "esri": 31,
+            "esri": 32,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 250,
+            "machine": 257,
             "stale": 0,
-            "missing": 0
+            "missing": 20
           },
           "entries": {
             "_widgetLabel": {
@@ -49082,6 +50435,41 @@
               "t": "紀錄",
               "src": "machine",
               "h": "275a700078f0"
+            },
+            "recordCountMany": {
+              "t": "{count} 紀錄",
+              "src": "machine",
+              "h": "add0cff8e70b"
+            },
+            "pdfDocumentCreator": {
+              "t": "屬性報告",
+              "src": "machine",
+              "h": "6107713b546d"
+            },
+            "pdfMapAltTemplate": {
+              "t": "顯示位置的地圖 {address}",
+              "src": "machine",
+              "h": "3af284ea3a0e"
+            },
+            "pdfChartAltTemplate": {
+              "t": "顯示的圖 {chartType} 視覺化 {dataDescription}",
+              "src": "machine",
+              "h": "9ae782b43339"
+            },
+            "pdfTableSummaryTemplate": {
+              "t": "資料表 : {layerTitle} - – {recordCount} 記錄, {columnCount} 列",
+              "src": "machine",
+              "h": "b34010fefd78"
+            },
+            "pdfRelatedSummaryTemplate": {
+              "t": "相關資料 : {tableName} - – {recordCount} 記錄, {columnCount} 列",
+              "src": "machine",
+              "h": "68b29b76e342"
+            },
+            "pdfNearby": {
+              "t": "附近",
+              "src": "machine",
+              "h": "f1536c351720"
             },
             "uiRelatedRecord": {
               "t": "相關記錄",
@@ -49443,8 +50831,8 @@
       }
     },
     "setting": {
-      "en": "33b3f0bafa94",
-      "keys": 1118,
+      "en": "da199367f77e",
+      "keys": 1133,
       "hashes": {
         "pleaseSelectAnImageFilePng": "bc48712f5074",
         "imageFileSizeMustBeLess": "1c5b32b48ded",
@@ -50198,7 +51586,7 @@
         "paddingFactorAroundTheGeometryWhen": "5c3e7a75d855",
         "dataLayout": "ae0fefd2046c",
         "layoutStyle": "82a800f62ad2",
-        "howSingleRecordDataIsArranged": "96cff3a14403",
+        "howSingleRecordDataIsArranged": "d52d5e600b51",
         "twoColumn": "13f7107d9717",
         "sectionHeaders": "3b313507557c",
         "backgroundColorForSectionHeaderBars": "2091f5819f10",
@@ -50563,20 +51951,35 @@
         "layerTitle3": "bb66e2dc978a",
         "recordCount": "e676d882de10",
         "columnCount": "59a2199555dc",
-        "tableName2": "48dbcbe2ac3e"
+        "tableName2": "48dbcbe2ac3e",
+        "fetchAuthRequired": "909bae3c1735",
+        "fetchNotFound": "8939d54da639",
+        "fetchHttpError": "8ea2a8437793",
+        "fetchServiceError": "5fc254924698",
+        "fetchNoFields": "afe85747b212",
+        "fetchFieldsFailed": "d1f9d56b237a",
+        "invalidXmlFile": "46ab9cbb660a",
+        "invalidSettingsFile": "88fb04d92a28",
+        "loadingEllipsis": "b04ba49f8486",
+        "applyMapLayerFilters": "ee95f9bb930d",
+        "applyMapLayerFiltersTip": "75ff307ee1b3",
+        "applyMapLayerFiltersHint": "dbc57de16762",
+        "pdfLanguageFromApp": "01e1787a9e5b",
+        "pdfAuthorPlaceholder": "919f586919da",
+        "pdfCreatorPlaceholder": "d9f84fa7df56"
       },
       "locales": {
         "ar": {
-          "file": "2651d9cd80ac",
+          "file": "326c9ebf883e",
           "counts": {
             "esri": 118,
-            "esri-check": 7,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -53790,9 +55193,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "How single-record data is arranged: Two-Column (label: value couples), Table (rows/columns), Cards (boxed groups), Auto (chooses based on record count).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "How single-record data is arranged: Two-Column (label: value couples), Table (rows/columns), Cards (boxed groups), Auto (chooses based on record count)."
             },
             "twoColumn": {
               "t": "2 - كولومن",
@@ -55547,16 +56950,16 @@
           }
         },
         "bg": {
-          "file": "3a8502ae619f",
+          "file": "3aae425bf1c6",
           "counts": {
-            "esri": 118,
+            "esri": 119,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 992,
-            "stale": 0,
-            "missing": 0
+            "machine": 991,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -58765,9 +60168,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Как се подреждат единичните данни: Two-Column (етикет: value pairs), Table (rows/colons), Cards (boxed groups), Auto (chooses based on record count).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Как се подреждат единичните данни: Two-Column (етикет: value pairs), Table (rows/colons), Cards (boxed groups), Auto (chooses based on record count)."
             },
             "twoColumn": {
               "t": "Двуколонни",
@@ -60522,16 +61925,16 @@
           }
         },
         "bs": {
-          "file": "67bf81b36340",
+          "file": "9ca144547d88",
           "counts": {
-            "esri": 117,
+            "esri": 118,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 985,
-            "stale": 0,
-            "missing": 9
+            "machine": 984,
+            "stale": 1,
+            "missing": 23
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -63705,9 +65108,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Kako su uređeni jednozapisni podaci: Dvozapisani (oznaka: parovi vrijednosti), Tabela (redovi/kolumni), Karte (kutijaške grupe), Auto (izabrani na osnovu rekordnog broja).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Kako su uređeni jednozapisni podaci: Dvozapisani (oznaka: parovi vrijednosti), Tabela (redovi/kolumni), Karte (kutijaške grupe), Auto (izabrani na osnovu rekordnog broja)."
             },
             "twoColumn": {
               "t": "Dvije kolone",
@@ -65462,16 +66865,16 @@
           }
         },
         "ca": {
-          "file": "2fe02c0fde2b",
+          "file": "747267ee6d81",
           "counts": {
-            "esri": 111,
+            "esri": 112,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 997,
-            "stale": 0,
-            "missing": 0
+            "machine": 996,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -68705,9 +70108,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Com s' ordenen les dades de només el \"record \": 2- column \" (etiqueta: parells de valor), Taula (les línies/columnes), les cartes (grups), Auto (xutes basats en el comptador de registres).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Com s' ordenen les dades de només el \"record \": 2- column \" (etiqueta: parells de valor), Taula (les línies/columnes), les cartes (grups), Auto (xutes basats en el comptador de registres)."
             },
             "twoColumn": {
               "t": "Dues columnes",
@@ -70462,16 +71865,16 @@
           }
         },
         "cs": {
-          "file": "746fed8ffe9b",
+          "file": "522b597d5a1a",
           "counts": {
             "esri": 116,
-            "esri-check": 9,
+            "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -73685,9 +75088,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Jak jsou uspořádána data single-record: Two-Colon (štítek: value pair), Table (řádky / sloupce), Cards (boxed groups), Auto (volba na základě počtu záznamů).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Jak jsou uspořádána data single-record: Two-Colon (štítek: value pair), Table (řádky / sloupce), Cards (boxed groups), Auto (volba na základě počtu záznamů)."
             },
             "twoColumn": {
               "t": "Two- Sloupec",
@@ -75442,16 +76845,16 @@
           }
         },
         "da": {
-          "file": "049a3642659b",
+          "file": "815f118bcc42",
           "counts": {
-            "esri": 115,
+            "esri": 116,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 998,
-            "stale": 0,
-            "missing": 0
+            "machine": 997,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -78690,9 +80093,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Hvordan enkelt- record data er arrangeret: Two- Kolonne (etiket: værdi par), tabel (rækker / kolonner), kort (boksede grupper), Auto (vælger baseret på rekord tal).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Hvordan enkelt- record data er arrangeret: Two- Kolonne (etiket: værdi par), tabel (rækker / kolonner), kort (boksede grupper), Auto (vælger baseret på rekord tal)."
             },
             "twoColumn": {
               "t": "2-kolonne",
@@ -80447,16 +81850,16 @@
           }
         },
         "de": {
-          "file": "a4ae53740007",
+          "file": "e89fdbc45e96",
           "counts": {
-            "esri": 114,
+            "esri": 115,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 999,
-            "stale": 0,
-            "missing": 0
+            "machine": 998,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -83700,9 +85103,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Wie Single-Record-Daten geordnet sind: Two-Column (Label: Wertepaare), Table (Zeilen/Spalten), Cards (Boxed Groups), Auto (Auswahl basierend auf Datensatzzahl).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Wie Single-Record-Daten geordnet sind: Two-Column (Label: Wertepaare), Table (Zeilen/Spalten), Cards (Boxed Groups), Auto (Auswahl basierend auf Datensatzzahl)."
             },
             "twoColumn": {
               "t": "Zweispaltige",
@@ -85457,16 +86860,16 @@
           }
         },
         "el": {
-          "file": "70e13d9bd442",
+          "file": "b8d29ea80d5a",
           "counts": {
             "esri": 121,
-            "esri-check": 5,
+            "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 992,
-            "stale": 0,
-            "missing": 0
+            "machine": 991,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -88675,9 +90078,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Πώς διακανονίζονται τα δεδομένα ενός αρχείου: Two-Column (ετικέτα: ζεύγη τιμών), Table (γραμμές/στήλες), Cards (boxed groups), Auto (επιλογές με βάση τον αριθμό εγγραφών).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Πώς διακανονίζονται τα δεδομένα ενός αρχείου: Two-Column (ετικέτα: ζεύγη τιμών), Table (γραμμές/στήλες), Cards (boxed groups), Auto (επιλογές με βάση τον αριθμό εγγραφών)."
             },
             "twoColumn": {
               "t": "Δύο Column",
@@ -90432,16 +91835,16 @@
           }
         },
         "es": {
-          "file": "913a3cb13ddf",
+          "file": "59001e0ee106",
           "counts": {
-            "esri": 118,
+            "esri": 119,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 995,
-            "stale": 0,
-            "missing": 0
+            "machine": 994,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -93665,9 +95068,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Cómo se arreglan los datos de una sola grabación: Dos colores (marca: pares de valor), Tabla (pantas/columnas), Tarjetas (grupos de caja), Auto (elementos basados en la cuenta de registro).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Cómo se arreglan los datos de una sola grabación: Dos colores (marca: pares de valor), Tabla (pantas/columnas), Tarjetas (grupos de caja), Auto (elementos basados en la cuenta de registro)."
             },
             "twoColumn": {
               "t": "Two-Column",
@@ -95422,16 +96825,16 @@
           }
         },
         "et": {
-          "file": "2447b1fab65e",
+          "file": "31e8e6fca485",
           "counts": {
-            "esri": 109,
+            "esri": 110,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 998,
-            "stale": 0,
-            "missing": 0
+            "machine": 997,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -98665,9 +100068,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Kuidas ühe kirje andmed on paigutatud: Kaheveerand (märgis: väärtuspaarid), tabel (read/veerud), kaardid (kastiga rühmad), Auto (valikud kirjete arvu põhjal).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Kuidas ühe kirje andmed on paigutatud: Kaheveerand (märgis: väärtuspaarid), tabel (read/veerud), kaardid (kastiga rühmad), Auto (valikud kirjete arvu põhjal)."
             },
             "twoColumn": {
               "t": "Kaheveeruline",
@@ -100427,16 +101830,16 @@
           }
         },
         "fi": {
-          "file": "341884b172ef",
+          "file": "fed8fc89674f",
           "counts": {
-            "esri": 121,
+            "esri": 122,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 990,
-            "stale": 0,
-            "missing": 2
+            "machine": 989,
+            "stale": 1,
+            "missing": 16
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -103635,9 +105038,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Miten yhden tietueen tiedot on järjestetty: Kaksi-Column (merkki: arvo paria), taulukko (rivit/sarakkeet), kortit (laatikkoryhmät), Auto (valinnat perustuu tietueen määrä).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Miten yhden tietueen tiedot on järjestetty: Kaksi-Column (merkki: arvo paria), taulukko (rivit/sarakkeet), kortit (laatikkoryhmät), Auto (valinnat perustuu tietueen määrä)."
             },
             "twoColumn": {
               "t": "Kahden sarakkeen summa",
@@ -105392,16 +106795,16 @@
           }
         },
         "fr": {
-          "file": "cd0d901dfee8",
+          "file": "33ed9fb8e1bf",
           "counts": {
-            "esri": 116,
+            "esri": 117,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 999,
-            "stale": 0,
-            "missing": 0
+            "machine": 998,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -108645,9 +110048,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Comment les données d'un seul enregistrement sont disposées : deux colonnes (étiquette : paires de valeurs), tableau (lignes/colonnes), cartes (groupes encadrés), auto (choix basées sur le nombre d'enregistrements).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Comment les données d'un seul enregistrement sont disposées : deux colonnes (étiquette : paires de valeurs), tableau (lignes/colonnes), cartes (groupes encadrés), auto (choix basées sur le nombre d'enregistrements)."
             },
             "twoColumn": {
               "t": "Deux colonnes",
@@ -110402,16 +111805,16 @@
           }
         },
         "he": {
-          "file": "8ce664b3f765",
+          "file": "e40a9bc71a63",
           "counts": {
-            "esri": 116,
+            "esri": 117,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -113625,9 +115028,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "כמה נתונים להקליט יחיד מסודרים: 2-Column (label: Valueזוגות), שולחן (rows/columns), Cards (קבוצות מקופסות), Auto (chooses בהתבסס על ספירת שיא).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "כמה נתונים להקליט יחיד מסודרים: 2-Column (label: Valueזוגות), שולחן (rows/columns), Cards (קבוצות מקופסות), Auto (chooses בהתבסס על ספירת שיא)."
             },
             "twoColumn": {
               "t": "Two-Column",
@@ -115382,16 +116785,16 @@
           }
         },
         "hr": {
-          "file": "fc4e004084d2",
+          "file": "65cf82ffb015",
           "counts": {
-            "esri": 117,
+            "esri": 118,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 991,
-            "stale": 0,
-            "missing": 3
+            "machine": 990,
+            "stale": 1,
+            "missing": 17
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -118590,9 +119993,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Kako su raspoređeni jednozapisani podaci: Dvokolumni (oznaka: parovi vrijednosti), Tablica (redovi/kolumni), Karte (boksirane skupine), Auto (izabrani na temelju rekordnog broja).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Kako su raspoređeni jednozapisani podaci: Dvokolumni (oznaka: parovi vrijednosti), Tablica (redovi/kolumni), Karte (boksirane skupine), Auto (izabrani na temelju rekordnog broja)."
             },
             "twoColumn": {
               "t": "Dvije kolone",
@@ -120352,16 +121755,16 @@
           }
         },
         "hu": {
-          "file": "d27dabc9fee2",
+          "file": "e74d2d633621",
           "counts": {
-            "esri": 119,
+            "esri": 120,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 992,
-            "stale": 0,
-            "missing": 0
+            "machine": 991,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -123570,9 +124973,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Az egylemezes adatok elrendezése: Két- oszlop (címke: értékpár), táblázat (sorok / oszlopok), kártyák (dobozos csoportok), Auto (rekordszám alapján választott).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Az egylemezes adatok elrendezése: Két- oszlop (címke: értékpár), táblázat (sorok / oszlopok), kártyák (dobozos csoportok), Auto (rekordszám alapján választott)."
             },
             "twoColumn": {
               "t": "Két- oszlop",
@@ -125327,16 +126730,16 @@
           }
         },
         "id": {
-          "file": "fcdbd10cf1fa",
+          "file": "3f48e78c543d",
           "counts": {
-            "esri": 112,
+            "esri": 113,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 999,
-            "stale": 0,
-            "missing": 0
+            "machine": 998,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -128575,9 +129978,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Bagaimana data single- record diatur: Two-Kolom (label: pasangan nilai), Tabel (baris / kolom), Kartu (grup bertinju), Otomatis (memilih berdasarkan hitungan rekaman).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Bagaimana data single- record diatur: Two-Kolom (label: pasangan nilai), Tabel (baris / kolom), Kartu (grup bertinju), Otomatis (memilih berdasarkan hitungan rekaman)."
             },
             "twoColumn": {
               "t": "Dua Kolom",
@@ -130337,16 +131740,16 @@
           }
         },
         "it": {
-          "file": "ee04dbe3a3b2",
+          "file": "914918621ffe",
           "counts": {
             "esri": 115,
-            "esri-check": 10,
+            "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -133560,9 +134963,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Come vengono organizzati i dati della singola registrazione: Two-Column (label: coppie di valori), Tabella (rows/columns), Cards (gruppi in scatola), Auto (sceglie in base al conteggio record).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Come vengono organizzati i dati della singola registrazione: Two-Column (label: coppie di valori), Tabella (rows/columns), Cards (gruppi in scatola), Auto (sceglie in base al conteggio record)."
             },
             "twoColumn": {
               "t": "Due colonne",
@@ -135317,16 +136720,16 @@
           }
         },
         "ja": {
-          "file": "f58cc2a1fec7",
+          "file": "d6531af4a812",
           "counts": {
             "esri": 118,
-            "esri-check": 7,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -138540,9 +139943,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "シングルレコードのデータ配置方法:2列(ラベル:値ペア)、テーブル(列/列)、カード(ボックスグループ)、オート(レコードカウントに基づいて選択)。",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "シングルレコードのデータ配置方法:2列(ラベル:値ペア)、テーブル(列/列)、カード(ボックスグループ)、オート(レコードカウントに基づいて選択)。"
             },
             "twoColumn": {
               "t": "2列コラム",
@@ -140297,16 +141700,16 @@
           }
         },
         "ko": {
-          "file": "9d1fb5e79cec",
+          "file": "822822f362bb",
           "counts": {
             "esri": 119,
-            "esri-check": 6,
+            "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -143520,9 +144923,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "단 하나 기록 자료가 배열되는 방법: 2 열 (상표: 가치 쌍), 테이블 (rows/columns), 카드 (boxed 그룹), 자동 (기록 조사에 근거를 두는 선택).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "단 하나 기록 자료가 배열되는 방법: 2 열 (상표: 가치 쌍), 테이블 (rows/columns), 카드 (boxed 그룹), 자동 (기록 조사에 근거를 두는 선택)."
             },
             "twoColumn": {
               "t": "2 열",
@@ -145277,16 +146680,16 @@
           }
         },
         "lt": {
-          "file": "42e74eb49665",
+          "file": "1887af55db3d",
           "counts": {
             "esri": 118,
-            "esri-check": 8,
+            "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 992,
-            "stale": 0,
-            "missing": 0
+            "machine": 991,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -148495,9 +149898,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Kaip vienas įrašas duomenys yra išdėstyti: Two-Stulpelis (etiketė: vertės poros), Lentelė (eilutės / stulpeliai), Kortelės (boksinėmis grupėmis), Auto (pasirinkti pagal įrašų skaičių).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Kaip vienas įrašas duomenys yra išdėstyti: Two-Stulpelis (etiketė: vertės poros), Lentelė (eilutės / stulpeliai), Kortelės (boksinėmis grupėmis), Auto (pasirinkti pagal įrašų skaičių)."
             },
             "twoColumn": {
               "t": "Du stulpeliai",
@@ -150252,16 +151655,16 @@
           }
         },
         "lv": {
-          "file": "f2010123fa5e",
+          "file": "bbbc5b8f96fb",
           "counts": {
-            "esri": 114,
+            "esri": 115,
             "esri-check": 12,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 988,
-            "stale": 0,
-            "missing": 4
+            "machine": 987,
+            "stale": 1,
+            "missing": 18
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -153460,9 +154863,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Kā tiek sakārtoti viena ieraksta dati: Divburtu (marķējums: vērtību pāri), Tabula (rindas/kolonnas), Kartes (kastītes grupas), Auto (izvēles, pamatojoties uz ierakstu skaitu).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Kā tiek sakārtoti viena ieraksta dati: Divburtu (marķējums: vērtību pāri), Tabula (rindas/kolonnas), Kartes (kastītes grupas), Auto (izvēles, pamatojoties uz ierakstu skaitu)."
             },
             "twoColumn": {
               "t": "Divburtu",
@@ -155207,16 +156610,16 @@
           }
         },
         "no": {
-          "file": "4366ea3b4b8e",
+          "file": "7e956a78a42b",
           "counts": {
             "esri": 116,
-            "esri-check": 6,
+            "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 996,
-            "stale": 0,
-            "missing": 0
+            "machine": 995,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -158445,9 +159848,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Hvordan enkeltregistrerte data er arrangert: Two-column (merke: verdipar), Table (rows/column), Cards (boksede grupper), Auto (valg basert på rekordtall).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Hvordan enkeltregistrerte data er arrangert: Two-column (merke: verdipar), Table (rows/column), Cards (boksede grupper), Auto (valg basert på rekordtall)."
             },
             "twoColumn": {
               "t": "To-kolumn",
@@ -160202,16 +161605,16 @@
           }
         },
         "nl": {
-          "file": "6f51b5c62895",
+          "file": "dd544ca53b23",
           "counts": {
             "esri": 116,
-            "esri-check": 7,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 995,
-            "stale": 0,
-            "missing": 0
+            "machine": 994,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -163435,9 +164838,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Hoe single-record gegevens zijn gerangschikt: Two-Column (label: waardeparen), Table (rows/columns), Cards (boxed groups), Auto (chooses based record count).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Hoe single-record gegevens zijn gerangschikt: Two-Column (label: waardeparen), Table (rows/columns), Cards (boxed groups), Auto (chooses based record count)."
             },
             "twoColumn": {
               "t": "Twee-koloms",
@@ -165192,16 +166595,16 @@
           }
         },
         "pl": {
-          "file": "44a0dce067cd",
+          "file": "6bbc14a2390f",
           "counts": {
             "esri": 117,
-            "esri-check": 7,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 994,
-            "stale": 0,
-            "missing": 0
+            "machine": 993,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -168420,9 +169823,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Jak układane są dane single- record: Two-Column (etykieta: pary wartości), Table (wiersze / kolumny), Cards (grupy boxed), Auto (wybór na podstawie liczby rekordów).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Jak układane są dane single- record: Two-Column (etykieta: pary wartości), Table (wiersze / kolumny), Cards (grupy boxed), Auto (wybór na podstawie liczby rekordów)."
             },
             "twoColumn": {
               "t": "Druga kolumna",
@@ -170177,16 +171580,16 @@
           }
         },
         "pt-br": {
-          "file": "1b462cd0ed5e",
+          "file": "12d4a65ee8ce",
           "counts": {
-            "esri": 118,
+            "esri": 119,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 996,
-            "stale": 0,
-            "missing": 0
+            "machine": 995,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -173415,9 +174818,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Como os dados de registro único são organizados: duas colunas (seleção: pares de valores), tabela (linhas/colunas), cartões (grupos boxeados), auto (escolha baseada na contagem de registros).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Como os dados de registro único são organizados: duas colunas (seleção: pares de valores), tabela (linhas/colunas), cartões (grupos boxeados), auto (escolha baseada na contagem de registros)."
             },
             "twoColumn": {
               "t": "Dois-Column",
@@ -175172,16 +176575,16 @@
           }
         },
         "pt-pt": {
-          "file": "07d2e04a304a",
+          "file": "49bcffc8b457",
           "counts": {
-            "esri": 112,
+            "esri": 113,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 995,
-            "stale": 0,
-            "missing": 0
+            "machine": 994,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -178405,9 +179808,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Como os dados de registro único são organizados: Duas colunas (marcação: pares de valores), Tabela (linhas/colunas), Cartas (grupos boxeados), Auto (escolha baseada na contagem de registros).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Como os dados de registro único são organizados: Duas colunas (marcação: pares de valores), Tabela (linhas/colunas), Cartas (grupos boxeados), Auto (escolha baseada na contagem de registros)."
             },
             "twoColumn": {
               "t": "Duas colunas",
@@ -180162,16 +181565,16 @@
           }
         },
         "ro": {
-          "file": "ebcfe3238099",
+          "file": "7d2636fffaa7",
           "counts": {
-            "esri": 115,
+            "esri": 116,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 995,
-            "stale": 0,
-            "missing": 0
+            "machine": 994,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -183390,9 +184793,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Cum sunt aranjate datele dintr-o singură înregistrare: Două culori (etichetă: perechi valorice), Tabel (rânduri/coloane), Carduri (grupuri boxate), Auto (alegeri bazate pe număr record).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Cum sunt aranjate datele dintr-o singură înregistrare: Două culori (etichetă: perechi valorice), Tabel (rânduri/coloane), Carduri (grupuri boxate), Auto (alegeri bazate pe număr record)."
             },
             "twoColumn": {
               "t": "Două culori",
@@ -185152,16 +186555,16 @@
           }
         },
         "ru": {
-          "file": "bf0459024bf8",
+          "file": "a245896e9a46",
           "counts": {
-            "esri": 112,
+            "esri": 113,
             "esri-check": 14,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 992,
-            "stale": 0,
-            "missing": 0
+            "machine": 991,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -188370,9 +189773,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Как устроены однозаписные данные: Two-Column (маркировка: пары значений), Table (ряды/колонки), Cards (группы коробок), Auto (выборы на основе количества записей).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Как устроены однозаписные данные: Two-Column (маркировка: пары значений), Table (ряды/колонки), Cards (группы коробок), Auto (выборы на основе количества записей)."
             },
             "twoColumn": {
               "t": "двухколонный",
@@ -190127,16 +191530,16 @@
           }
         },
         "sk": {
-          "file": "45e6a96288f7",
+          "file": "24a83bb8c734",
           "counts": {
-            "esri": 113,
+            "esri": 114,
             "esri-check": 12,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 989,
-            "stale": 0,
-            "missing": 4
+            "machine": 988,
+            "stale": 1,
+            "missing": 18
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -193335,9 +194738,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Ako je usporiadané jednozáznamové údaje: Dvojkolesové (značka: páry hodnôt), Tabuľka (riadky/stĺpce), Karty (boxované skupiny), Auto (výbery založené na počte záznamov).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Ako je usporiadané jednozáznamové údaje: Dvojkolesové (značka: páry hodnôt), Tabuľka (riadky/stĺpce), Karty (boxované skupiny), Auto (výbery založené na počte záznamov)."
             },
             "twoColumn": {
               "t": "Dvojkolesový",
@@ -195087,16 +196490,16 @@
           }
         },
         "sl": {
-          "file": "acc318efc174",
+          "file": "a2bba35db770",
           "counts": {
-            "esri": 123,
+            "esri": 124,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 989,
-            "stale": 0,
-            "missing": 4
+            "machine": 988,
+            "stale": 1,
+            "missing": 18
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -198295,9 +199698,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Kako se uredijo podatki z enojnim zapisom: dvokolumn (označba: vrednostni pari), tabela (vrstice/stolpci), Kartice (kockirane skupine), Avto (izbrane na podlagi števila zapisov).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Kako se uredijo podatki z enojnim zapisom: dvokolumn (označba: vrednostni pari), tabela (vrstice/stolpci), Kartice (kockirane skupine), Avto (izbrane na podlagi števila zapisov)."
             },
             "twoColumn": {
               "t": "Dvokolumn",
@@ -200047,16 +201450,16 @@
           }
         },
         "sr": {
-          "file": "ec137a5d277d",
+          "file": "f3d9199cc4f0",
           "counts": {
-            "esri": 120,
+            "esri": 121,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 995,
-            "stale": 0,
-            "missing": 0
+            "machine": 994,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -203275,9 +204678,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Kako su uređeni jednozapisni podaci: Two-Column (oznaka: parovi vrednosti), Tabela (redovi/kolumni), Karte (kutijaste grupe), Auto (izabrani na osnovu rekordnog broja).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Kako su uređeni jednozapisni podaci: Two-Column (oznaka: parovi vrednosti), Tabela (redovi/kolumni), Karte (kutijaste grupe), Auto (izabrani na osnovu rekordnog broja)."
             },
             "twoColumn": {
               "t": "Dvokolum",
@@ -205037,16 +206440,16 @@
           }
         },
         "sv": {
-          "file": "4ac8073100af",
+          "file": "41695db8e097",
           "counts": {
             "esri": 113,
-            "esri-check": 6,
+            "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 999,
-            "stale": 0,
-            "missing": 0
+            "machine": 998,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -208290,9 +209693,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Hur single-record data arrangeras: Two-Column (label: value pairs), tabell (rader/kolumner), kort (boxade grupper), Auto (val baserat på rekordräkning).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Hur single-record data arrangeras: Two-Column (label: value pairs), tabell (rader/kolumner), kort (boxade grupper), Auto (val baserat på rekordräkning)."
             },
             "twoColumn": {
               "t": "Tvåkolumn",
@@ -210047,16 +211450,16 @@
           }
         },
         "th": {
-          "file": "bf3b6b56ab6f",
+          "file": "355b01960689",
           "counts": {
-            "esri": 116,
+            "esri": 117,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -213270,9 +214673,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "การจัดเรียงข้อมูลบันทึกแบบเดี่ยว: 2 โคลัมน์ (ป้าย: menu meet), Table (rows/ colobalns), นามบัตร (กลุ่มที่เรียกข้อมูล), อัตโนมัติ (Ubooks come).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "การจัดเรียงข้อมูลบันทึกแบบเดี่ยว: 2 โคลัมน์ (ป้าย: menu meet), Table (rows/ colobalns), นามบัตร (กลุ่มที่เรียกข้อมูล), อัตโนมัติ (Ubooks come)."
             },
             "twoColumn": {
               "t": "2 โคลัมน์",
@@ -215027,16 +216430,16 @@
           }
         },
         "tr": {
-          "file": "bbd0e3a1e16f",
+          "file": "31e55cee7996",
           "counts": {
-            "esri": 114,
+            "esri": 115,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 994,
-            "stale": 0,
-            "missing": 0
+            "machine": 993,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -218255,9 +219658,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Tek kayıt verileri nasıl düzenlenir: Two-Column (label: değer çift), Masa (rows/columns), Kartlar (kutlanmış gruplar), Auto (koroslar rekor sayıya göre).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Tek kayıt verileri nasıl düzenlenir: Two-Column (label: değer çift), Masa (rows/columns), Kartlar (kutlanmış gruplar), Auto (koroslar rekor sayıya göre)."
             },
             "twoColumn": {
               "t": "Two-Column",
@@ -220012,16 +221415,16 @@
           }
         },
         "zh-cn": {
-          "file": "10435ad00fcb",
+          "file": "8dd2d9de1918",
           "counts": {
             "esri": 122,
-            "esri-check": 3,
+            "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -223235,9 +224638,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "单曲记录数据是如何排列的:双曲(标签:值对),表(rows/colins),卡(boxed group),Auto(根据记录计数选择).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "单曲记录数据是如何排列的:双曲(标签:值对),表(rows/colins),卡(boxed group),Auto(根据记录计数选择)."
             },
             "twoColumn": {
               "t": "二层",
@@ -224992,16 +226395,16 @@
           }
         },
         "uk": {
-          "file": "a79ca69a23ea",
+          "file": "ee9de5d532b9",
           "counts": {
-            "esri": 120,
+            "esri": 121,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 992,
-            "stale": 0,
-            "missing": 0
+            "machine": 991,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -228210,9 +229613,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Як проводиться однозапис даних: Двокамерний (лаборатор: пари цін), Маса (ряди/кулери), Картки (кодені групи), Авто (хози на основі підрахунку записів).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Як проводиться однозапис даних: Двокамерний (лаборатор: пари цін), Маса (ряди/кулери), Картки (кодені групи), Авто (хози на основі підрахунку записів)."
             },
             "twoColumn": {
               "t": "Двомісний",
@@ -229967,16 +231370,16 @@
           }
         },
         "vi": {
-          "file": "dcf76aac2d23",
+          "file": "5680727bbf3e",
           "counts": {
-            "esri": 119,
+            "esri": 120,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -233190,9 +234593,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "Cách sắp xếp dữ liệu một bảng được sắp xếp: Two-Column ( Nhãn: giá trị cặp), Bảng (rows/columns), Cards (các nhóm đã hộp), Auto (các ô cửa dựa trên số kỷ lục).",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "Cách sắp xếp dữ liệu một bảng được sắp xếp: Two-Column ( Nhãn: giá trị cặp), Bảng (rows/columns), Cards (các nhóm đã hộp), Auto (các ô cửa dựa trên số kỷ lục)."
             },
             "twoColumn": {
               "t": "Hai-Column",
@@ -234947,16 +236350,16 @@
           }
         },
         "zh-hk": {
-          "file": "897bec2f2252",
+          "file": "f8ba3e9350d6",
           "counts": {
             "esri": 118,
-            "esri-check": 7,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -238170,9 +239573,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "單曲記錄資料的排列方式:雙曲目( 標籤: 值對) , 表目( rows/ 欄目) , 卡片( boxed groups) , Auto( 根据紀錄數選取) 。",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "單曲記錄資料的排列方式:雙曲目( 標籤: 值對) , 表目( rows/ 欄目) , 卡片( boxed groups) , Auto( 根据紀錄數選取) 。"
             },
             "twoColumn": {
               "t": "二色",
@@ -239927,16 +241330,16 @@
           }
         },
         "zh-tw": {
-          "file": "897bec2f2252",
+          "file": "f8ba3e9350d6",
           "counts": {
             "esri": 118,
-            "esri-check": 7,
+            "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 993,
-            "stale": 0,
-            "missing": 0
+            "machine": 992,
+            "stale": 1,
+            "missing": 14
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -243150,9 +244553,9 @@
               "h": "82a800f62ad2"
             },
             "howSingleRecordDataIsArranged": {
-              "t": "單曲記錄資料的排列方式:雙曲目( 標籤: 值對) , 表目( rows/ 欄目) , 卡片( boxed groups) , Auto( 根据紀錄數選取) 。",
-              "src": "machine",
-              "h": "96cff3a14403"
+              "src": "stale",
+              "h": "d52d5e600b51",
+              "old": "單曲記錄資料的排列方式:雙曲目( 標籤: 值對) , 表目( rows/ 欄目) , 卡片( boxed groups) , Auto( 根据紀錄數選取) 。"
             },
             "twoColumn": {
               "t": "二色",

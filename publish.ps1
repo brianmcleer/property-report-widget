@@ -62,7 +62,10 @@ $ReleaseOnlyExclude = @(
     "src\editor-shims.d.ts",
     "src\runtime\esri.d.ts",
     "tools",
-    "i18n"            # exb-i18n-kit lock + status: for contributors, not for installs
+    "i18n",           # exb-i18n-kit lock + status: for contributors, not for installs
+    "tests",          # Jest suite: run from client, not needed to install
+    "jest.config.js",
+    "tsconfig.jest.json"
 )
 
 $RepoPath   = $PSScriptRoot

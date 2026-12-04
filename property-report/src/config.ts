@@ -539,8 +539,8 @@ export interface PdfStyleConfig {
     customFont?: CustomFontConfig // Custom uploaded font (when fontFamily='custom')
 
     // Data layout options
-    dataLayout?: 'table' | 'two-column' | 'cards' | 'auto'  // Layout style (default: auto)
-    twoColumnGap?: number         // Gap between columns in mm (default: 10)
+    dataLayout?: 'table' | 'two-column' | 'cards' | 'auto'  // One record: table, two column (label | value) or auto. 'cards' draws as two column (default: table)
+    twoColumnGap?: number         // Not used (kept so older saved settings still load)
     showSectionBorders?: boolean  // Show borders around sections (default: true)
     compactMode?: boolean         // Reduce spacing for more content (default: false)
 
@@ -604,9 +604,9 @@ export interface PdfStyleConfig {
 // =====================================================
 export interface PdfAccessibilityConfig {
     // Document Metadata (WCAG 2.4.2 Page Titled)
-    documentLanguage?: string            // Language code for PDF (default: 'en-US')
-    documentAuthor?: string              // Author metadata (default: 'GIS Division')
-    documentCreator?: string             // Creator/application metadata (default: 'Property Report Widget')
+    documentLanguage?: string            // Language code for PDF (empty: the app language)
+    documentAuthor?: string              // Author metadata (empty: the PDF header organization name)
+    documentCreator?: string             // Creator/application metadata (empty: 'Property Report', translated)
 
     // Alt Text Settings (WCAG 1.1.1 Non-text Content)
     includeMapAltText?: boolean          // Include alt text for map images (default: true)
@@ -688,6 +688,7 @@ export interface Config {
 
     // Performance settings
     enableClientSideQuery?: boolean                      // Use client-side querying for layers in map (faster, default: false)
+    applyMapLayerFilters?: boolean                       // Add the map layer's filter (definition expression) to report queries (default: true)
 
     // Use Current Location settings
     enableUseCurrentLocation?: boolean                   // Show "Use Current Location" button to query at user's GPS location (default: true)
