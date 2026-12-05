@@ -11926,8 +11926,8 @@
         "et": {
           "file": "f3cb0a5e9ab0",
           "counts": {
-            "esri": 33,
-            "esri-check": 1,
+            "esri": 32,
+            "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
@@ -51978,8 +51978,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -55192,11 +55192,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "How single-record data is arranged: Two-Column (label: value couples), Table (rows/columns), Cards (boxed groups), Auto (chooses based on record count)."
-            },
             "twoColumn": {
               "t": "2 - كولومن",
               "src": "machine",
@@ -56958,8 +56953,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 991,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -60167,11 +60162,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Как се подреждат единичните данни: Two-Column (етикет: value pairs), Table (rows/colons), Cards (boxed groups), Auto (chooses based on record count)."
-            },
             "twoColumn": {
               "t": "Двуколонни",
               "src": "machine",
@@ -61933,8 +61923,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 984,
-            "stale": 1,
-            "missing": 23
+            "stale": 0,
+            "missing": 24
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -65107,11 +65097,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Kako su uređeni jednozapisni podaci: Dvozapisani (oznaka: parovi vrijednosti), Tabela (redovi/kolumni), Karte (kutijaške grupe), Auto (izabrani na osnovu rekordnog broja)."
-            },
             "twoColumn": {
               "t": "Dvije kolone",
               "src": "machine",
@@ -66873,8 +66858,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 996,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -70107,11 +70092,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Com s' ordenen les dades de només el \"record \": 2- column \" (etiqueta: parells de valor), Taula (les línies/columnes), les cartes (grups), Auto (xutes basats en el comptador de registres)."
-            },
             "twoColumn": {
               "t": "Dues columnes",
               "src": "machine",
@@ -71873,8 +71853,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -75087,11 +75067,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Jak jsou uspořádána data single-record: Two-Colon (štítek: value pair), Table (řádky / sloupce), Cards (boxed groups), Auto (volba na základě počtu záznamů)."
-            },
             "twoColumn": {
               "t": "Two- Sloupec",
               "src": "machine",
@@ -76853,8 +76828,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 997,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -80092,11 +80067,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Hvordan enkelt- record data er arrangeret: Two- Kolonne (etiket: værdi par), tabel (rækker / kolonner), kort (boksede grupper), Auto (vælger baseret på rekord tal)."
-            },
             "twoColumn": {
               "t": "2-kolonne",
               "src": "machine",
@@ -81858,8 +81828,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 998,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -85102,11 +85072,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Wie Single-Record-Daten geordnet sind: Two-Column (Label: Wertepaare), Table (Zeilen/Spalten), Cards (Boxed Groups), Auto (Auswahl basierend auf Datensatzzahl)."
-            },
             "twoColumn": {
               "t": "Zweispaltige",
               "src": "machine",
@@ -86868,8 +86833,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 991,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -90077,11 +90042,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Πώς διακανονίζονται τα δεδομένα ενός αρχείου: Two-Column (ετικέτα: ζεύγη τιμών), Table (γραμμές/στήλες), Cards (boxed groups), Auto (επιλογές με βάση τον αριθμό εγγραφών)."
-            },
             "twoColumn": {
               "t": "Δύο Column",
               "src": "machine",
@@ -91843,8 +91803,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 994,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -95067,11 +95027,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Cómo se arreglan los datos de una sola grabación: Dos colores (marca: pares de valor), Tabla (pantas/columnas), Tarjetas (grupos de caja), Auto (elementos basados en la cuenta de registro)."
-            },
             "twoColumn": {
               "t": "Two-Column",
               "src": "machine",
@@ -96833,8 +96788,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 997,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -100067,11 +100022,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Kuidas ühe kirje andmed on paigutatud: Kaheveerand (märgis: väärtuspaarid), tabel (read/veerud), kaardid (kastiga rühmad), Auto (valikud kirjete arvu põhjal)."
-            },
             "twoColumn": {
               "t": "Kaheveeruline",
               "src": "machine",
@@ -101838,8 +101788,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 989,
-            "stale": 1,
-            "missing": 16
+            "stale": 0,
+            "missing": 17
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -105037,11 +104987,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Miten yhden tietueen tiedot on järjestetty: Kaksi-Column (merkki: arvo paria), taulukko (rivit/sarakkeet), kortit (laatikkoryhmät), Auto (valinnat perustuu tietueen määrä)."
-            },
             "twoColumn": {
               "t": "Kahden sarakkeen summa",
               "src": "machine",
@@ -106803,8 +106748,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 998,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -110047,11 +109992,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Comment les données d'un seul enregistrement sont disposées : deux colonnes (étiquette : paires de valeurs), tableau (lignes/colonnes), cartes (groupes encadrés), auto (choix basées sur le nombre d'enregistrements)."
-            },
             "twoColumn": {
               "t": "Deux colonnes",
               "src": "machine",
@@ -111813,8 +111753,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -115027,11 +114967,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "כמה נתונים להקליט יחיד מסודרים: 2-Column (label: Valueזוגות), שולחן (rows/columns), Cards (קבוצות מקופסות), Auto (chooses בהתבסס על ספירת שיא)."
-            },
             "twoColumn": {
               "t": "Two-Column",
               "src": "machine",
@@ -116793,8 +116728,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 990,
-            "stale": 1,
-            "missing": 17
+            "stale": 0,
+            "missing": 18
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -119992,11 +119927,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Kako su raspoređeni jednozapisani podaci: Dvokolumni (oznaka: parovi vrijednosti), Tablica (redovi/kolumni), Karte (boksirane skupine), Auto (izabrani na temelju rekordnog broja)."
-            },
             "twoColumn": {
               "t": "Dvije kolone",
               "src": "machine",
@@ -121763,8 +121693,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 991,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -124972,11 +124902,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Az egylemezes adatok elrendezése: Két- oszlop (címke: értékpár), táblázat (sorok / oszlopok), kártyák (dobozos csoportok), Auto (rekordszám alapján választott)."
-            },
             "twoColumn": {
               "t": "Két- oszlop",
               "src": "machine",
@@ -126738,8 +126663,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 998,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -129977,11 +129902,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Bagaimana data single- record diatur: Two-Kolom (label: pasangan nilai), Tabel (baris / kolom), Kartu (grup bertinju), Otomatis (memilih berdasarkan hitungan rekaman)."
-            },
             "twoColumn": {
               "t": "Dua Kolom",
               "src": "machine",
@@ -131748,8 +131668,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -134962,11 +134882,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Come vengono organizzati i dati della singola registrazione: Two-Column (label: coppie di valori), Tabella (rows/columns), Cards (gruppi in scatola), Auto (sceglie in base al conteggio record)."
-            },
             "twoColumn": {
               "t": "Due colonne",
               "src": "machine",
@@ -136728,8 +136643,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -139942,11 +139857,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "シングルレコードのデータ配置方法:2列(ラベル:値ペア)、テーブル(列/列)、カード(ボックスグループ)、オート(レコードカウントに基づいて選択)。"
-            },
             "twoColumn": {
               "t": "2列コラム",
               "src": "machine",
@@ -141708,8 +141618,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -144922,11 +144832,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "단 하나 기록 자료가 배열되는 방법: 2 열 (상표: 가치 쌍), 테이블 (rows/columns), 카드 (boxed 그룹), 자동 (기록 조사에 근거를 두는 선택)."
-            },
             "twoColumn": {
               "t": "2 열",
               "src": "machine",
@@ -146688,8 +146593,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 991,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -149897,11 +149802,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Kaip vienas įrašas duomenys yra išdėstyti: Two-Stulpelis (etiketė: vertės poros), Lentelė (eilutės / stulpeliai), Kortelės (boksinėmis grupėmis), Auto (pasirinkti pagal įrašų skaičių)."
-            },
             "twoColumn": {
               "t": "Du stulpeliai",
               "src": "machine",
@@ -151663,8 +151563,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 987,
-            "stale": 1,
-            "missing": 18
+            "stale": 0,
+            "missing": 19
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -154862,11 +154762,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Kā tiek sakārtoti viena ieraksta dati: Divburtu (marķējums: vērtību pāri), Tabula (rindas/kolonnas), Kartes (kastītes grupas), Auto (izvēles, pamatojoties uz ierakstu skaitu)."
-            },
             "twoColumn": {
               "t": "Divburtu",
               "src": "machine",
@@ -156618,8 +156513,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 995,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -159847,11 +159742,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Hvordan enkeltregistrerte data er arrangert: Two-column (merke: verdipar), Table (rows/column), Cards (boksede grupper), Auto (valg basert på rekordtall)."
-            },
             "twoColumn": {
               "t": "To-kolumn",
               "src": "machine",
@@ -161613,8 +161503,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 994,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -164837,11 +164727,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Hoe single-record gegevens zijn gerangschikt: Two-Column (label: waardeparen), Table (rows/columns), Cards (boxed groups), Auto (chooses based record count)."
-            },
             "twoColumn": {
               "t": "Twee-koloms",
               "src": "machine",
@@ -166603,8 +166488,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 993,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -169822,11 +169707,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Jak układane są dane single- record: Two-Column (etykieta: pary wartości), Table (wiersze / kolumny), Cards (grupy boxed), Auto (wybór na podstawie liczby rekordów)."
-            },
             "twoColumn": {
               "t": "Druga kolumna",
               "src": "machine",
@@ -171588,8 +171468,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 995,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -174817,11 +174697,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Como os dados de registro único são organizados: duas colunas (seleção: pares de valores), tabela (linhas/colunas), cartões (grupos boxeados), auto (escolha baseada na contagem de registros)."
-            },
             "twoColumn": {
               "t": "Dois-Column",
               "src": "machine",
@@ -176583,8 +176458,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 994,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -179807,11 +179682,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Como os dados de registro único são organizados: Duas colunas (marcação: pares de valores), Tabela (linhas/colunas), Cartas (grupos boxeados), Auto (escolha baseada na contagem de registros)."
-            },
             "twoColumn": {
               "t": "Duas colunas",
               "src": "machine",
@@ -181573,8 +181443,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 994,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -184792,11 +184662,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Cum sunt aranjate datele dintr-o singură înregistrare: Două culori (etichetă: perechi valorice), Tabel (rânduri/coloane), Carduri (grupuri boxate), Auto (alegeri bazate pe număr record)."
-            },
             "twoColumn": {
               "t": "Două culori",
               "src": "machine",
@@ -186563,8 +186428,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 991,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -189772,11 +189637,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Как устроены однозаписные данные: Two-Column (маркировка: пары значений), Table (ряды/колонки), Cards (группы коробок), Auto (выборы на основе количества записей)."
-            },
             "twoColumn": {
               "t": "двухколонный",
               "src": "machine",
@@ -191538,8 +191398,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 988,
-            "stale": 1,
-            "missing": 18
+            "stale": 0,
+            "missing": 19
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -194737,11 +194597,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Ako je usporiadané jednozáznamové údaje: Dvojkolesové (značka: páry hodnôt), Tabuľka (riadky/stĺpce), Karty (boxované skupiny), Auto (výbery založené na počte záznamov)."
-            },
             "twoColumn": {
               "t": "Dvojkolesový",
               "src": "machine",
@@ -196498,8 +196353,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 988,
-            "stale": 1,
-            "missing": 18
+            "stale": 0,
+            "missing": 19
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -199697,11 +199552,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Kako se uredijo podatki z enojnim zapisom: dvokolumn (označba: vrednostni pari), tabela (vrstice/stolpci), Kartice (kockirane skupine), Avto (izbrane na podlagi števila zapisov)."
-            },
             "twoColumn": {
               "t": "Dvokolumn",
               "src": "machine",
@@ -201458,8 +201308,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 994,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -204677,11 +204527,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Kako su uređeni jednozapisni podaci: Two-Column (oznaka: parovi vrednosti), Tabela (redovi/kolumni), Karte (kutijaste grupe), Auto (izabrani na osnovu rekordnog broja)."
-            },
             "twoColumn": {
               "t": "Dvokolum",
               "src": "machine",
@@ -206448,8 +206293,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 998,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -209692,11 +209537,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Hur single-record data arrangeras: Two-Column (label: value pairs), tabell (rader/kolumner), kort (boxade grupper), Auto (val baserat på rekordräkning)."
-            },
             "twoColumn": {
               "t": "Tvåkolumn",
               "src": "machine",
@@ -211458,8 +211298,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -214672,11 +214512,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "การจัดเรียงข้อมูลบันทึกแบบเดี่ยว: 2 โคลัมน์ (ป้าย: menu meet), Table (rows/ colobalns), นามบัตร (กลุ่มที่เรียกข้อมูล), อัตโนมัติ (Ubooks come)."
-            },
             "twoColumn": {
               "t": "2 โคลัมน์",
               "src": "machine",
@@ -216438,8 +216273,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 993,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -219657,11 +219492,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Tek kayıt verileri nasıl düzenlenir: Two-Column (label: değer çift), Masa (rows/columns), Kartlar (kutlanmış gruplar), Auto (koroslar rekor sayıya göre)."
-            },
             "twoColumn": {
               "t": "Two-Column",
               "src": "machine",
@@ -221423,8 +221253,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -224637,11 +224467,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "单曲记录数据是如何排列的:双曲(标签:值对),表(rows/colins),卡(boxed group),Auto(根据记录计数选择)."
-            },
             "twoColumn": {
               "t": "二层",
               "src": "machine",
@@ -226403,8 +226228,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 991,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -229612,11 +229437,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Як проводиться однозапис даних: Двокамерний (лаборатор: пари цін), Маса (ряди/кулери), Картки (кодені групи), Авто (хози на основі підрахунку записів)."
-            },
             "twoColumn": {
               "t": "Двомісний",
               "src": "machine",
@@ -231378,8 +231198,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -234592,11 +234412,6 @@
               "src": "machine",
               "h": "82a800f62ad2"
             },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "Cách sắp xếp dữ liệu một bảng được sắp xếp: Two-Column ( Nhãn: giá trị cặp), Bảng (rows/columns), Cards (các nhóm đã hộp), Auto (các ô cửa dựa trên số kỷ lục)."
-            },
             "twoColumn": {
               "t": "Hai-Column",
               "src": "machine",
@@ -236358,8 +236173,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -239571,11 +239386,6 @@
               "t": "佈局樣式",
               "src": "machine",
               "h": "82a800f62ad2"
-            },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "單曲記錄資料的排列方式:雙曲目( 標籤: 值對) , 表目( rows/ 欄目) , 卡片( boxed groups) , Auto( 根据紀錄數選取) 。"
             },
             "twoColumn": {
               "t": "二色",
@@ -241338,8 +241148,8 @@
             "manual": 0,
             "existing": 0,
             "machine": 992,
-            "stale": 1,
-            "missing": 14
+            "stale": 0,
+            "missing": 15
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -244551,11 +244361,6 @@
               "t": "佈局樣式",
               "src": "machine",
               "h": "82a800f62ad2"
-            },
-            "howSingleRecordDataIsArranged": {
-              "src": "stale",
-              "h": "d52d5e600b51",
-              "old": "單曲記錄資料的排列方式:雙曲目( 標籤: 值對) , 表目( rows/ 欄目) , 卡片( boxed groups) , Auto( 根据紀錄數選取) 。"
             },
             "twoColumn": {
               "t": "二色",
