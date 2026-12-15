@@ -75,9 +75,11 @@ Dependencies (installed automatically, pinned in `property-report/package-lock.j
 - Side-by-side property comparison, a plain-language report summary, and per-section alert banners.
 - Related-table queries and nearby-feature (proximity) analysis.
 - Per-section CSV export that respects configured field aliases and order.
+- Report calculations across layers (a total, or the change between two years), shown in a Summary box, the PDF and CSV.
+- Your own link buttons beside the address, and optional Clear, Export PDF, section and layer title bars.
 - Highlighting of results on the connected map with configurable symbols.
 - Branded, WCAG 2.1 AA accessible PDF export with header, footer, table of contents, and disclaimer.
-- Full configuration through the widget Settings panel, with individual on/off switches for comparison, report links, CSV export, and recent searches, plus XML import/export of all settings.
+- Full configuration through the widget Settings panel, with individual on/off switches for comparison, report links, CSV export, recent searches, the Clear button and PDF export, plus XML import/export of all settings.
 
 See [`property-report/README.md`](property-report/README.md) for the full feature and configuration reference.
 

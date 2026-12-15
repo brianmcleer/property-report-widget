@@ -87,6 +87,9 @@ Exact versions are pinned in `package.json` and frozen in `package-lock.json`.
 - **Charts:** bar, column, pie, donut, line, area; interactive legends and tooltips; responsive sizing; screen-reader-accessible data tables as an alternative.
 - **Related tables:** query relationship classes; display inline (collapsed/expanded) or in a separate pane, with field formatting, optional charts, and sorting.
 - **Nearby features:** distance-based analysis sorted nearest/farthest, with title, subtitle, formatted distance, and optional click-to-zoom.
+- **Report calculations:** figures worked out across layers, such as a total or the change between two years (`{sum:Parcel Digest 2026.TOTAL_VALUE} - {sum:Parcel Digest 2022.TOTAL_VALUE}`), shown in a Summary box above the sections, in the PDF and as a CSV download.
+- **Header buttons:** your own link buttons beside the address, filled from the report's values, plus switches to hide the Clear and Export PDF buttons.
+- **Optional title bars:** hide a section's or a layer's header to save space.
 - **Calculated fields:** add a field to any layer whose value is a formula over that record's other fields, such as `{OCCUPIED} / {TOTAL_HOUSING} * 100` for a percent. It is formatted, ordered and exported like any other field.
 - **Report on a selection:** with the Generate Report action's **Report on the whole selection** switch on, features selected with the Select widget or on the map get one combined report: exactly the selected records for the layer they came from, and everything the combined shape overlaps for the other layers.
 - **Search by point or property shape:** each layer is queried with "intersects". By default the search geometry is the address point or map click (plus an optional buffer). Set a layer's **Search By** to **Property shape** to query with the property outline from the Highlight Layer instead, so overlays such as flood or bushfire zones are reported when they cover any part of the property. A small negative buffer distance leaves out features that only touch the boundary.
@@ -118,7 +121,7 @@ All configuration happens in the widget's **Settings** panel in Experience Build
 - **Header Info:** data source, search/display fields, aliases, formatting, PDF exclusion.
 - **Property Preview:** image dimensions, basemap, zoom, action buttons, logo.
 - **Sections & Layers:** titles, table/chart options, rich text, buffers, field selection/ordering/aliases, row interactions, related tables, nearby features, and per-section alert rules.
-- **Report Options:** plain-language summary template, shareable-link URL parameter and auto-open behavior, and individual on/off switches for comparison, report links, CSV export, and recent searches (all on by default).
+- **Report Options:** plain-language summary template, shareable-link URL parameter and auto-open behavior, and individual on/off switches for comparison, report links, CSV export, recent searches, the Clear button and PDF export (all on by default). Also custom header buttons and report calculations.
 - **Performance Settings:** client-side querying, and **Apply map layer filters** (on by default) so the report keeps the filter a map layer has.
 - **Highlight Layer:** point/line/polygon symbols and auto-clear behavior.
 - **PDF Export:** header, footer, style, table of contents, content toggles, and accessibility (language, title metadata, alt-text templates).
@@ -168,6 +171,7 @@ Please report bugs, ideas, questions, and enhancement requests on the [Esri Comm
 
 Full history is in `CHANGELOG.md`.
 
+- **2026-12-10 (v1.5.0):** Report calculations across layers (totals and changes between years) in a Summary box, the PDF and CSV. Custom header buttons, switches to hide the Clear and Export PDF buttons, and optional section and layer title bars.
 - **2026-12-04 (v1.4.1):** Esri check for Experience Builder 1.22: geometry operators instead of the deprecated geometry engine, correct buffer and nearby distances on Web Mercator and state plane maps, safer search queries, cancelled stale searches, signed-in geocoder requests, reduced motion, and translated counts in the widget and PDF. Also: the report keeps map layer filters, the PDF Layout Style setting works, secured layers load fields in settings, the widget follows the app theme colors, and a Jest test suite.
 - **2026-12-01 (v1.4.0):** Calculated fields (a formula over a record's other fields, such as a percent) and reports on a whole selection of features through the Generate Report action.
 - **2026-12-01 (v1.3.2):** PDF tables with several records print one header row with the records listed under it. Text IDs with spaces (parcel numbers) are no longer cut short by a Number format, and years no longer show a thousands separator.

@@ -11,7 +11,7 @@ const allOff: any = {
   mapConnected: false, currentLocation: false, recentSearches: false, tables: false, charts: false,
   nearby: false, relatedTables: false, separatePane: false, coordinates: false, rowHighlight: false,
   rowZoom: false, showAllOnMap: false, propertyPreview: false, csvExport: false, permalink: false,
-  comparison: false, selectionReports: false
+  comparison: false, selectionReports: false, pdfExport: false, clearButton: false, calculations: false, headerButtons: false
 }
 const allOn: any = Object.keys(allOff).reduce((o: any, k: string) => { o[k] = true; return o }, {})
 
@@ -32,5 +32,20 @@ describe('help guide', () => {
     expect(off).not.toContain('helpFindSelection')
     expect(off).not.toContain('helpFindMapClick')
     expect(ids({ ...allOff, selectionReports: true })).toContain('helpFindSelection')
+  })
+
+  test('a widget with no PDF button and no clear button is not told about them', () => {
+    const off = ids(allOff)
+    expect(off).not.toContain('helpExportPdf')
+    expect(off).not.toContain('helpTroublePdf')
+    expect(off).not.toContain('helpTips3')
+    expect(off).not.toContain('helpFindClear')
+    expect(off).toContain('helpFindClearSearch')
+    expect(off).not.toContain('helpExportTitle') // nothing to export or share: the whole section is left out
+    const on = ids(allOn)
+    expect(on).toContain('helpExportPdf')
+    expect(on).toContain('helpFindClear')
+    expect(on).toContain('helpReadSummary')
+    expect(on).toContain('helpExportButtons')
   })
 })

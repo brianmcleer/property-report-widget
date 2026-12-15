@@ -22,9 +22,14 @@ import __exbI18nMessages from './translations/default';
 import __i18nDefaults from './translations/default'
 import { __setIntl, __tc } from './i18n-t'
 import { compileFormula, unknownFormulaFields } from '../runtime/calc'
+import { evaluateReportCalculation, aggregateToken, AGGREGATE_FUNCTIONS } from '../runtime/reportCalc'
+import type { CalcLayer } from '../runtime/reportCalc'
 
 // Sample shown beside the calculated field formula box. Field names go in braces.
 const FORMULA_EXAMPLE = '{OCCUPIED} / {TOTAL_HOUSING} * 100'
+// Sample shown under the report calculations. Each name is function:Layer title.FIELD in braces.
+const REPORT_CALC_EXAMPLE = '{sum:Parcels 2026.TOTAL_VALUE} - {sum:Parcels 2022.TOTAL_VALUE}'
+const HEADER_BUTTON_ICONS = ['external', 'document', 'map', 'info', 'email', 'phone', 'globe']
 let __i18nIntl: any = null
 /** Module translator: app language via the widget intl, English from default.ts, {name} values filled. */
 const __t = (id: string, values?: { [key: string]: any }): string => {
@@ -1629,6 +1634,15 @@ const Setting = (props: SettingProps) => {
             xml += '  - richTextPosition (before/after)\n'
             xml += '  - richTextExcludeFromPdf\n'
             xml += '  \n'
+            xml += '  =====================================================\n'
+            xml += '  REPORT HEADER AND CALCULATIONS (v1.5.0)\n'
+            xml += '  =====================================================\n'
+            xml += '  - showClearButton, enablePdfExport (header buttons, default: true)\n'
+            xml += '  - headerButtons[] (buttonId, label, url, icon, showLabel, openInNewTab)\n'
+            xml += '  - reportCalculations[] (calcId, label, formula, numberFormat, decimalPlaces)\n'
+            xml += '  - reportCalculationsTitle\n'
+            xml += '  - hideSectionHeader (per section), hideLayerHeader (per layer)\n'
+            xml += '  \n'
             xml += '  NOTE: Data source connections (useDataSource) are exported but may need\n'
             xml += '  to be reconfigured after import if data sources have different IDs.\n'
             xml += '  Layers configured with direct URLs (layerUrl) will work without changes.\n'
@@ -1728,7 +1742,10 @@ const Setting = (props: SettingProps) => {
 
             // v1.2.0 additions: report summary template, permalink param, and section alert fields
             'reportSummaryTemplate', 'permalinkParam',
-            'alertId', 'field', 'operator', 'severity', 'message'
+            'alertId', 'field', 'operator', 'severity', 'message',
+
+            // v1.5.0 additions: report calculations
+            'calcId', 'formula', 'reportCalculationsTitle'
         ])
 
         // Arrays whose items should always be strings (NOT number arrays like pageSizeOptions)
@@ -1951,6 +1968,8 @@ const Setting = (props: SettingProps) => {
                 if (importedSettings.combinedMaxSuggestions || importedSettings.showSourceLabels !== undefined) details.push('search settings')
                 if (importedSettings.enableClientSideQuery !== undefined || importedSettings.applyMapLayerFilters !== undefined) details.push('performance settings')
                 if (importedSettings.resultsPanelTitle) details.push('panel title')
+                if (importedSettings.reportCalculations?.length) details.push(`${importedSettings.reportCalculations.length} report calculations`)
+                if (importedSettings.headerButtons?.length) details.push(`${importedSettings.headerButtons.length} header buttons`)
 
                 const detailStr = details.length > 0 ? ` (${details.join(', ')})` : ''
                 setImportExportStatus({ type: 'success', message: `Settings imported successfully from v${version}!${detailStr}` })
@@ -2620,6 +2639,27 @@ const Setting = (props: SettingProps) => {
             updateConfig('sections', sections)
         }
     }
+
+    // ---- Header buttons and report calculations (Report Options) ----
+    const toMutableList = (list: any): any[] => {
+        if (!list) return []
+        if (typeof list.asMutable === 'function') return list.asMutable({ deep: true })
+        return list.map((x: any) => ({ ...x }))
+    }
+    const updateListItem = (key: string, idKey: string, itemId: string, updates: any) => {
+        updateConfig(key, toMutableList((config as any)[key]).map((x: any) => (x[idKey] === itemId ? { ...x, ...updates } : x)))
+    }
+    const removeListItem = (key: string, idKey: string, itemId: string) => {
+        updateConfig(key, toMutableList((config as any)[key]).filter((x: any) => x[idKey] !== itemId))
+    }
+    const addHeaderButton = () => {
+        updateConfig('headerButtons', [...toMutableList((config as any).headerButtons), { buttonId: `hbtn-${Date.now()}`, label: __t('newButton'), url: 'https://', icon: 'external', showLabel: false, openInNewTab: true }])
+    }
+    const addReportCalc = () => {
+        updateConfig('reportCalculations', [...toMutableList((config as any).reportCalculations), { calcId: `calc-${Date.now()}`, label: __t('newCalculation'), formula: '', numberFormat: 'default' }])
+    }
+    // What the insert row of each calculation has picked: function, layer (index) and field
+    const [calcInsert, setCalcInsert] = useState<{ [calcId: string]: { fn?: string, layer?: string, field?: string } }>({})
 
     // Rich Text Button Management
     const addRichTextButton = (sectionId: string) => {
@@ -4077,6 +4117,270 @@ const Setting = (props: SettingProps) => {
                                 aria-label={t('enableRecentSearches')}
                             />
                         </SettingRow>
+                        <SettingRow flow="no-wrap" label={(
+                            <TooltipLabel
+                                label={t('showClearButton')}
+                                tooltip={t('showClearButtonTip')}
+                            />
+                        )}>
+                            <Switch
+                                checked={(config as any).showClearButton !== false}
+                                onChange={(e) => updateConfig('showClearButton', e.target.checked)}
+                                aria-label={t('showClearButton')}
+                            />
+                        </SettingRow>
+                        <SettingRow flow="no-wrap" label={(
+                            <TooltipLabel
+                                label={t('enablePdfExport')}
+                                tooltip={t('enablePdfExportTip')}
+                            />
+                        )}>
+                            <Switch
+                                checked={(config as any).enablePdfExport !== false}
+                                onChange={(e) => updateConfig('enablePdfExport', e.target.checked)}
+                                aria-label={t('enablePdfExport')}
+                            />
+                        </SettingRow>
+
+                        {/* Header buttons: custom links beside the address */}
+                        <div style={{ fontSize: '12px', fontWeight: 600, margin: '16px 0 4px' }}>{t('headerButtons')}</div>
+                        <p className="hint-text" style={{ marginTop: 0 }}>{t('headerButtonsHint')}</p>
+                        <div className="button-list">
+                            {toMutableList((config as any).headerButtons).map((button: any) => (
+                                <div className="button-item" key={button.buttonId}>
+                                    <div className="button-item-header">
+                                        <Label style={{ fontSize: '11px', fontWeight: 600 }}>
+                                            <LinkIcon /> {t('headerButton')}
+                                        </Label>
+                                        <button
+                                            className="delete-btn"
+                                            onClick={() => removeListItem('headerButtons', 'buttonId', button.buttonId)}
+                                            aria-label={t('removeButton')}
+                                        >
+                                            <TrashIcon />
+                                        </button>
+                                    </div>
+                                    <div className="button-item-row">
+                                        <div>
+                                            <Label style={{ fontSize: '10px', marginBottom: '2px', display: 'block' }}>{t('label')}</Label>
+                                            <TextInput
+                                                size="sm"
+                                                value={button.label || ''}
+                                                onChange={(e) => updateListItem('headerButtons', 'buttonId', button.buttonId, { label: e.target.value })}
+                                                placeholder={t('buttonText')}
+                                                aria-label={t('label')}
+                                            />
+                                        </div>
+                                        <div>
+                                            <Label style={{ fontSize: '10px', marginBottom: '2px', display: 'block' }}>{t('headerButtonIcon')}</Label>
+                                            <Select
+                                                size="sm"
+                                                value={button.icon || 'external'}
+                                                onChange={(e) => updateListItem('headerButtons', 'buttonId', button.buttonId, { icon: e.target.value })}
+                                                aria-label={t('headerButtonIcon')}
+                                            >
+                                                {HEADER_BUTTON_ICONS.map((icon: string) => (
+                                                    <Option key={icon} value={icon}>{__t(`headerButtonIcon_${icon}`)}</Option>
+                                                ))}
+                                            </Select>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <Label style={{ fontSize: '10px', marginBottom: '2px', display: 'block' }}>{t('headerButtonLink')}</Label>
+                                        <TextInput
+                                            size="sm"
+                                            value={button.url || ''}
+                                            onChange={(e) => updateListItem('headerButtons', 'buttonId', button.buttonId, { url: e.target.value })}
+                                            placeholder="https://example.org/permits?parcel={PARCEL_NUM}"
+                                            aria-label={t('headerButtonLink')}
+                                        />
+                                    </div>
+                                    <label className="display-option">
+                                        <Checkbox
+                                            checked={button.showLabel === true}
+                                            onChange={(e) => updateListItem('headerButtons', 'buttonId', button.buttonId, { showLabel: (e.target as HTMLInputElement).checked })}
+                                        />
+                                        <span>{t('headerButtonShowLabel')}</span>
+                                    </label>
+                                    <label className="display-option">
+                                        <Checkbox
+                                            checked={button.openInNewTab !== false}
+                                            onChange={(e) => updateListItem('headerButtons', 'buttonId', button.buttonId, { openInNewTab: (e.target as HTMLInputElement).checked })}
+                                        />
+                                        <span>{t('openInNewTab')}</span>
+                                    </label>
+                                </div>
+                            ))}
+                        </div>
+                        <Button
+                            className="add-button add-button-secondary"
+                            type="tertiary"
+                            onClick={addHeaderButton}
+                            aria-label={t('addHeaderButton')}
+                        >
+                            <PlusIcon />
+                            {t('addHeaderButton')}
+                        </Button>
+
+                        {/* Report calculations: totals across layers */}
+                        <div style={{ fontSize: '12px', fontWeight: 600, margin: '16px 0 4px' }}>{t('reportCalculations')}</div>
+                        <p className="hint-text" style={{ marginTop: 0 }}>
+                            {t('reportCalculationsHint')} <code>{REPORT_CALC_EXAMPLE}</code>
+                        </p>
+                        {(() => {
+                            const calcLayers: CalcLayer[] = []
+                            toMutableSections(config.sections).forEach((sec) => {
+                                toMutableLayers(sec.layers).forEach((layer) => {
+                                    calcLayers.push({
+                                        title: layer.layerTitle,
+                                        sectionTitle: sec.sectionTitle,
+                                        fields: (layer.fields || []).map((f: any) => ({ name: f.name, alias: f.alias, calculated: typeof f.expression === 'string' } as any)),
+                                        features: null
+                                    })
+                                })
+                            })
+                            const calcs = toMutableList((config as any).reportCalculations)
+                            const problemStyle = { marginTop: '4px', marginBottom: 0, color: 'var(--sys-color-error-main, #d32f2f)' }
+                            const smallLabel = { fontSize: '10px', marginBottom: '2px', display: 'block' }
+                            return (
+                                <React.Fragment>
+                                    {calcs.length > 0 && (
+                                        <SettingRow flow="wrap" label={t('calcBoxTitle')}>
+                                            <TextInput
+                                                size="sm"
+                                                value={(config as any).reportCalculationsTitle || ''}
+                                                onChange={(e) => updateConfig('reportCalculationsTitle', e.target.value || undefined)}
+                                                placeholder={t('calcBoxTitlePlaceholder')}
+                                                aria-label={t('calcBoxTitle')}
+                                            />
+                                        </SettingRow>
+                                    )}
+                                    <div className="button-list">
+                                        {calcs.map((calc: any) => {
+                                            const formulaText = String(calc.formula ?? '')
+                                            const check = evaluateReportCalculation(formulaText, calcLayers)
+                                            const named = (kind: string): string => check.problems.filter(pr => pr.problem === kind).map(pr => pr.token).join(', ')
+                                            const pick = calcInsert[calc.calcId] || {}
+                                            const pickFn = pick.fn || 'sum'
+                                            const pickLayer = pick.layer !== undefined && pick.layer !== '' ? calcLayers[Number(pick.layer)] : undefined
+                                            const pickFields: any[] = pickLayer?.fields || []
+                                            const setPick = (updates: any) => setCalcInsert(prev => ({ ...prev, [calc.calcId]: { ...(prev[calc.calcId] || {}), ...updates } }))
+                                            const canInsert = !!pickLayer && (pickFn === 'count' || !!pick.field)
+                                            const insert = () => {
+                                                if (!pickLayer) return
+                                                const token = aggregateToken(pickFn, pickLayer, pick.field || null, calcLayers)
+                                                const joined = formulaText && !/\s$/.test(formulaText) ? `${formulaText} ${token}` : `${formulaText}${token}`
+                                                updateListItem('reportCalculations', 'calcId', calc.calcId, { formula: joined })
+                                            }
+                                            return (
+                                                <div className="button-item" key={calc.calcId}>
+                                                    <div className="button-item-header">
+                                                        <Label style={{ fontSize: '11px', fontWeight: 600 }}>{t('reportCalculation')}</Label>
+                                                        <button
+                                                            className="delete-btn"
+                                                            onClick={() => removeListItem('reportCalculations', 'calcId', calc.calcId)}
+                                                            aria-label={t('removeCalculation')}
+                                                        >
+                                                            <TrashIcon />
+                                                        </button>
+                                                    </div>
+                                                    <div style={{ marginBottom: '8px' }}>
+                                                        <Label style={smallLabel}>{t('label')}</Label>
+                                                        <TextInput
+                                                            size="sm"
+                                                            value={calc.label || ''}
+                                                            onChange={(e) => updateListItem('reportCalculations', 'calcId', calc.calcId, { label: e.target.value })}
+                                                            placeholder={t('calcLabelPlaceholder')}
+                                                            aria-label={t('label')}
+                                                        />
+                                                    </div>
+                                                    <div style={{ marginBottom: '8px' }}>
+                                                        <Label style={smallLabel}>{t('formula')}</Label>
+                                                        <TextArea
+                                                            value={formulaText}
+                                                            onChange={(e) => updateListItem('reportCalculations', 'calcId', calc.calcId, { formula: e.target.value })}
+                                                            placeholder={REPORT_CALC_EXAMPLE}
+                                                            style={{ minHeight: 54 }}
+                                                            aria-label={t('formula')}
+                                                        />
+                                                        {formulaText.trim() !== '' && !check.ok && (
+                                                            <p className="hint-text" role="alert" style={problemStyle}>{t('formulaInvalid')}</p>
+                                                        )}
+                                                        {named('syntax') !== '' && (
+                                                            <p className="hint-text" role="alert" style={problemStyle}>{t('calcBadName', { names: named('syntax') })}</p>
+                                                        )}
+                                                        {named('function') !== '' && (
+                                                            <p className="hint-text" role="alert" style={problemStyle}>{t('calcUnknownFunction', { names: named('function') })}</p>
+                                                        )}
+                                                        {named('layer') !== '' && (
+                                                            <p className="hint-text" role="alert" style={problemStyle}>{t('calcUnknownLayer', { names: named('layer') })}</p>
+                                                        )}
+                                                        {named('field') !== '' && (
+                                                            <p className="hint-text" role="alert" style={problemStyle}>{t('calcUnknownField', { names: named('field') })}</p>
+                                                        )}
+                                                    </div>
+                                                    <div style={{ marginBottom: '8px' }}>
+                                                        <Label style={smallLabel}>{t('calcInsertLabel')}</Label>
+                                                        <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center' }}>
+                                                            <Select size="sm" value={pickFn} onChange={(e) => setPick({ fn: e.target.value })} style={{ width: '72px' }} aria-label={t('calcFunction')}>
+                                                                {AGGREGATE_FUNCTIONS.map((fn: string) => (<Option key={fn} value={fn}>{fn}</Option>))}
+                                                            </Select>
+                                                            <Select size="sm" value={pick.layer ?? ''} onChange={(e) => setPick({ layer: e.target.value, field: '' })} style={{ flex: '1 1 110px', minWidth: 0 }} aria-label={t('layer')}>
+                                                                <Option value="">{t('calcChooseLayer')}</Option>
+                                                                {calcLayers.map((layer, li) => (<Option key={li} value={String(li)}>{layer.title || `${li + 1}`}</Option>))}
+                                                            </Select>
+                                                            <Select size="sm" value={pick.field ?? ''} onChange={(e) => setPick({ field: e.target.value })} style={{ flex: '1 1 110px', minWidth: 0 }} aria-label={t('calcField')} disabled={!pickLayer}>
+                                                                <Option value="">{pickFn === 'count' ? t('calcAllRecords') : t('calcChooseField')}</Option>
+                                                                {pickFields.map((f: any) => (<Option key={f.name} value={f.calculated ? (f.alias || f.name) : f.name}>{f.alias || f.name}</Option>))}
+                                                            </Select>
+                                                            <Button size="sm" type="secondary" onClick={insert} disabled={!canInsert} aria-label={t('calcInsert')}>{t('calcInsert')}</Button>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <Label style={smallLabel}>{t('numberFormat')}</Label>
+                                                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                                                            <Select
+                                                                size="sm"
+                                                                value={calc.numberFormat || 'default'}
+                                                                onChange={(e) => updateListItem('reportCalculations', 'calcId', calc.calcId, { numberFormat: e.target.value })}
+                                                                style={{ width: '110px' }}
+                                                                aria-label={t('numberFormat')}
+                                                            >
+                                                                <Option value="default">{t('default')}</Option>
+                                                                <Option value="none">{t('noFormat')}</Option>
+                                                                <Option value="decimal">{t('decimal')}</Option>
+                                                                <Option value="currency">{t('currency')}</Option>
+                                                                <Option value="percent">{t('percent')}</Option>
+                                                            </Select>
+                                                            {(calc.numberFormat === 'decimal' || calc.numberFormat === 'currency' || calc.numberFormat === 'percent' || calc.numberFormat === 'none') && (
+                                                                <NumericInput
+                                                                    size="sm"
+                                                                    value={calc.decimalPlaces ?? (calc.numberFormat === 'percent' ? 1 : 2)}
+                                                                    min={0}
+                                                                    max={10}
+                                                                    onChange={(value) => updateListItem('reportCalculations', 'calcId', calc.calcId, { decimalPlaces: value })}
+                                                                    style={{ width: '50px' }}
+                                                                    aria-label={t('decimalPlaces')}
+                                                                />
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )
+                                        })}
+                                    </div>
+                                </React.Fragment>
+                            )
+                        })()}
+                        <Button
+                            className="add-button add-button-secondary"
+                            type="tertiary"
+                            onClick={addReportCalc}
+                            aria-label={t('addReportCalculation')}
+                        >
+                            <PlusIcon />
+                            {t('addReportCalculation')}
+                        </Button>
                     </div>
                 </div>
             </div>
@@ -5576,6 +5880,19 @@ const Setting = (props: SettingProps) => {
 
                                                 <SettingRow flow="wrap" label={(
                                                     <TooltipLabel
+                                                        label={t('hideSectionHeader')}
+                                                        tooltip={t('hideSectionHeaderTip')}
+                                                    />
+                                                )}>
+                                                    <Switch
+                                                        checked={(section as any).hideSectionHeader === true}
+                                                        onChange={(e) => updateSection(section.sectionId, { hideSectionHeader: (e.target as HTMLInputElement).checked } as any)}
+                                                        aria-label={t('hideSectionHeader')}
+                                                    />
+                                                </SettingRow>
+
+                                                <SettingRow flow="wrap" label={(
+                                                    <TooltipLabel
                                                         label={t('sectionAlerts')}
                                                         tooltip={t('rulesEvaluatedAgainstThisSectionS')}
                                                     />
@@ -6388,6 +6705,19 @@ const Setting = (props: SettingProps) => {
                                                                                     {layer.expanded !== false ? t('expandedByDefault') : t('collapsedByDefault')}
                                                                                 </span>
                                                                             </div>
+                                                                        </SettingRow>
+
+                                                                        <SettingRow flow="wrap" label={(
+                                                                            <TooltipLabel
+                                                                                label={t('hideLayerHeader')}
+                                                                                tooltip={t('hideLayerHeaderTip')}
+                                                                            />
+                                                                        )}>
+                                                                            <Switch
+                                                                                checked={(layer as any).hideLayerHeader === true}
+                                                                                onChange={(e) => updateLayer(section.sectionId, layer.layerId, { hideLayerHeader: (e.target as HTMLInputElement).checked } as any)}
+                                                                                aria-label={t('hideLayerHeader')}
+                                                                            />
                                                                         </SettingRow>
 
                                                                         <SettingRow flow="wrap" label={(

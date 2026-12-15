@@ -14,6 +14,9 @@ import { buildHelpSections } from './helpSections'
 import type { HelpFeatures } from './helpSections'
 import { useTokens } from './theme'
 import { compileFormula } from './calc'
+import { evaluateReportCalculation } from './reportCalc'
+import type { CalcLayer } from './reportCalc'
+import { buildLinkUrl } from './linkTemplate'
 import { isPlainFieldName, sqlLiteral, searchWhere, andWhere, toStrictNumber, haversineMeters, normalizeServiceUrl, layerServiceUrl, findLayerFilter } from './queryHelpers'
 // PDF libraries are imported statically. They used to be lazy-loaded with a
 // dynamic import(), which makes webpack emit a separate chunk fetched at click
@@ -802,6 +805,7 @@ const getStyles = (themeColors: { primary: string; primaryDark: string; primaryL
 
     .address-actions {
         display: flex;
+        flex-wrap: wrap;
         gap: 6px;
         flex: 1 1 auto;
         justify-content: flex-end;
@@ -2289,6 +2293,16 @@ const getStyles = (themeColors: { primary: string; primaryDark: string; primaryL
     .recent-clear { border: none; background: none; font-size: 11px; color: ${theme.textMuted}; cursor: pointer; text-decoration: underline; flex-shrink: 0; }
     .report-summary { margin: 10px 16px 0; padding: 10px 12px; background: ${theme.bgAlt}; border-left: 3px solid #1976d2; border-radius: 4px; font-size: 13px; line-height: 1.5; color: ${theme.textPrimary}; }
     .section-tools { display: flex; justify-content: flex-end; margin: 0 0 6px; }
+    .report-calcs { margin: 10px 16px 12px; border: 1px solid ${theme.borderLight}; border-radius: 4px; background: ${theme.white}; }
+    .report-calcs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: ${theme.bgAlt}; border-bottom: 1px solid ${theme.borderLight}; border-radius: 4px 4px 0 0; }
+    .report-calcs-title { margin: 0; font-size: 0.8125rem; font-weight: 600; color: ${theme.textPrimary}; }
+    .report-calcs-list { margin: 0; padding: 4px 12px; }
+    .report-calcs-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px solid ${theme.borderLight}; font-size: 0.8125rem; }
+    .report-calcs-row:last-child { border-bottom: none; }
+    .report-calcs-row dt { margin: 0; color: ${theme.textSecondary}; font-weight: 400; min-width: 0; overflow-wrap: anywhere; }
+    .report-calcs-row dd { margin: 0; color: ${theme.textPrimary}; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    a.action-icon { text-decoration: none; box-sizing: border-box; }
+    .action-icon.with-label { width: auto; min-width: 30px; padding: 0 8px; gap: 5px; font-size: 0.75rem; font-weight: 500; white-space: nowrap; }
     .csv-export-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid ${theme.borderLight}; background: #ffffff; border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer; color: ${theme.textSecondary}; }
     .csv-export-btn:hover { color: ${theme.textPrimary}; border-color: #1976d2; }
     .section-alerts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
@@ -4686,6 +4700,27 @@ const SectionPaneContent = ({ sectionResult: sr, config, onRowHighlight, onRowZo
 // =====================================================
 type WidgetProps = AllWidgetProps<IMConfig> & { id: string }
 
+// Icon for a custom header button (Report Options > Header buttons)
+const headerButtonIcon = (icon?: string): React.ReactElement => {
+    const common = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
+    switch (icon) {
+        case 'document':
+            return <svg {...common}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M8 13h8M8 17h6" /></svg>
+        case 'map':
+            return <svg {...common}><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
+        case 'info':
+            return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></svg>
+        case 'email':
+            return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+        case 'phone':
+            return <svg {...common}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+        case 'globe':
+            return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+        default:
+            return <svg {...common}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><path d="M15 3h6v6M10 14L21 3" /></svg>
+    }
+}
+
 const Widget = (props: WidgetProps) => {
   __setIntl((props as any).intl)
   __i18nIntl = (props as any).intl
@@ -4800,7 +4835,11 @@ const Widget = (props: WidgetProps) => {
             csvExport: (config as any).enableCsvExport !== false,
             permalink: (config as any).enablePermalink !== false,
             comparison: (config as any).enableComparison !== false,
-            selectionReports: selectionReportConfigured(props.id)
+            selectionReports: selectionReportConfigured(props.id),
+            pdfExport: (config as any).enablePdfExport !== false,
+            clearButton: (config as any).showClearButton !== false,
+            calculations: toMutable<any>((config as any).reportCalculations).some((c: any) => c && c.label && c.formula),
+            headerButtons: toMutable<any>((config as any).headerButtons).some((b: any) => b && b.label && b.url)
         }
     }, [config])
 
@@ -5137,6 +5176,82 @@ const Widget = (props: WidgetProps) => {
     const [highlightedIndex, setHighlightedIndex] = useState(-1)
     // ACCESSIBILITY: Status message for screen readers
     const [statusMessage, setStatusMessage] = useState('')
+
+    // ---- Report calculations: totals across layers, such as a change between two years ----
+    // Each configured layer is listed once. Its records are filled in when its section arrives;
+    // until then they are null, and a calculation that needs them shows as still loading.
+    const reportCalcRows = useMemo((): Array<{ id: string, label: string, value: number | null, text: string, pending: boolean }> => {
+        const calcs = toMutable<any>((config as any).reportCalculations).filter((c: any) => c && c.label && c.formula)
+        if (calcs.length === 0 || results.length === 0) return []
+        const loaded: { [layerId: string]: any[] } = {}
+        results.forEach((sr: SectionResult) => (sr.layerResults || []).forEach((lr: LayerResult) => {
+            if (lr?.layerConfig?.layerId) loaded[lr.layerConfig.layerId] = lr.features || []
+        }))
+        const calcLayers: CalcLayer[] = []
+        toMutable<SectionConfig>(config.sections).forEach((sec: SectionConfig) => {
+            toMutable<LayerConfig>(sec.layers).forEach((layer: LayerConfig) => {
+                calcLayers.push({
+                    title: layer.layerTitle,
+                    sectionTitle: sec.sectionTitle,
+                    fields: normalizeFields(toMutable<any>(layer.fields)).map((f: any) => ({ name: f.name, alias: f.alias })),
+                    features: Object.prototype.hasOwnProperty.call(loaded, layer.layerId) ? loaded[layer.layerId] : null
+                })
+            })
+        })
+        return calcs.map((c: any, i: number) => {
+            const r = evaluateReportCalculation(String(c.formula), calcLayers)
+            const pending = r.pending && loading
+            const text = r.value === null
+                ? (pending ? '…' : '—')
+                : formatFieldValue(r.value, { name: '', alias: c.label, visible: true, format: { type: 'number', numberFormat: c.numberFormat || 'default', decimalPlaces: (typeof c.decimalPlaces === 'number' ? c.decimalPlaces : undefined) } } as FieldConfig)
+            return { id: String(c.calcId || i), label: String(c.label), value: r.value, text, pending }
+        })
+    }, [(config as any).reportCalculations, config.sections, results, loading])
+    const reportCalcTitle = __tc((config as any).reportCalculationsTitle, 'reportCalculationsTitle')
+
+    const exportCalcCsv = () => {
+        beaconRef.current?.action('export-csv')
+        try {
+            const base = (displayedSearchText || 'property').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_') || 'property'
+            const lines = [[t('calcCsvName'), t('calcCsvValue')].map(csvEscape).join(',')]
+            reportCalcRows.forEach(r => lines.push([csvEscape(r.label), csvEscape(r.value)].join(',')))
+            const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' })
+            const a = document.createElement('a')
+            a.href = URL.createObjectURL(blob)
+            a.download = `${base}_summary.csv`
+            document.body.appendChild(a); a.click(); document.body.removeChild(a)
+            setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+            setStatusMessage(t('csvDownloadStarted'))
+        } catch (e) {
+            beaconRef.current?.error(e, 'export-csv')
+            console.error('CSV export failed:', e)
+            setStatusMessage(t('csvExportFailed'))
+        }
+    }
+
+    // ---- Custom header buttons: links filled from the report's own values ----
+    // {address} is the searched text. Any other name is looked up in the header info first,
+    // then in the first record of each layer, without case.
+    const headerButtonValue = (name: string): any => {
+        const lower = name.toLowerCase()
+        if (lower === 'address') return displayedSearchText
+        const pick = (row: any): any => {
+            if (!row) return undefined
+            const key = Object.prototype.hasOwnProperty.call(row, name) ? name : Object.keys(row).find(k => k.toLowerCase() === lower)
+            const v = key === undefined ? undefined : row[key]
+            return (typeof v === 'string' || typeof v === 'number') && String(v).trim() !== '' ? v : undefined
+        }
+        let v = pick(headerInfoData)
+        if (v !== undefined) return v
+        for (const sr of results) {
+            for (const lr of (sr.layerResults || [])) {
+                v = pick(lr.features && lr.features[0])
+                if (v !== undefined) return v
+            }
+        }
+        return undefined
+    }
+
     // Note: Scroll shadow effect is handled via direct DOM manipulation in useEffect to avoid re-renders
 
     // Separate pane state for related tables or sections with displayPane='separate'
@@ -8968,6 +9083,56 @@ const Widget = (props: WidgetProps) => {
                 }
             }
 
+            // Report calculations (totals across layers), above the sections
+            if (reportCalcRows.length > 0) {
+                const calcFontSize = Math.max(minFontSize, pdfStyle.largeTextMode ? 12 : 9)
+                const calcLineHeight = calcFontSize * 0.4 * 1.2
+                const calcPad = 2
+                const calcLabelWidth = contentWidth * 0.62 - (calcPad * 2)
+                if (y > margin + 5) y += 6
+                if (y + 8 + (calcLineHeight + calcPad * 2) * Math.min(reportCalcRows.length, 4) > usableHeight - 15) {
+                    doc.addPage()
+                    y = margin
+                }
+                const calcTitle = transliterate(String(reportCalcTitle))
+                if (pdfStyle.enablePdfBookmarks !== false) {
+                    addBookmark(String(reportCalcTitle), doc.internal.pages.length - 1, y, 0)
+                    addTocEntry(String(reportCalcTitle), doc.internal.pages.length, 0, 'section')
+                }
+                doc.setFillColor(sectionHeaderRgb[0], sectionHeaderRgb[1], sectionHeaderRgb[2])
+                doc.rect(margin, y, contentWidth, 8, 'F')
+                doc.setTextColor(sectionHeaderTextRgb[0], sectionHeaderTextRgb[1], sectionHeaderTextRgb[2])
+                doc.setFontSize(pdfStyle.largeTextMode ? 12 : 10)
+                doc.setFont(activeFontFamily, 'bold')
+                doc.text(calcTitle.toUpperCase(), margin + 3, y + 5.5)
+                y += 8
+                reportCalcRows.forEach((row) => {
+                    doc.setFontSize(calcFontSize)
+                    doc.setFont(activeFontFamily, 'normal')
+                    const labelLines: string[] = doc.splitTextToSize(transliterate(row.label), calcLabelWidth)
+                    const rowHeight = Math.max(labelLines.length * calcLineHeight + calcPad * 2, 6)
+                    if (y + rowHeight > usableHeight - 10) {
+                        doc.addPage()
+                        y = margin
+                    }
+                    doc.setTextColor(60, 60, 60)
+                    let textY = y + calcPad + calcLineHeight * 0.8
+                    labelLines.forEach((line) => {
+                        doc.text(line, margin + calcPad + 1, textY)
+                        textY += calcLineHeight
+                    })
+                    doc.setFont(activeFontFamily, 'bold')
+                    doc.setTextColor(20, 20, 20)
+                    doc.text(transliterate(row.value === null ? '-' : row.text), margin + contentWidth - calcPad - 1, y + calcPad + calcLineHeight * 0.8, { align: 'right' })
+                    doc.setDrawColor(210, 210, 210)
+                    doc.setLineWidth(0.2)
+                    doc.line(margin, y + rowHeight, margin + contentWidth, y + rowHeight)
+                    y += rowHeight
+                })
+                doc.setTextColor(0, 0, 0)
+                doc.setFont(activeFontFamily, 'normal')
+            }
+
             // Sections
             for (const sr of results) {
                 // Skip sections excluded from PDF
@@ -10848,6 +11013,27 @@ const Widget = (props: WidgetProps) => {
                                     )}
                                 </div>
                                 <div className="address-actions">
+                                    {toMutable<any>((config as any).headerButtons).map((b: any, bi: number) => {
+                                        if (!b || !b.label) return null
+                                        const url = buildLinkUrl(b.url, headerButtonValue)
+                                        if (!url) return null
+                                        const opensNewTab = b.openInNewTab !== false
+                                        const label = opensNewTab ? t('labelOpensInNewTab', { label: String(b.label) }) : String(b.label)
+                                        return (
+                                            <a
+                                                key={b.buttonId || bi}
+                                                className={`action-icon${b.showLabel ? ' with-label' : ''}`}
+                                                href={url}
+                                                target={opensNewTab ? '_blank' : '_self'}
+                                                rel={opensNewTab ? 'noopener noreferrer' : undefined}
+                                                title={label}
+                                                aria-label={label}
+                                            >
+                                                {headerButtonIcon(b.icon)}
+                                                {b.showLabel && <span>{String(b.label)}</span>}
+                                            </a>
+                                        )
+                                    })}
                                     {(config as any).enableComparison !== false && (
                                         <button
                                             type="button"
@@ -10874,6 +11060,7 @@ const Widget = (props: WidgetProps) => {
                                             )}
                                         </button>
                                     )}
+                                    {(config as any).showClearButton !== false && (
                                     <button
                                         type="button"
                                         className="action-icon"
@@ -10885,6 +11072,8 @@ const Widget = (props: WidgetProps) => {
                                             <path d="M18 6L6 18M6 6l12 12" />
                                         </svg>
                                     </button>
+                                    )}
+                                    {(config as any).enablePdfExport !== false && (
                                     <button
                                         type="button"
                                         className="action-icon"
@@ -10903,12 +11092,36 @@ const Widget = (props: WidgetProps) => {
                                             </svg>
                                         )}
                                     </button>
+                                    )}
                                 </div>
                             </header>
 
                             {/* Plain-language report summary (configurable template) */}
                             {(config as any).reportSummaryTemplate && (
                                 <p className="report-summary">{resolveSummaryTemplate((config as any).reportSummaryTemplate)}</p>
+                            )}
+
+                            {/* Report calculations (totals across layers) */}
+                            {reportCalcRows.length > 0 && (
+                                <section className="report-calcs" aria-labelledby={`report-calcs-title-${props.id}`}>
+                                    <div className="report-calcs-head">
+                                        <h2 id={`report-calcs-title-${props.id}`} className="report-calcs-title">{reportCalcTitle}</h2>
+                                        {(config as any).enableCsvExport !== false && !loading && (
+                                            <button type="button" className="csv-export-btn" onClick={exportCalcCsv} aria-label={t('downloadSectionTitleDataAsCsv', { sectionTitle: String(reportCalcTitle) })}>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                                                {t('csv')}
+                                            </button>
+                                        )}
+                                    </div>
+                                    <dl className="report-calcs-list">
+                                        {reportCalcRows.map(r => (
+                                            <div className="report-calcs-row" key={r.id}>
+                                                <dt>{r.label}</dt>
+                                                <dd aria-busy={r.pending || undefined}>{r.text}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                </section>
                             )}
 
                             {/* Streaming indicator while remaining sections load */}
@@ -10968,6 +11181,8 @@ const Widget = (props: WidgetProps) => {
                             {/* Sections */}
                             {results.map(sr => {
                                 const isOpen = openSections.has(sr.sectionConfig.sectionId)
+                                // Hide section header (per section setting): the title bar is left out and the content always shows
+                                const hideSectionHeader = (sr.sectionConfig as any).hideSectionHeader === true
                                 const sectionBodyId = t('sectionBodySectionId', { sectionId: String(sr.sectionConfig.sectionId) })
                                 const hasRichTextConfig = sr.sectionConfig.richTextContent || (sr.sectionConfig.richTextButtons && sr.sectionConfig.richTextButtons.length > 0)
                                 const richTextPosition = sr.sectionConfig.richTextPosition || 'after'
@@ -11402,6 +11617,7 @@ const Widget = (props: WidgetProps) => {
                                     <section className="pm-section" key={sr.sectionConfig.sectionId} aria-labelledby={`section-title-${sr.sectionConfig.sectionId}`}>
                                         <div
                                             className="pm-section-header"
+                                            style={hideSectionHeader ? { display: 'none' } : undefined}
                                             onClick={handleProtectedClick(() => toggleSection(sr.sectionConfig.sectionId))}
                                             onMouseDown={handleProtectedMouseDown}
                                             onAuxClick={handlePreventAuxClick}
@@ -11423,7 +11639,7 @@ const Widget = (props: WidgetProps) => {
                                         </div>
                                         <div
                                             id={sectionBodyId}
-                                            className={`pm-section-body ${isOpen ? 'open' : ''}`}
+                                            className={`pm-section-body ${(isOpen || hideSectionHeader) ? 'open' : ''}`}
                                             role="region"
                                             aria-labelledby={`section-title-${sr.sectionConfig.sectionId}`}
                                         >
@@ -11572,7 +11788,10 @@ interface LayerNoResultsSectionProps {
 }
 
 const LayerNoResultsSection = ({ layerConfig, defaultOpen }: LayerNoResultsSectionProps) => {
-    const [isOpen, setIsOpen] = useState(defaultOpen)
+    const [isOpenState, setIsOpen] = useState(defaultOpen)
+    // Hide layer header (per layer setting): the title bar is left out and the content always shows
+    const hideHeader = (layerConfig as any).hideLayerHeader === true
+    const isOpen = hideHeader || isOpenState
     const sectionId = useRef(`layer-no-results-${Math.random().toString(36).substr(2, 9)}`)
     const bodyId = `${sectionId.current}-body`
 
@@ -11587,6 +11806,7 @@ const LayerNoResultsSection = ({ layerConfig, defaultOpen }: LayerNoResultsSecti
         <div className="layer-section">
             <div
                 className="layer-header"
+                style={hideHeader ? { display: 'none' } : undefined}
                 onClick={handleProtectedClick(() => setIsOpen(!isOpen))}
                 onMouseDown={handleProtectedMouseDown}
                 onAuxClick={handlePreventAuxClick}
@@ -11639,7 +11859,10 @@ interface LayerDataSectionProps {
 }
 
 const LayerDataSection = ({ layerResult, fields, defaultOpen, tableConfig, onViewSeparatePane, parentTitle, onRowHighlight, onRowZoom }: LayerDataSectionProps) => {
-    const [isOpen, setIsOpen] = useState(defaultOpen)
+    const [isOpenState, setIsOpen] = useState(defaultOpen)
+    // Hide layer header (per layer setting): the title bar is left out and the content always shows
+    const hideHeader = (layerResult.layerConfig as any).hideLayerHeader === true
+    const isOpen = hideHeader || isOpenState
     // Initialize sorting state with default sort from layer config
     const defaultSortField = layerResult.layerConfig.defaultSortField
     const defaultSortOrder = layerResult.layerConfig.defaultSortOrder || 'asc'
@@ -11964,6 +12187,7 @@ const LayerDataSection = ({ layerResult, fields, defaultOpen, tableConfig, onVie
             >
                 <div
                     className="layer-header"
+                    style={hideHeader ? { display: 'none' } : undefined}
                     onClick={handleProtectedClick(() => setIsOpen(!isOpen))}
                     onMouseDown={handleProtectedMouseDown}
                     onAuxClick={handlePreventAuxClick}
@@ -12148,6 +12372,7 @@ const LayerDataSection = ({ layerResult, fields, defaultOpen, tableConfig, onVie
         <div className="layer-subsection">
             <div
                 className="layer-header"
+                style={hideHeader ? { display: 'none' } : undefined}
                 onClick={handleProtectedClick(() => setIsOpen(!isOpen))}
                 onMouseDown={handleProtectedMouseDown}
                 onAuxClick={handlePreventAuxClick}

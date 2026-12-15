@@ -72,6 +72,7 @@ export interface LayerConfig {
 
     // Display state
     expanded?: boolean             // Default expanded state when results load (default: true = expanded)
+    hideLayerHeader?: boolean      // Leave out the layer's title bar; the content always shows (default: false)
     displayMode?: 'table' | 'list' | 'card'  // How to display multiple records: table (rows/columns), list (stacked), or card (grouped) - default: table
 
     // Sorting configuration
@@ -243,6 +244,25 @@ export interface PropertyActionConfig {
     openInNewTab?: boolean
 }
 
+// Custom button beside the address in the report header (Report Options > Header buttons)
+export interface HeaderButtonConfig {
+    buttonId: string
+    label: string             // Tooltip and screen reader name; also the button text when showLabel is on
+    url: string               // Link with {field} placeholders: {address}, header info fields, or a field of any layer's first record
+    icon?: 'external' | 'document' | 'map' | 'info' | 'email' | 'phone' | 'globe'
+    showLabel?: boolean       // Show the label beside the icon (default: false = icon only)
+    openInNewTab?: boolean    // Default: true
+}
+
+// Report calculation: one number worked out across layers, shown in the Summary box (see runtime/reportCalc.ts)
+export interface ReportCalculationConfig {
+    calcId: string
+    label: string
+    formula: string           // For example "{sum:Parcel Digest 2026.TOTAL_VALUE} - {sum:Parcel Digest 2022.TOTAL_VALUE}"
+    numberFormat?: NumberFormatType
+    decimalPlaces?: number
+}
+
 // Rich Text Button Configuration
 export interface RichTextButton {
     buttonId: string
@@ -271,6 +291,7 @@ export interface SectionConfig {
     displayAsChart: boolean
     chartField?: string       // Category field to group by (for chart labels/categories)
     expanded?: boolean        // Default expanded state when results load (default: true = expanded)
+    hideSectionHeader?: boolean // Leave out the section's title bar; the content always shows (default: false). Not applied to a section opened in a separate pane.
 
     // Pane configuration - where to display section results
     displayPane?: 'inline' | 'separate'  // 'inline' = show in results panel, 'separate' = show in dedicated pane (default: inline)
@@ -685,6 +706,11 @@ export interface Config {
     enablePermalink?: boolean                            // Show the copy-report-link button (default: true)
     enableCsvExport?: boolean                            // Show per-section CSV export buttons (default: true)
     enableRecentSearches?: boolean                       // Remember and show recent searches (default: true)
+    showClearButton?: boolean                            // Show the clear-report button beside the address (default: true)
+    enablePdfExport?: boolean                            // Show the Export PDF button (default: true)
+    headerButtons?: HeaderButtonConfig[]                 // Custom link buttons beside the address
+    reportCalculations?: ReportCalculationConfig[]       // Totals across layers, shown in a Summary box above the sections, in the PDF and as CSV
+    reportCalculationsTitle?: string                     // Heading of that box (default: 'Summary', translated)
 
     // Performance settings
     enableClientSideQuery?: boolean                      // Use client-side querying for layers in map (faster, default: false)

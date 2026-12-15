@@ -24,6 +24,10 @@ export interface HelpFeatures {
   permalink: boolean         // the copy-link button is shown
   comparison: boolean        // the compare button is shown
   selectionReports: boolean  // another widget's selection runs a report on everything selected
+  pdfExport: boolean         // the Export PDF button is shown
+  clearButton: boolean       // the clear-report button is shown
+  calculations: boolean      // the Summary box of report calculations is shown
+  headerButtons: boolean     // custom link buttons are shown beside the address
 }
 
 type T = (id: string, values?: Record<string, string>) => string
@@ -42,7 +46,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       ...when(f.currentLocation, 'helpFindLocation'),
       ...when(f.recentSearches, 'helpFindRecent'),
       ...when(f.selectionReports, 'helpFindSelection'),
-      t('helpFindClear')
+      t(f.clearButton ? 'helpFindClear' : 'helpFindClearSearch')
     ]
   }
 
@@ -53,6 +57,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     body: [
       t('helpReadSections'),
       t('helpReadEmpty'),
+      ...when(f.calculations, 'helpReadSummary'),
       ...when(f.tables, 'helpReadTables'),
       ...when(f.charts, 'helpReadCharts'),
       ...when(f.nearby, 'helpReadNearby'),
@@ -72,17 +77,16 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     ? [{ key: 'map', icon: 'pin', title: t('helpMapTitle'), body: mapBody }]
     : []
 
-  const exportShare: HelpSection = {
-    key: 'export',
-    icon: 'download',
-    title: t('helpExportTitle'),
-    body: [
-      t('helpExportPdf'),
-      ...when(f.csvExport, 'helpExportCsv'),
-      ...when(f.permalink, 'helpShareLink'),
-      ...when(f.comparison, 'helpCompare')
-    ]
-  }
+  const exportBody = [
+    ...when(f.pdfExport, 'helpExportPdf'),
+    ...when(f.csvExport, 'helpExportCsv'),
+    ...when(f.permalink, 'helpShareLink'),
+    ...when(f.comparison, 'helpCompare'),
+    ...when(f.headerButtons, 'helpExportButtons')
+  ]
+  const exportShare: HelpSection[] = exportBody.length > 0
+    ? [{ key: 'export', icon: 'download', title: t('helpExportTitle'), body: exportBody }]
+    : []
 
   const trouble: HelpSection = {
     key: 'trouble',
@@ -92,7 +96,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
       t('helpTroubleNoSuggestions'),
       t('helpTroubleEmpty'),
       t('helpTroubleSpinner'),
-      t('helpTroublePdf'),
+      ...when(f.pdfExport, 'helpTroublePdf'),
       ...when(f.currentLocation, 'helpTroubleLocation'),
       t('helpTroubleContact')
     ]
@@ -105,7 +109,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     body: [
       t('helpTips1'),
       ...when(f.permalink, 'helpTips2'),
-      t('helpTips3')
+      ...when(f.pdfExport, 'helpTips3')
     ]
   }
 
@@ -114,7 +118,7 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     find,
     read,
     ...map,
-    exportShare,
+    ...exportShare,
     trouble,
     tips
   ]

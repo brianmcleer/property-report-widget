@@ -324,5 +324,11 @@ export default {
   rowValueJoin: 'Row {value}: {join}',
   unknownError: 'unknown error',
   unserializableError: 'unserializable error',
-  unableToGetYourLocation: 'Unable to get your location.'
+  unableToGetYourLocation: 'Unable to get your location.',
+  helpFindClearSearch: 'The X in the search box clears what you typed. A new search replaces the report.',
+  helpReadSummary: 'The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.',
+  helpExportButtons: 'Other buttons at the top right open related pages for this property. Point at one to see what it opens.',
+  reportCalculationsTitle: 'Summary',
+  calcCsvName: 'Calculation',
+  calcCsvValue: 'Value'
 }

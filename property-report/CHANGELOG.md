@@ -2,6 +2,20 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.5.0 (2026-12-10)
+
+### Added
+
+- Report calculations. Under Report Options, **Add calculation** adds a figure worked out across layers, such as a total, or the change between two years: `{sum:Parcel Digest 2026.TOTAL_VALUE} - {sum:Parcel Digest 2022.TOTAL_VALUE}`. Each name in curly braces is a function (`sum`, `avg`, `min`, `max`, `count`, `first`), a colon, the layer title, a dot and the field name or alias; `{count:Layer title}` counts the records. The same arithmetic and functions as calculated fields apply, and nothing is run as code. The figures show in a Summary box above the sections (filling in as the sections load), in the PDF, and as a CSV download, so the visitor no longer has to export each layer and do the sums in a spreadsheet. An Insert row in settings builds the names from the configured layers and fields, and settings flag a function, layer or field that does not exist. They work for a single property and for a report on a selection.
+- Header buttons. Under Report Options, **Add header button** puts your own link button beside the address: a label, an icon, and a link that can take values from the report in curly braces (`{address}`, a header info field, or a field of any layer). Values are encoded, only web, `mailto:` and `tel:` links are allowed, and a button is left out when its value is empty.
+- **Clear button** and **PDF export** switches under Report Options hide those two buttons, for a copy of the widget that only shows information. Both are on by default.
+- **Hide section header** (per section) and **Hide layer header** (per layer) leave out that title bar to save space. The content then always shows. The PDF keeps its titles.
+
+### Changed
+
+- The help guide leaves out Export PDF and the clear button when they are switched off, and explains the Summary box and custom buttons when they are set up.
+- Jest tests cover report calculations and header button links (40 tests).
+
 ## 1.4.1 (2026-12-04)
 
 Esri check for Experience Builder 1.22 (Maps SDK `@arcgis/core` 5.2.0), WIDGETHANDOFF Section 22.
