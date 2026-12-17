@@ -171,6 +171,7 @@ Please report bugs, ideas, questions, and enhancement requests on the [Esri Comm
 
 Full history is in `CHANGELOG.md`.
 
+- **2026-12-17 (v1.5.1):** With Report on the whole selection on, one selected feature shows its address and header info again instead of "Selected feature".
 - **2026-12-10 (v1.5.0):** Report calculations across layers (totals and changes between years) in a Summary box, the PDF and CSV. Custom header buttons, switches to hide the Clear and Export PDF buttons, and optional section and layer title bars.
 - **2026-12-04 (v1.4.1):** Esri check for Experience Builder 1.22: geometry operators instead of the deprecated geometry engine, correct buffer and nearby distances on Web Mercator and state plane maps, safer search queries, cancelled stale searches, signed-in geocoder requests, reduced motion, and translated counts in the widget and PDF. Also: the report keeps map layer filters, the PDF Layout Style setting works, secured layers load fields in settings, the widget follows the app theme colors, and a Jest test suite.
 - **2026-12-01 (v1.4.0):** Calculated fields (a formula over a record's other fields, such as a percent) and reports on a whole selection of features through the Generate Report action.

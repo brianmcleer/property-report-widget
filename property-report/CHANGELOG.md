@@ -2,6 +2,12 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.5.1 (2026-12-17)
+
+### Fixed
+
+- Report on the whole selection, with one feature selected: the title read "Selected feature" and the header info was left out. One selected feature is one property, so the title is now its address when the selected record has one (`Match_addr`, `address`, `Address`, `StAddr`, `ShortLabel` or `PlaceName`), the header info shows, and the **Header Title Geocoder URL** under Header Info fills the title with the address as it does for any other search. A selection of several features is unchanged.
+
 ## 1.5.0 (2026-12-10)
 
 ### Added

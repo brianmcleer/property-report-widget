@@ -6227,7 +6227,7 @@ const Widget = (props: WidgetProps) => {
     // =====================================================
     // Merges a selection sent by the Generate Report action into one shape and runs the report on
     // it. Resolves false when no shape could be made, so the caller can fall back to the point.
-    const runSelectionReport = async (selection: any, timestamp: number): Promise<boolean> => {
+    const runSelectionReport = async (selection: any, timestamp: number, address?: string | null): Promise<boolean> => {
         try {
             const view = mapViewRef.current?.view
             const objectIds: number[] = Array.isArray(selection?.objectIds)
@@ -6275,7 +6275,10 @@ const Widget = (props: WidgetProps) => {
             const count = Number(selection?.count) > 0 ? Number(selection.count) : shapes.length
             setIsSelectionReport(true)
             setSearchText('')
-            setDisplayedSearchText(count === 1 ? t('selectionTitleOne') : t('selectionTitleMany', { count: String(count) }))
+            // One selected feature is one property: its address is the title when the record carried one.
+            // The header info and the Header Title Geocoder run for it too (see runQueryWithPoint).
+            const oneAddress = count === 1 && typeof address === 'string' ? address.trim() : ''
+            setDisplayedSearchText(oneAddress || (count === 1 ? t('selectionTitleOne') : t('selectionTitleMany', { count: String(count) })))
             setSuggestions([])
             setShowSuggestions(false)
             setQueryPoint(center)
@@ -6331,7 +6334,7 @@ const Widget = (props: WidgetProps) => {
             if (selection) {
                 // The action asked for a report on everything selected. If the selection cannot be
                 // turned into a shape, report at the first feature's point as before.
-                void runSelectionReport(selection, timestamp).then((done: boolean) => {
+                void runSelectionReport(selection, timestamp, address).then((done: boolean) => {
                     if (!done && lastActionTimestampRef.current === timestamp) {
                         try { runAtPoint() } catch (e) { console.error('Property Report: Error processing action trigger', e) }
                     }
@@ -7000,8 +7003,9 @@ const Widget = (props: WidgetProps) => {
         // PERF: this used to run to completion (layer query + reverse geocode, two
         // server roundtrips) before any section query started. It only feeds the
         // header display, so run it in parallel with the sections instead.
-        // Skipped for a selection: the header describes one property at one point.
-        if (config.headerInfo?.enabled && !selection) {
+        // Skipped for a selection of several features: the header describes one property. A
+        // selection of one feature is one property, so it gets the header like any other search.
+        if (config.headerInfo?.enabled && (!selection || selection.count === 1)) {
             void (async () => {
                 try {
                     const hic = config.headerInfo as any
