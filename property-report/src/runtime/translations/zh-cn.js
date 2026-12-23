@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "使用您的位置不起作用: 浏览器屏蔽了位置访问 。 允许它在浏览器地址栏中,然后再次尝试.",
         helpTroubleContact: "还卡住了? 联系GIS司,并提到财产报告名称和这个应用程序。",
         helpTipsTitle: "很高兴知道",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "区域标题也从键盘工作:Tab到标题并按 Enter 打开。",
         helpTips2: "一个报告链接对任何能打开这个应用程序的人都有效,所以它是一个将财产交给同事的快速方式.",
         helpTips3: "PDF 使用屏幕上看到的相同区域;仅将管理员标为屏幕的区域排除在外。",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "未知错误",
         unserializableError: "无序错误",
         unableToGetYourLocation: "无法找到位置 。",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "搜索框中的 X 清除了您输入的内容 。 新的搜索取代了报告。",
+        helpReadSummary: "顶部的汇总表框显示从以下各节得出的数字,如总数或两年之间的变化。 他们填满了部分",
+        helpExportButtons: "右上方打开此属性的其他按钮 。 点一个看它打开什么。",
         reportCalculationsTitle: "摘要",
-        calcCsvName: "Calculation",
+        calcCsvName: "计算",
         calcCsvValue: "值"
       })
     }

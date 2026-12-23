@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "إستخدم موقعك لا يفعل شيئاً، لقد أعاق (بروسر) الوصول للموقع إسمحْه في حانةِ عناوينِ بروزر، ثمّ يُحاولُ ثانيةً.",
         helpTroubleContact: "لا تزال عالقة؟ اتصل بشعبة نظام المعلومات الجغرافية وتذكر اسم تقرير الممتلكات وهذا التطبيق.",
         helpTipsTitle: "من الجيد معرفة",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "ويتجه القسم إلى العمل من لوحة المفاتيح أيضا: تاب إلى عنوان وصحافة Enter لفتحه.",
         helpTips2: "وصلة تقرير تعمل لصالح أي شخص يمكنه فتح هذا التطبيق، لذلك فهو وسيلة سريعة لتسليم ملكية إلى زميل.",
         helpTips3: "وتستخدم قوات الدفاع الشعبي نفس الأقسام التي تراها على الشاشة؛ أما الأقسام التي يميزها المدير على أنها الشاشة فلا تترك إلا.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "خطأ مجهول",
         unserializableError: "خطأ غير معقول",
         unableToGetYourLocation: "غير قادر على الحصول على موقعك",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "الـ (إكس) في صندوق البحث يُوضّح ما طبعته البحث الجديد يحل محل التقرير",
+        helpReadSummary: "ويبين صندوق الموجز في أعلى الأرقام الواردة من الفروع الواردة أدناه، مثل المجموع أو التغيير بين سنتين. يملؤون كحمولة الأقسام",
+        helpExportButtons: "أزرار أخرى في أعلى الصفحات المفتوحة ذات الصلة لهذه الملكية نقطة واحدة لرؤية ما يفتح.",
         reportCalculationsTitle: "الملخص",
-        calcCsvName: "Calculation",
+        calcCsvName: "الحساب",
         calcCsvValue: "القيمة"
       })
     }

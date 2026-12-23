@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Dùng vị trí của bạn không làm gì: trình duyệt đã khoá truy cập địa điểm. Cho phép nó trong thanh địa chỉ trình duyệt, rồi thử lại.",
         helpTroubleContact: "Vẫn kẹt à? Liên lạc với đơn vị GIS và đề cập đến tên của báo cáo tài sản và ứng dụng này.",
         helpTipsTitle: "Rất vui được biết",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Mục tiêu hoạt động cũng từ bàn phím: Tab tới tiêu đề rồi nhấn Enter để mở nó.",
         helpTips2: "Một liên kết báo cáo hoạt động với bất cứ ai có thể mở ứng dụng này, vì vậy nó là một cách nhanh chóng để cung cấp tài sản cho đồng nghiệp.",
         helpTips3: "PDF sử dụng các phần tương tự bạn thấy trên màn hình; các phần được đánh dấu bởi nhà quản trị khi màn hình chỉ còn lại.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "lỗi không rõ",
         unserializableError: "Lỗi không thể gửi đi được",
         unableToGetYourLocation: "Không thể tìm được vị trí.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X trong hộp tìm kiếm xóa những gì bạn gõ. Một tìm kiếm mới thay thế báo cáo.",
+        helpReadSummary: "Khung tóm tắt ở phần đầu cho thấy tính toán từ các phần dưới, chẳng hạn như tổng hoặc sự thay đổi trong hai năm. Họ điền vào chỗ nạp đạn.",
+        helpExportButtons: "Những nút khác ở trên cùng bên phải mở những trang liên quan đến tính chất này. Chỉ vào một cái để xem nó mở cái gì.",
         reportCalculationsTitle: "Thông tin tóm tắt",
-        calcCsvName: "Calculation",
+        calcCsvName: "Tính",
         calcCsvValue: "Giá trị"
       })
     }

@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Naudokite savo vietą nieko nedaro: naršyklė užblokavo vietos prieigą. Leisti tai naršyklės adreso juostoje, tada bandykite dar kartą.",
         helpTroubleContact: "Vis dar įstrigęs? Susisiekite su GIS skyriumi ir nurodykite nekilnojamojo turto ataskaitos pavadinimą ir šią programą.",
         helpTipsTitle: "Gera žinoti",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Skyrių antraštės dirbti iš klaviatūros taip pat: Tab į antraštę ir paspauskite Enter ją atidaryti.",
         helpTips2: "Pranešimų nuoroda veikia visiems, kurie gali atidaryti šią programą, todėl tai yra greitas būdas perduoti turtą kolegai.",
         helpTips3: "PDF naudoja tuos pačius skirsnius, kuriuos matote ekrane; skyriai, kuriuos administratorius pažymi kaip ekraną, paliekami.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "nežinoma klaida",
         unserializableError: "nenustatoma klaida",
         unableToGetYourLocation: "Nepavyksta gauti jūsų buvimo vietos.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Paieškos langelyje X išvalo tai, ką rašėte. Nauja paieška pakeičia ataskaitą.",
+        helpReadSummary: "Suvestinėje skiltyje viršuje pateikiami toliau pateiktuose skirsniuose pateikti skaičiai, pvz., bendra suma arba pokytis tarp dvejų metų. Jie užpildo kaip sekcijų apkrova.",
+        helpExportButtons: "Kiti mygtukai viršuje dešinėje atidaryti susijusius puslapius šiai savybei. Vienu metu pamatyti, ką jis atveria.",
         reportCalculationsTitle: "Santrauka",
-        calcCsvName: "Calculation",
+        calcCsvName: "Apskaičiavimas",
         calcCsvValue: "Vertė"
       })
     }

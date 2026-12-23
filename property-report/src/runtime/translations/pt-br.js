@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Use sua localização não faz nada, o navegador bloqueou o acesso. Permita na barra de endereços do navegador, então tente novamente.",
         helpTroubleContact: "Ainda preso? Contate a Divisão GIS e mencione o nome do relatório de propriedade e este aplicativo.",
         helpTipsTitle: "Bom saber",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Os cabeçalhos das seções também funcionam no teclado, Tab para um cabeçalho e pressione Enter para abri-lo.",
         helpTips2: "Um link de relatório funciona para qualquer um que possa abrir este aplicativo, então é uma maneira rápida de entregar uma propriedade para um colega.",
         helpTips3: "O PDF usa as mesmas seções que você vê na tela; seções marcadas pelo administrador como tela só ficam de fora.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "Erro desconhecido",
         unserializableError: "Erro inserializável",
         unableToGetYourLocation: "Incapaz de obter sua localização.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "O X na caixa de busca limpa o que você digitou. Uma nova busca substitui o relatório.",
+        helpReadSummary: "A caixa de resumo no topo mostra números trabalhados nas seções abaixo, como um total ou a mudança entre dois anos. Eles preenchem com a carga das seções.",
+        helpExportButtons: "Outros botões no topo direito abrem páginas relacionadas para esta propriedade. Aponte em um para ver o que abre.",
         reportCalculationsTitle: "Resumo",
-        calcCsvName: "Calculation",
+        calcCsvName: "Cálculo",
         calcCsvValue: "Valor"
       })
     }

@@ -1105,6 +1105,8 @@ export default {
   reduceRowHeightAndPaddingFor: 'Reduce row height and padding for denser data display. Shows more rows in limited space.',
   showRowNumbers: 'Show Row Numbers',
   displayRowNumbersInTheFirst: 'Display row numbers in the first column. Helps reference specific records.',
+  enableAiChatActions: 'AI Chat actions',
+  enableAiChatActionsHint: 'Lets the AI Chat (beta) of Experience Builder 1.22 run a report for an address and read the report on screen. A short summary of the report, including field values, is sent to the AI service your organization uses for AI Chat. Needs AI Chat turned on for the app and signed-in users with AI privileges. Off by default.',
   showHelpGuide: 'Show help guide',
   showTheQuestionMarkButtonThat: 'Show the question-mark button that opens the widget help guide',
   uiFieldname: 'FieldName',

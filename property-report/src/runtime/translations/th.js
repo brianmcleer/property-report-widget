@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "ใช้ตําแหน่งของคุณไม่มีอะไร: เว็บเบราว์เซอร์ได้ปิดกั้นการเข้าถึงตําแหน่ง ให้มันอยู่ในแถบที่อยู่เบราว์เซอร์ แล้วลองใหม่อีกครั้ง",
         helpTroubleContact: "ยังติดอยู่อีกเหรอ? ติดต่อแผนก GIS และพูดถึงชื่อรายงานคุณสมบัติและแอพนี้",
         helpTipsTitle: "ดีที่ได้รู้",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "หัวข้องานจากคีย์บอร์ดด้วย: Tab ไปยังหัวเรื่อง และกด enter เพื่อเปิดมัน",
         helpTips2: "การเชื่อมโยงในรายงานใช้ได้กับใครก็ตามที่สามารถเปิดแอพนี้ ดังนั้นมันเป็นวิธีอย่างรวดเร็วที่จะมอบทรัพย์สินให้กับเพื่อนร่วมงาน",
         helpTips3: "PDF ใช้ส่วนเดียวกันกับที่คุณเห็นบนหน้าจอ ส่วนต่าง ๆ ที่ถูกทําเครื่องหมายโดยผู้ดูแลระบบเป็นหน้าจอ จะเหลือไว้เท่านั้น",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "ข้อผิดพลาดไม่ทราบสาเหตุ",
         unserializableError: "ข้อผิดพลาดที่ไม่สามารถตรวจสอบได้",
         unableToGetYourLocation: "ไม่สามารถอ่านตําแหน่งของคุณได้",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X ในกล่องการค้นหาล้างสิ่งที่คุณพิมพ์ การค้นหาใหม่แทนที่รายงาน",
+        helpReadSummary: "กล่อง สรุป ที่ แสดง ภาพ บน แสดง ตัว เลข ออก มา จาก ส่วน ข้าง ล่าง เช่น การ เปลี่ยน แปลง ทั้ง หมด หรือ การ เปลี่ยน แปลง ระหว่าง สอง ปี. พวกมันบรรจุกระสุนในส่วนที่โหลด",
+        helpExportButtons: "ปุ่มอื่น ๆ ที่ด้านบนขวาเปิดหน้าที่เกี่ยวข้องสําหรับคุณสมบัตินี้ ชี้ไปที่หนึ่งเพื่อดูว่ามันเปิดอะไร",
         reportCalculationsTitle: "สรุป",
-        calcCsvName: "Calculation",
+        calcCsvName: "คํานวณ",
         calcCsvValue: "ค่า"
       })
     }

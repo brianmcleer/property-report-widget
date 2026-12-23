@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Koristite svoju lokaciju ne čini ništa: preglednik blokiran pristup lokaciji. Dopustiti ga u traci preglednika adresu, a zatim pokušati ponovno.",
         helpTroubleContact: "Još uvijek zaglavi? Kontaktirajte GIS odjel i spomenite ime izvješća imovine i ovu aplikaciju.",
         helpTipsTitle: "Dobro je znati",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Naslovi odjeljaka također rade od tipkovnice: Tab do naslova i pritisnite Enter da ga otvorite.",
         helpTips2: "Izvješće link radi za svakoga tko može otvoriti ovu aplikaciju, tako da je brz način da predate imovinu kolegi.",
         helpTips3: "PDF koristi iste dijelove koje vidite na zaslonu; sekcije označene administratorom kao zaslon samo su izostavljene.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "nepoznata greška",
         unserializableError: "Neserijalizacijska greška",
         unableToGetYourLocation: "Ne mogu dobiti vašu lokaciju.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X u pretincu za pretraživanje briše ono što ste ukucali. Nova pretraga zamjenjuje izvještaj.",
+        helpReadSummary: "Sažetak okvir na vrhu pokazuje brojke razrađene iz odjeljaka ispod, kao što su ukupno ili promjena između dvije godine. Oni ispunjavaju kao sekcije opterećenja.",
+        helpExportButtons: "Ostali gumbi na vrhu desno otvaraju povezane stranice za ovu nekretninu. Usmjerite na jedan da vidite što otvara.",
         reportCalculationsTitle: "Sažetak",
-        calcCsvName: "Calculation",
+        calcCsvName: "Izračun",
         calcCsvValue: "Vrijednost"
       })
     }

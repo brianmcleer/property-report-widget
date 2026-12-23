@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Χρησιμοποιήστε την τοποθεσία σας δεν κάνει τίποτα: το πρόγραμμα περιήγησης μπλοκάρει την πρόσβαση τοποθεσίας. Αφήστε το στη γραμμή διευθύνσεων του προγράμματος περιήγησης, στη συνέχεια προσπαθήστε ξανά.",
         helpTroubleContact: "Ακόμα κολλημένος; Επικοινωνήστε με το τμήμα GIS και αναφέρετε το όνομα της Έκθεσης Περιουσίας και την εφαρμογή αυτή.",
         helpTipsTitle: "Χαίρομαι που το μαθαίνω",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Οι τίτλοι τμήματος λειτουργούν και από το πληκτρολόγιο: καρτέλα σε μια επικεφαλίδα και πατήστε Enter για να το ανοίξετε.",
         helpTips2: "Ένας σύνδεσμος έκθεσης λειτουργεί για οποιονδήποτε μπορεί να ανοίξει αυτή την εφαρμογή, έτσι είναι ένας γρήγορος τρόπος για να παραδώσει μια ιδιοκτησία σε έναν συνάδελφο.",
         helpTips3: "Το PDF χρησιμοποιεί τα ίδια τμήματα που βλέπετε στην οθόνη.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "άγνωστο σφάλμα",
         unserializableError: "σφάλμα μη ανιχνεύσιμο",
         unableToGetYourLocation: "Δεν μπορώ να βρω τη θέση σου.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Το Χ στο πλαίσιο αναζήτησης καθαρίζει αυτό που πληκτρολογήσατε. Μια νέα έρευνα αντικαθιστά την αναφορά.",
+        helpReadSummary: "Το συνοπτικό πλαίσιο στην κορυφή παρουσιάζει αριθμητικά στοιχεία που έχουν επεξεργαστεί από τα παρακάτω τμήματα, όπως το σύνολο ή η μεταβολή μεταξύ δύο ετών. Συμπληρώνονται καθώς φορτώνουν τα τμήματα.",
+        helpExportButtons: "Άλλα κουμπιά στην επάνω δεξιά ανοιχτή σχετικές σελίδες για αυτό το ακίνητο. Σημάδεψε ένα για να δεις τι ανοίγει.",
         reportCalculationsTitle: "Σύνοψη",
-        calcCsvName: "Calculation",
+        calcCsvName: "Υπολογισμός",
         calcCsvValue: "Τιμή"
       })
     }

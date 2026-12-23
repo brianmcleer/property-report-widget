@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "使用您的位置無效 : 瀏覽器封鎖了位置存取 。 允許在瀏覽器位址列中, 然後再試一次 。",
         helpTroubleContact: "還卡著? 聯繫GIS司,提到財產報告名和這個應用程式。",
         helpTipsTitle: "很高興知道",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "片段標題也從鍵盤工作 : Tab 到一個標題, 按 Enter 來開啟它 。",
         helpTips2: "一個報告連結對任何能開啟這個應用程式的人都有效,",
         helpTips3: "PDF 使用屏幕上看到的相同區段; 由管理員標記為屏幕的區段被忽略 。",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "未知的錯誤",
         unserializableError: "不串連的錯誤",
         unableToGetYourLocation: "無法找到位置 。",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "搜索框中的 X 清除您打的字 。 新的搜尋取代了報告 。",
+        helpReadSummary: "總和或兩年的變化。 他們填滿了各區的裝填",
+        helpExportButtons: "此屬性在右上方開啟相關頁面的其他按鈕 。 點一點看它會打開什麼",
         reportCalculationsTitle: "摘要",
-        calcCsvName: "Calculation",
+        calcCsvName: "計算",
         calcCsvValue: "數值"
       })
     }

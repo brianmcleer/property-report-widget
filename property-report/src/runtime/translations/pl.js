@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Użyj swojej lokalizacji nie robi nic: przeglądarka zablokowana dostęp lokalizacji. Pozwól na to w pasku adresu przeglądarki, a następnie spróbuj ponownie.",
         helpTroubleContact: "Nadal utknąłeś? Skontaktuj się z GIS Division i podaj nazwę raportu własności i tę aplikację.",
         helpTipsTitle: "Dobrze wiedzieć",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Nagłówki sekcji działają również z klawiatury: Tab do nagłówka i naciśnij Enter, aby go otworzyć.",
         helpTips2: "Link do raportu działa dla każdego, kto może otworzyć tę aplikację, więc jest to szybki sposób na przekazanie nieruchomości koledze.",
         helpTips3: "PDF używa tych samych sekcji, które widzisz na ekranie; sekcje oznaczone przez administratora jako ekran są pomijane.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "nieznany błąd",
         unserializableError: "błąd niezserializowalny",
         unableToGetYourLocation: "Nie mogę znaleźć twojej lokalizacji.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X w polu wyszukiwania oczyszcza to, co wpisałeś. Nowe wyszukiwanie zastępuje raport.",
+        helpReadSummary: "W polu podsumowania na górze przedstawiono dane liczbowe z poniższych sekcji, takie jak suma lub zmiana między dwoma latami. Wypełniają je, gdy ładują się sekcje.",
+        helpExportButtons: "Inne przyciski w prawym górnym rogu otwierają powiązane strony dla tej właściwości. Wskaż, co otwiera.",
         reportCalculationsTitle: "Podsumowanie",
-        calcCsvName: "Calculation",
+        calcCsvName: "Obliczanie",
         calcCsvValue: "Wartość"
       })
     }

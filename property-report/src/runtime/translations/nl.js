@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Gebruik uw locatie doet niets: de browser geblokkeerd locatie toegang. Laat het in de browser adresbalk, probeer het dan opnieuw.",
         helpTroubleContact: "Nog steeds vast? Neem contact op met de GIS-afdeling en vermeld de naam van het eigendomsrapport en deze app.",
         helpTipsTitle: "Goed om te weten",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Sectiekoppen werken ook vanaf het toetsenbord: Tab naar een kop en druk op Enter om het te openen.",
         helpTips2: "Een report link werkt voor iedereen die deze app kan openen, dus het is een snelle manier om een woning over te dragen aan een collega.",
         helpTips3: "De PDF gebruikt dezelfde secties die u op het scherm ziet; secties die door de beheerder als scherm worden gemarkeerd, worden alleen weggelaten.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "onbekende fout",
         unserializableError: "onuitwisbare fout",
         unableToGetYourLocation: "Kan je locatie niet vinden.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "De X in het zoekvak cleart wat je typte. Een nieuwe zoektocht vervangt het rapport.",
+        helpReadSummary: "Het overzichtsvak bovenaan toont cijfers die zijn uitgewerkt uit onderstaande secties, zoals een totaal of de verandering tussen twee jaar. Ze vullen in als de secties laden.",
+        helpExportButtons: "Andere knoppen aan de rechterbovenkant open gerelateerde pagina's voor deze accommodatie. Richt op één om te zien wat het opent.",
         reportCalculationsTitle: "Samenvatting",
-        calcCsvName: "Calculation",
+        calcCsvName: "Berekening",
         calcCsvValue: "Waarde"
       })
     }

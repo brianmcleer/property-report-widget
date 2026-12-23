@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Verwenden Sie Ihren Standort tut nichts: Der Browser blockiert den Standortzugriff. Lassen Sie es in der Browser-Adressleiste, dann versuchen Sie es erneut.",
         helpTroubleContact: "Immer noch stecken? Kontaktieren Sie die GIS-Abteilung und erwähnen Sie den Namen des Immobilienberichts und diese App.",
         helpTipsTitle: "Gut zu wissen",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Abschnittsüberschriften funktionieren auch von der Tastatur aus: Tab zu einer Überschrift und drücken Sie Enter, um sie zu öffnen.",
         helpTips2: "Ein Bericht Link funktioniert für jeden, der diese App öffnen kann, so ist es eine schnelle Möglichkeit, eine Immobilie an einen Kollegen zu übergeben.",
         helpTips3: "Die PDF verwendet die gleichen Abschnitte, die Sie auf dem Bildschirm sehen; Abschnitte, die vom Administrator nur als Bildschirm markiert sind, werden ausgelassen.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "Unbekannter Fehler",
         unserializableError: "nichtialisierbarer Fehler",
         unableToGetYourLocation: "Sie können Ihren Standort nicht finden.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Das X im Suchfeld löscht, was Sie eingegeben haben. Eine neue Suche ersetzt den Bericht.",
+        helpReadSummary: "Das Zusammenfassungsfeld oben zeigt Zahlen aus den folgenden Abschnitten, wie zum Beispiel eine Gesamtsumme oder die Änderung zwischen zwei Jahren. Sie füllen sich, wenn die Abschnitte geladen werden.",
+        helpExportButtons: "Andere Schaltflächen oben rechts öffnen verwandte Seiten für diese Eigenschaft. Zeigen Sie auf einen, um zu sehen, was es öffnet.",
         reportCalculationsTitle: "Zusammenfassung",
-        calcCsvName: "Calculation",
+        calcCsvName: "Berechnung",
         calcCsvValue: "Wert"
       })
     }

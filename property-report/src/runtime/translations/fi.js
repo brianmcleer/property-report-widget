@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Käytä sijaintiasi ei tehdä mitään: selaimella estetty sijainti pääsy. Salli se selaimen osoitepalkissa ja yritä sitten uudelleen.",
         helpTroubleContact: "Oletko yhä jumissa? Ota yhteyttä GIS-yksikköön ja mainitse kiinteistöraportin nimi ja tämä sovellus.",
         helpTipsTitle: "Hyvä tietää",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Jaoston otsikot toimivat myös näppäimistöltä: välilehti otsikkoon ja paina Enter avata sen.",
         helpTips2: "Raporttilinkki toimii kaikille, jotka voivat avata tämän sovelluksen, joten se on nopea tapa luovuttaa omaisuutta kollegalle.",
         helpTips3: "PDF käyttää samoja osioita näet näytöllä; osat, jotka ylläpitäjä on merkitty näytön vain jätetään pois.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "tuntematon virhe",
         unserializableError: "epätavallinen virhe",
         unableToGetYourLocation: "- En tiedä sijaintiasi.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Etsintälaatikossa oleva X puhdistaa kirjoittamasi. Uusi haku korvaa raportin.",
+        helpReadSummary: "Ylhäällä olevassa yhteenvedossa esitetään alla olevista jaksoista laaditut luvut, kuten kokonaisluku tai kahden vuoden välinen muutos. Ne täytetään, kun osat lastataan.",
+        helpExportButtons: "Muita painikkeita oikeassa yläreunassa avoin liittyviä sivuja tälle kiinteistölle. Katsotaan, mitä se avaa.",
         reportCalculationsTitle: "Yhteenveto",
-        calcCsvName: "Calculation",
+        calcCsvName: "Laskenta",
         calcCsvValue: "Arvo"
       })
     }

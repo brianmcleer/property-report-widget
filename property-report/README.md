@@ -94,6 +94,9 @@ Exact versions are pinned in `package.json` and frozen in `package-lock.json`.
 - **Report on a selection:** with the Generate Report action's **Report on the whole selection** switch on, features selected with the Select widget or on the map get one combined report: exactly the selected records for the layer they came from, and everything the combined shape overlaps for the other layers.
 - **Search by point or property shape:** each layer is queried with "intersects". By default the search geometry is the address point or map click (plus an optional buffer). Set a layer's **Search By** to **Property shape** to query with the property outline from the Highlight Layer instead, so overlays such as flood or bushfire zones are reported when they cover any part of the property. A small negative buffer distance leaves out features that only touch the boundary.
 
+### AI Chat (optional, off by default)
+- With **AI Chat actions** turned on, the AI Chat (beta) of Experience Builder 1.22 can run a report for an address and read the report on screen. A short, size-limited summary of the report is sent to the AI service; shapes never are. Needs AI Chat enabled for the app and signed-in users with AI privileges.
+
 ### Map integration
 - Highlights query results using configurable point, line, and polygon symbols.
 - Zoom to searched location or individual features, optional buffer display, and automatic highlight cleanup with a configurable timeout.
@@ -171,6 +174,7 @@ Please report bugs, ideas, questions, and enhancement requests on the [Esri Comm
 
 Full history is in `CHANGELOG.md`.
 
+- **2026-12-23 (v1.6.0):** AI Chat actions (off by default): the Experience Builder 1.22 AI Chat can run a report for an address and read the report on screen. First test suite.
 - **2026-12-17 (v1.5.1):** With Report on the whole selection on, one selected feature shows its address and header info again instead of "Selected feature".
 - **2026-12-10 (v1.5.0):** Report calculations across layers (totals and changes between years) in a Summary box, the PDF and CSV. Custom header buttons, switches to hide the Clear and Export PDF buttons, and optional section and layer title bars.
 - **2026-12-04 (v1.4.1):** Esri check for Experience Builder 1.22: geometry operators instead of the deprecated geometry engine, correct buffer and nearby distances on Web Mercator and state plane maps, safer search queries, cancelled stale searches, signed-in geocoder requests, reduced motion, and translated counts in the widget and PDF. Also: the report keeps map layer filters, the PDF Layout Style setting works, secured layers load fields in settings, the widget follows the app theme colors, and a Jest test suite.

@@ -2,6 +2,19 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.6.0 (2026-12-23)
+
+- New (off by default): AI Chat actions. Turn on **AI Chat actions** in the settings and the AI Chat (beta) of Experience Builder 1.22 can use this widget: "run a property report for 250 N 5th St" searches the widget and gives the chat a short summary of the report, and "what does the report say about flood zones" reads the report already on screen. The report also shows in the widget as usual.
+- What is sent: a short summary only. Up to 20 sections, 8 layers in each, 3 records for each layer, 12 fields for each record and 120 characters for each value, plus the header values. Shapes are never sent. The summary goes to the AI service your organization uses for AI Chat, so leave the setting off for apps whose reports hold data that should not go there.
+- Needs AI Chat turned on for the app, an organization with AI features enabled and signed-in users with AI privileges. Esri documents AI Chat for ArcGIS Online; whether it runs against ArcGIS Enterprise was not confirmed.
+- `manifest.json` now declares `aiActions`. With the setting off the widget offers no actions, registers nothing and behaves exactly as before.
+- Not in this release: showing a report card inside the chat, and asking the person to pick between several matching addresses.
+- Help guide: one line under the tips, shown only when the setting is on.
+- Tests: the widget has its first test suite, 7 tests for the summary, its size limits, the off-by-default setting, the wiring and the help line. Run from the widget folder with `node --test "tests/*.test.cjs"`.
+- Apps already built are unchanged until the setting is turned on.
+- Translations: the new text is English until the next `exb-i18n sync`.
+- Seen in a running app (EB 1.22, Chrome) with the actions called directly: Run a property report on an address returned a 7 section summary with no shapes, and Read the property report returned the same report. Not tried with AI Chat itself, which Developer Edition 1.22 on ArcGIS Enterprise does not offer as a widget.
+
 ## 1.5.1 (2026-12-17)
 
 ### Fixed

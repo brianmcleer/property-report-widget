@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Použite svoju polohu nerobí nič: prehliadač zablokovaný prístup k polohe. Povoliť v paneli adresy prehliadača, potom skúste znova.",
         helpTroubleContact: "Stále zaseknutý? Kontaktujte Divíziu GIS a uveďte názov správy o nehnuteľnosti a túto aplikáciu.",
         helpTipsTitle: "Dobré vedieť",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Sekcia nadpisy práce z klávesnice taky: Tab na nadpis a stlačte Enter otvoriť.",
         helpTips2: "Odkaz na správu funguje pre každého, kto môže otvoriť túto aplikáciu, takže je to rýchly spôsob, ako odovzdať majetok kolegovi.",
         helpTips3: "PDF používa rovnaké časti, ktoré vidíte na obrazovke; časti označené správcom ako obrazovka sú vynechané.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "neznáma chyba",
         unserializableError: "neserializovateľná chyba",
         unableToGetYourLocation: "Nepodarilo sa získať vašu polohu.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X v vyhľadávacom poli vyčistí, čo ste napísali. Nové vyhľadávanie nahrádza správu.",
+        helpReadSummary: "Súhrnný rámček v hornej časti zobrazuje číselné údaje vypracované z nasledujúcich oddielov, ako je celková alebo zmena medzi dvoma rokmi. Vypĺňajú sa ako úseky nákladu.",
+        helpExportButtons: "Ďalšie tlačidlá vpravo hore otvoriť súvisiace stránky pre túto vlastnosť. Ukážte na jedného, čo otvára.",
         reportCalculationsTitle: "Sumarizácia",
-        calcCsvName: "Calculation",
+        calcCsvName: "Výpočet",
         calcCsvValue: "Hodnota"
       })
     }

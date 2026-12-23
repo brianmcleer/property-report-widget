@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Bruk plasseringen gjør ingenting: nettleseren blokkert tilgang til plasseringen. Tillat det i nettleseradresselinjen, og prøv deretter igjen.",
         helpTroubleContact: "Fortsatt fast? Kontakt GIS Division og nevne Property Report-navnet og denne appen.",
         helpTipsTitle: "Godt å vite",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Seksjonsoverskrifter fungerer også fra tastaturet: Tab til en overskrift og trykk Enter for å åpne den.",
         helpTips2: "En rapport lenke fungerer for alle som kan åpne denne appen, så det er en rask måte å gi en eiendom til en kollega.",
         helpTips3: "PDF-en bruker de samme delene som du ser på skjermen; deler merket av administratoren som bare skjermen er utelatt.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "ukjent feil",
         unserializableError: "uiserbar feil",
         unableToGetYourLocation: "Kan ikke få din plassering.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X i søkeboksen fjerner det du skrev. En ny søk erstatter rapporten.",
+        helpReadSummary: "Oppsummeringsboksen øverst viser tall utgjort fra avsnittene nedenfor, for eksempel totalt eller endringen mellom to år. De fylles ut som delen belastning.",
+        helpExportButtons: "Andre knapper øverst til høyre åpne sider for denne egenskapen. Punkt på en for å se hva den åpner.",
         reportCalculationsTitle: "Sammendrag",
-        calcCsvName: "Calculation",
+        calcCsvName: "Beregning",
         calcCsvValue: "Verdi"
       })
     }

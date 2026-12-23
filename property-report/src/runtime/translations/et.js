@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Asukoha kasutamine ei tee midagi: brauser blokeeris asukoha juurdepääsu. Luba see brauseri aadressiribal, seejärel proovi uuesti.",
         helpTroubleContact: "Ikka veel kinni? Võtke ühendust GIS-i osakonnaga ja mainige kinnisvaraaruande nimi ja see rakendus.",
         helpTipsTitle: "Hea teada",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Sektsioonipealdised toimivad ka klaviatuurist: Tab rubriigile ja vajuta Enter selle avamiseks.",
         helpTips2: "Aruande link töötab kõigile, kes saavad selle rakenduse avada, nii et see on kiire viis vara kolleegile anda.",
         helpTips3: "PDF kasutab samu sektsioone, mida näete ekraanil; administraatori poolt ekraanina märgitud sektsioonid jäetakse välja.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "tundmatu viga",
         unserializableError: "seeriaviisiline viga",
         unableToGetYourLocation: "Sa ei saanud oma asukohta teada.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Otsingukastis olev X puhastab, mida kirjutasid. Raporti asendab uus otsing.",
+        helpReadSummary: "Ülaosas olevas kokkuvõttekastis on näidatud allpool esitatud jaotistest välja töötatud arvud, näiteks kogusumma või kahe aasta vaheline muutus. Need täituvad, kui sektsioonid laevad.",
+        helpExportButtons: "Teised nupud üleval paremal avavad selle omaduse seotud leheküljed. Suunake üks, et näha, mida see avab.",
         reportCalculationsTitle: "Kokkuvõte",
-        calcCsvName: "Calculation",
+        calcCsvName: "Arvutamine",
         calcCsvValue: "Väärtus"
       })
     }

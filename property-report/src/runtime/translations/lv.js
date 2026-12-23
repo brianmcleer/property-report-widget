@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Lietot jūsu atrašanās vietu neko nedara: pārlūkprogramma bloķēja atrašanās vietas piekļuvi. Ļauj to pārlūka adrešu joslā, tad mēģiniet vēlreiz.",
         helpTroubleContact: "Joprojām iestrēdzis? Sazinieties ar ĢIS nodaļu un norādiet īpašuma ziņojuma nosaukumu un šo lietotni.",
         helpTipsTitle: "Labi zināt",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Sekciju virsraksti darbojas arī no tastatūras: Tab uz virsrakstu un nospiediet Enter, lai to atvērtu.",
         helpTips2: "Ziņojuma saite strādā ikvienam, kurš var atvērt šo lietotni, tāpēc tas ir ātrs veids, kā nodot īpašumu kolēģim.",
         helpTips3: "PDF izmanto tās pašas sadaļas jūs redzat uz ekrāna; sadaļas, kas atzīmētas ar administratoru tikai ekrāns ir atstāti.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "nezināma kļūda",
         unserializableError: "nepārspējama kļūda",
         unableToGetYourLocation: "Neizdevās atrast savu atrašanās vietu.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X meklēšanas lodziņā notīra jūsu ievadīto. Ziņojums tiek aizvietots ar jaunu meklēšanu.",
+        helpReadSummary: "Kopsavilkuma lodziņā redzami skaitļi, kas apkopoti turpmākajās iedaļās, piemēram, kopsumma vai izmaiņas starp diviem gadiem. Tie aizpilda kā sekciju slodzi.",
+        helpExportButtons: "Citas pogas augšējā labajā atvērt saistītās lapas šai īpašībai. Punkts uz vienu, lai redzētu, ko tā atver.",
         reportCalculationsTitle: "Kopsavilkums",
-        calcCsvName: "Calculation",
+        calcCsvName: "Aprēķināšana",
         calcCsvValue: "Vērtība"
       })
     }

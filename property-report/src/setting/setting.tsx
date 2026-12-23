@@ -10718,6 +10718,12 @@ const Setting = (props: SettingProps) => {
                                     onChange={(e) => updateDefaultTableConfig({ showRowNumbers: (e.target as HTMLInputElement).checked })}
                                 />
                             </SettingRow>
+                            <SettingRow tag='label' label={t('enableAiChatActions')}>
+                              <Switch checked={(props.config as any)?.enableAiChatActions === true} onChange={(evt) => { props.onSettingChange({ id: (props as any).id, config: (props.config as any).set('enableAiChatActions', evt.target.checked) }) }} aria-label={t('enableAiChatActions')} />
+                            </SettingRow>
+                            <SettingRow>
+                              <div style={{ fontSize: '11px', fontStyle: 'italic' }}>{t('enableAiChatActionsHint')}</div>
+                            </SettingRow>
                             <SettingRow tag='label' label={t('showHelpGuide')}>
                               <Switch checked={props.config?.showHelp !== false} onChange={(evt) => { props.onSettingChange({ id: (props as any).id, config: (props.config as any).set('showHelp', evt.target.checked) }) }} aria-label={t('showTheQuestionMarkButtonThat')} />
                             </SettingRow>

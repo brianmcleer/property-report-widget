@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Konumunuzu kullanın hiçbir şey yok: tarayıcı bloke edilmiş yer erişim. Tarayıcı adresi çubuğunda izin verin, sonra tekrar deneyin.",
         helpTroubleContact: "Hala sıkıştı? GIS Bölüm ile iletişime geçin ve Gayrimenkul Raporu adını ve bu uygulamayı anlatın.",
         helpTipsTitle: "İyi bilmek",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Bölüm ayrıca klavyeden çalışıyor: Bir başlık ve basına Tab açın.",
         helpTips2: "Bir rapor bağlantısı bu uygulamayı açıklayabilecek herkes için çalışır, bu yüzden bir mülke bir meslektaşına el koymanın hızlı bir yoludur.",
         helpTips3: "PDF, ekranda gördüğünüz aynı bölümler kullanır; yönetici tarafından yalnızca ekran olarak işaret edilen bölümler bırakılır.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "Bilinmeyen hata",
         unserializableError: "Başarısız olmayan hata",
         unableToGetYourLocation: "Konumunuzu almak için güvenilmez.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Arama kutusundaki X, hangi tipte olduğunuzu netleştirir. Yeni bir arama raporu değiştirir.",
+        helpReadSummary: "Üstteki özet kutusu aşağıdaki bölümlerden çalıştılar, örneğin iki yıl arasındaki toplam veya değişiklik gibi. Onlar bölümler yük olarak doldururlar.",
+        helpExportButtons: "Bu mülk için en iyi doğru açık ilgili sayfalardaki diğer düğmeler. Ne açtığını görmek için bir numaralı nokta.",
         reportCalculationsTitle: "Özet",
-        calcCsvName: "Calculation",
+        calcCsvName: "Hesaplama",
         calcCsvValue: "Değer"
       })
     }

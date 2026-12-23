@@ -92,6 +92,10 @@ declare module 'esri/geometry/geometryEngine' {
 // ---- jimu-core members the master shim does not list (message actions) ----
 // Ambient module declarations with the same name merge, so this only adds members.
 declare module 'jimu-core' {
+  export const rpc: any
+  export const OutputType: any
+  export type AIActionResult = any
+  export type WidgetDynamicAIAction = any
   export type Message = any
   export type MessageDescription = any
   export type DataRecordsSelectionChangeMessage = any
@@ -106,4 +110,9 @@ declare module 'jimu-core' {
     [key: string]: any
     constructor(...args: any[])
   }
+}
+
+// ---- AI Chat (EB 1.22): zod comes from jimu-ai ----
+declare module 'jimu-ai' {
+  export const zod: any
 }

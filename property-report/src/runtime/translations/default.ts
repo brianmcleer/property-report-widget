@@ -66,6 +66,7 @@ export default {
 
   // ---- Good to know ----
   helpTipsTitle: 'Good to know',
+  helpTipsAi: 'If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.',
   helpTips1: 'Section headings work from the keyboard too: Tab to a heading and press Enter to open it.',
   helpTips2: 'A report link works for anyone who can open this app, so it is a quick way to hand a property to a colleague.',
   helpTips3: 'The PDF uses the same sections you see on screen; sections marked by the administrator as screen only are left out.',

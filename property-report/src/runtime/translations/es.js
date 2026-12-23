@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Utilice su ubicación no hace nada: el navegador bloquea el acceso a la ubicación. Permítelo en la barra de direcciones del navegador, luego prueba de nuevo.",
         helpTroubleContact: "¿Sigues atrapado? Comuníquese con la División del SIG y mencione el nombre del Informe de Propiedad y esta aplicación.",
         helpTipsTitle: "Es bueno saberlo",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Los encabezados de la sección también funcionan desde el teclado: Tab a un título y pulse Enter para abrirlo.",
         helpTips2: "Un enlace de informe funciona para cualquiera que pueda abrir esta aplicación, por lo que es una manera rápida de entregar una propiedad a un colega.",
         helpTips3: "El PDF utiliza las mismas secciones que usted ve en pantalla; secciones marcadas por el administrador como la pantalla sólo se deja fuera.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "error desconocido",
         unserializableError: "error unserializable",
         unableToGetYourLocation: "Incapaz de conseguir su ubicación.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "El X en el cuadro de búsqueda aclara lo que escribió. Una nueva búsqueda reemplaza el informe.",
+        helpReadSummary: "El cuadro Resumen en la parte superior muestra las cifras elaboradas en las secciones siguientes, como un total o el cambio entre dos años. Rellenan como cargan las secciones.",
+        helpExportButtons: "Otros botones en la parte superior derecha abrir páginas relacionadas para esta propiedad. Apunte a uno para ver lo que abre.",
         reportCalculationsTitle: "Resumen",
-        calcCsvName: "Calculation",
+        calcCsvName: "Cálculo",
         calcCsvValue: "Valor"
       })
     }

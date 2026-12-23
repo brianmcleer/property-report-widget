@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Gunakan lokasi Anda tidak melakukan apa-apa: peramban memblokir akses lokasi. Memungkinkan dalam bilah alamat peramban, kemudian coba lagi.",
         helpTroubleContact: "Masih terjebak? Hubungi Divisi GIS dan sebutkan nama Laporan Properti dan aplikasi ini.",
         helpTipsTitle: "Baik untuk mengetahui",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Heading bagian bekerja dari keyboard juga: Tab ke heading dan tekan Enter untuk membukanya.",
         helpTips2: "Sebuah link laporan bekerja untuk siapa saja yang dapat membuka aplikasi ini, sehingga merupakan cara cepat untuk menyerahkan properti kepada rekan kerja.",
         helpTips3: "PDF menggunakan bagian yang sama yang Anda lihat di layar; bagian yang ditandai oleh administrator sebagai layar saja yang ditinggalkan.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "galat tak dikenal",
         unserializableError: "kesalahan tidak serialisasi",
         unableToGetYourLocation: "Tidak dapat mendapatkan lokasi Anda.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X di kotak pencarian membersihkan apa yang kau ketik. Sebuah pencarian baru menggantikan laporan.",
+        helpReadSummary: "Kotak Ringkasan di atas menunjukkan angka-angka bekerja dari bagian di bawah, seperti total atau perubahan antara dua tahun. Mereka mengisi sebagai bagian beban.",
+        helpExportButtons: "Tombol lain di halaman kanan atas yang terkait dengan halaman properti ini. Arahkan pada satu untuk melihat apa yang terbuka.",
         reportCalculationsTitle: "Ringkasan",
-        calcCsvName: "Calculation",
+        calcCsvName: "Kalkulasi",
         calcCsvValue: "Nilai"
       })
     }

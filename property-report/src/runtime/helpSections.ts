@@ -28,6 +28,7 @@ export interface HelpFeatures {
   clearButton: boolean       // the clear-report button is shown
   calculations: boolean      // the Summary box of report calculations is shown
   headerButtons: boolean     // custom link buttons are shown beside the address
+  aiChat: boolean            // the builder offered this widget's actions to AI Chat
 }
 
 type T = (id: string, values?: Record<string, string>) => string
@@ -109,7 +110,8 @@ export function buildHelpSections (t: T, f: HelpFeatures): HelpSection[] {
     body: [
       t('helpTips1'),
       ...when(f.permalink, 'helpTips2'),
-      ...when(f.pdfExport, 'helpTips3')
+      ...when(f.pdfExport, 'helpTips3'),
+      ...when(f.aiChat, 'helpTipsAi')
     ]
   }
 

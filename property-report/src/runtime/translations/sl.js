@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Uporabite svojo lokacijo ne naredi nič: brskalnik blokira dostop do lokacije. Dovoli v naslovni vrstici brskalnika, nato pa poskusi znova.",
         helpTroubleContact: "Še vedno obtičal? Kontaktirajte oddelek GIS in omenite ime poročila o lastništvu in to aplikacijo.",
         helpTipsTitle: "Dobro je vedeti",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Naslovi razdelka delujejo tudi iz tipkovnice: Tab v naslov in pritisnite Enter, da ga odprete.",
         helpTips2: "Povezava s poročilom deluje za vsakogar, ki lahko odpre to aplikacijo, zato je to hiter način za izročitev nepremičnine kolegu.",
         helpTips3: "PDF uporablja iste odseke, ki jih vidite na zaslonu; odseki, ki jih administrator označi kot zaslon, so izpuščeni.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "neznana napaka",
         unserializableError: "Neizvedljiva napaka",
         unableToGetYourLocation: "Ni moč dobiti vaše lokacije.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X v iskalnem polju počisti, kaj si natipkal. Novo iskanje nadomesti poročilo.",
+        helpReadSummary: "V povzetku na vrhu so prikazane številke, ki so bile izdelane iz spodnjih delov, kot je skupna vrednost ali sprememba med dvema letoma. Zapolnijo se z obremenitvijo odsekov.",
+        helpExportButtons: "Drugi gumbi zgoraj desno odprite povezane strani za to lastnost. Pokaži, kaj odpira.",
         reportCalculationsTitle: "Povzetek",
-        calcCsvName: "Calculation",
+        calcCsvName: "Izračun",
         calcCsvValue: "Vrednost"
       })
     }

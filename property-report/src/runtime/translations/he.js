@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "השתמש במיקום שלך לא עושה כלום: הדפדפן חסום גישה למיקום. אפשר את זה בדפדפן כתובת הדפדפן, נסה שוב.",
         helpTroubleContact: "עדיין תקוע? צור קשר עם מחלקת GIS ולהזכיר את שם דוח הנכס ואת היישום הזה.",
         helpTipsTitle: "טוב לדעת",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "כותרות סעיפים פועלות גם מהמקלדת: Tab to a Head and Press Enter to open it.",
         helpTips2: "קישור דו\"ח עובד עבור כל מי שיכול לפתוח אפליקציה זו, כך שזו דרך מהירה להעביר נכס לעמית.",
         helpTips3: "ה- PDF משתמש באותם חלקים שאתה רואה על המסך; חלקים המסומנים על ידי המנהל כמסך נותרו רק בחוץ.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "טעות לא ידועה",
         unserializableError: "טעות בלתי אפשרית",
         unableToGetYourLocation: "לא ניתן להשיג את המיקום שלך.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X בתיבת החיפוש מנקה את מה שאתה מקליד. חיפוש חדש מחליף את הדו\"ח.",
+        helpReadSummary: "תיבת הסיכום בתצוגה העליונה של המספרים עבדה מהסעיפים להלן, כגון סך או שינוי בין שנתיים. הם ממלאים את החלקים כעומס.",
+        helpExportButtons: "כפתורים אחרים בעמודים הנכונים הפתוחים של הנכס הזה. נקודה אחת כדי לראות מה זה פותח.",
         reportCalculationsTitle: "תקציר",
-        calcCsvName: "Calculation",
+        calcCsvName: "המונחים Calculation",
         calcCsvValue: "ערך"
       })
     }

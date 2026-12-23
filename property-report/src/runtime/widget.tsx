@@ -1,6 +1,6 @@
 /** @jsx jsx */
 /** @jsxFrag React.Fragment */
-import { React, jsx, css, DataSourceManager, WidgetState, getAppStore, appActions, WidgetManager } from 'jimu-core'
+import { React, jsx, css, DataSourceManager, WidgetState, getAppStore, appActions, WidgetManager, rpc } from 'jimu-core'
 import type { AllWidgetProps } from 'jimu-core'
 import { JimuMapViewComponent, loadArcGISJSAPIModules } from 'jimu-arcgis'
 import type { JimuMapView } from 'jimu-arcgis'
@@ -17,6 +17,8 @@ import { compileFormula } from './calc'
 import { evaluateReportCalculation } from './reportCalc'
 import type { CalcLayer } from './reportCalc'
 import { buildLinkUrl } from './linkTemplate'
+import { aiChatEnabled, aiChannel, summarizeReport, cleanAddress } from './aiReport'
+import type { AiReportSummary } from './aiReport'
 import { isPlainFieldName, sqlLiteral, searchWhere, andWhere, toStrictNumber, haversineMeters, normalizeServiceUrl, layerServiceUrl, findLayerFilter } from './queryHelpers'
 // PDF libraries are imported statically. They used to be lazy-loaded with a
 // dynamic import(), which makes webpack emit a separate chunk fetched at click
@@ -4839,7 +4841,8 @@ const Widget = (props: WidgetProps) => {
             pdfExport: (config as any).enablePdfExport !== false,
             clearButton: (config as any).showClearButton !== false,
             calculations: toMutable<any>((config as any).reportCalculations).some((c: any) => c && c.label && c.formula),
-            headerButtons: toMutable<any>((config as any).headerButtons).some((b: any) => b && b.label && b.url)
+            headerButtons: toMutable<any>((config as any).headerButtons).some((b: any) => b && b.label && b.url),
+            aiChat: aiChatEnabled(config)
         }
     }, [config])
 
@@ -6290,6 +6293,50 @@ const Widget = (props: WidgetProps) => {
         }
     }
 
+    // ---- AI Chat actions (off unless turned on in settings) -----------------
+    // Experience Builder's AI Chat calls the functions in ai-actions/, which ask this
+    // running widget over an rpc channel. The handlers read the latest state through
+    // refs, so they never act on a stale render.
+    const aiOn = aiChatEnabled(props.config)
+    const aiStateRef = useRef<{ loading: boolean, error: string | null, results: SectionResult[], header: Record<string, any> | null, address: string }>({ loading: false, error: null, results: [], header: null, address: '' })
+    aiStateRef.current = { loading, error, results, header: headerInfoData, address: displayedSearchText || searchText }
+    const aiRunQueryRef = useRef<((text?: string) => Promise<void>) | null>(null)
+    const aiSummary = (): AiReportSummary => {
+        const s = aiStateRef.current
+        return summarizeReport({ address: s.address, error: s.error, headerInfo: s.header, results: s.results })
+    }
+
+    useEffect(() => {
+        if (!aiOn || !rpc || typeof rpc.register !== 'function') return
+        let alive = true
+        const channel = aiChannel(props.id)
+        const handles: any[] = []
+        handles.push(rpc.register(channel, 'getReport', async () => aiSummary()))
+        handles.push(rpc.register(channel, 'runReport', async (param: { address: string }) => {
+            const address = cleanAddress(param?.address)
+            if (!address) return { status: 'error', address: '', message: 'No address was given.' } as AiReportSummary
+            beaconRef.current?.action('ai-run-report')
+            setSearchText(address)
+            const run = aiRunQueryRef.current
+            if (!run) return { status: 'error', address, message: 'The Property Report widget is not ready.' } as AiReportSummary
+            await run(address)
+            // The search hands off to queries that finish later: wait for loading to start
+            // (or a short grace period) and then for it to end, up to 75 seconds.
+            const started = Date.now()
+            let sawLoading = aiStateRef.current.loading
+            while (alive && Date.now() - started < 75000) {
+                await new Promise(resolve => setTimeout(resolve, 250))
+                const st = aiStateRef.current
+                if (st.loading) { sawLoading = true; continue }
+                if (st.error) break
+                if (sawLoading || Date.now() - started > 1500) break
+            }
+            if (aiStateRef.current.loading) return { status: 'timeout', address, message: 'The report is still loading. Ask again in a moment.' } as AiReportSummary
+            return aiSummary()
+        }))
+        return () => { alive = false; handles.forEach(h => { try { h && h.remove() } catch (e) { /* already gone */ } }) }
+    }, [aiOn, props.id])
+
     const executeActionData = (actionData: any) => {
         try {
             const { point: pointData, address, autoOpenSection, timestamp, selection } = actionData
@@ -6709,6 +6756,8 @@ const Widget = (props: WidgetProps) => {
             setError(__t("noGeocoderConfiguredUseTheMap"))
         }
     }
+    // AI Chat actions call the search through this ref so they always run the latest version.
+    aiRunQueryRef.current = runQuery
 
     // =====================================================
     // CLIENT-SIDE QUERY HELPER

@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Использование вашего местоположения ничего не делает: браузер заблокировал доступ к местоположению. Разрешите это в адресной строке браузера, затем попробуйте еще раз.",
         helpTroubleContact: "Все еще застрял? Свяжитесь с отделом ГИС и укажите название отчета о собственности и это приложение.",
         helpTipsTitle: "Хорошо знать",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Заголовки разделов также работают с клавиатуры: вкладка в заголовок и нажмите Enter, чтобы открыть его.",
         helpTips2: "Ссылка на отчет работает для всех, кто может открыть это приложение, поэтому это быстрый способ передать собственность коллеге.",
         helpTips3: "PDF использует те же разделы, которые вы видите на экране; разделы, помеченные администратором, как только экран.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "Неизвестная ошибка",
         unserializableError: "несериализируемая ошибка",
         unableToGetYourLocation: "Невозможность получить свое местоположение.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X в поле поиска очищает то, что вы набрали. Новый поиск заменяет отчет.",
+        helpReadSummary: "Коробка резюме в верхней части показывает цифры, выработанные из разделов ниже, такие как общая сумма или изменение между двумя годами. Они заполняются по мере загрузки разделов.",
+        helpExportButtons: "Другие кнопки в правом верхнем углу открывают связанные страницы для этого свойства. Нажмите на один, чтобы увидеть, что он открывает.",
         reportCalculationsTitle: "Краткая информация",
-        calcCsvName: "Calculation",
+        calcCsvName: "Расчет",
         calcCsvValue: "Значение"
       })
     }

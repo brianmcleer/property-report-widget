@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Använd din plats gör ingenting: webbläsaren blockerad platsåtkomst. Tillåt det i webbläsarens adressfält, försök sedan igen.",
         helpTroubleContact: "Fortfarande fast? Kontakta GIS Division och nämn Property Report-namnet och den här appen.",
         helpTipsTitle: "Bra att veta",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Avsnittsrubriker fungerar också från tangentbordet: Tab to a heading and press Enter to open it.",
         helpTips2: "En rapportlänk fungerar för alla som kan öppna appen, så det är ett snabbt sätt att lämna en fastighet till en kollega.",
         helpTips3: "PDF-filen använder samma sektioner som du ser på skärmen; sektioner markerade av administratören som skärm endast lämnas ut.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "Okänd fel",
         unserializableError: "oserialiserbart fel",
         unableToGetYourLocation: "Kan inte få din plats.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X i sökrutan rensar vad du skrev. En ny sökning ersätter rapporten.",
+        helpReadSummary: "Sammanfattningslådan på toppen visar siffror som utarbetats från avsnitten nedan, till exempel en total eller förändringen mellan två år. De fyller i som sektionerna laddas.",
+        helpExportButtons: "Andra knappar längst upp till höger öppna relaterade sidor för denna fastighet. Peka på en för att se vad den öppnar.",
         reportCalculationsTitle: "Sammanfattning",
-        calcCsvName: "Calculation",
+        calcCsvName: "Beräkning",
         calcCsvValue: "Värde"
       })
     }

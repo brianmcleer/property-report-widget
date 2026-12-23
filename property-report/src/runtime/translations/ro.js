@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Utilizați locația dvs. nu face nimic: accesul locației blocate a browser-ului. Permiteți-l în bara de adrese browser, apoi încercați din nou.",
         helpTroubleContact: "Încă blocat? Contactați divizia GIS și menționați numele raportului de proprietate și această aplicație.",
         helpTipsTitle: "E bine de ştiut",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Capitolele secţiunii funcţionează şi de la tastatură: Tab la o poziţie şi apăsaţi Enter pentru a o deschide.",
         helpTips2: "Un link de raport funcționează pentru oricine poate deschide această aplicație, astfel încât este o modalitate rapidă de a preda o proprietate unui coleg.",
         helpTips3: "PDF folosește aceleași secțiuni pe care le vedeți pe ecran; secțiunile marcate de administrator ca fiind doar ecran sunt lăsate pe dinafară.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "Eroare necunoscută",
         unserializableError: "eroare inoperabilă",
         unableToGetYourLocation: "Imposibil de a obține locația.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X-ul din caseta de căutare curăţă ce ai scris. O nouă căutare înlocuiește raportul.",
+        helpReadSummary: "Caseta rezumat în partea de sus arată cifre elaborate din secțiunile de mai jos, cum ar fi un total sau modificarea între doi ani. Se completează pe măsură ce secţiunile sunt încărcate.",
+        helpExportButtons: "Alte butoane din dreapta sus deschide pagini conexe pentru această proprietate. Punct la unu pentru a vedea ce se deschide.",
         reportCalculationsTitle: "Rezumat",
-        calcCsvName: "Calculation",
+        calcCsvName: "Calcul",
         calcCsvValue: "Valoare"
       })
     }

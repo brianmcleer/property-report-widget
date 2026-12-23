@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Utilizzare la posizione non fa nulla: il browser bloccato l'accesso alla posizione. Permetterlo nella barra degli indirizzi del browser, quindi riprovare.",
         helpTroubleContact: "Ancora bloccata? Contattare la Divisione GIS e menzionare il nome del rapporto di proprietà e questa applicazione.",
         helpTipsTitle: "Buono a sapersi",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Le voci di sezione funzionano anche dalla tastiera: scheda a una voce e premere entrare per aprirla.",
         helpTips2: "Un link di relazione funziona per chiunque possa aprire questa applicazione, quindi è un modo rapido per consegnare una proprietà a un collega.",
         helpTips3: "Il PDF utilizza le stesse sezioni visualizzate sullo schermo; le sezioni contrassegnate dall'amministratore come schermo vengono lasciate solo fuori.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "errore sconosciuto",
         unserializableError: "errore non serializzabile",
         unableToGetYourLocation: "Non riesco a trovare la tua posizione.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "La X nella casella di ricerca cancella ciò che hai digitato. Una nuova ricerca sostituisce il rapporto.",
+        helpReadSummary: "La casella Riepilogo in alto mostra i dati elaborati dalle sezioni sottostanti, come un totale o il cambiamento tra due anni. Si riempiono come le sezioni caricano.",
+        helpExportButtons: "Altri pulsanti nelle pagine correlate aperte in alto a destra per questa proprietà. Punta a uno per vedere cosa si apre.",
         reportCalculationsTitle: "Riepilogo",
-        calcCsvName: "Calculation",
+        calcCsvName: "Calcolo",
         calcCsvValue: "Valore"
       })
     }

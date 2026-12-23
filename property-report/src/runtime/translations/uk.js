@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Використовуйте місце розташування, щоб не було. Дозволити його в адресному рядку браузера, потім спробувати знову.",
         helpTroubleContact: "Натюрморт? Зв'язатися з відділом ГІС та згадувати ім'я Звіту про майно та цей додаток.",
         helpTipsTitle: "Добре знати",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Розділ заголовки роботи з клавіатури теж: Вкладка на заголовок і натисніть кнопку Enter, щоб відкрити його.",
         helpTips2: "Посилання на звіт працює для тих, хто може відкрити цей додаток, тому це швидкий спосіб, щоб руки майно колеги.",
         helpTips3: "PDF використовує ті ж розділи, які ви бачите на екрані; розділи, позначені адміністратором, як екран, залишаються тільки.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "Невідома помилка",
         unserializableError: "несеріалізована помилка",
         unableToGetYourLocation: "Якщо ви хочете отримати своє місце.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X в пошуковій коробці очищає те, що ви вводили. Новий пошук замінює звіт.",
+        helpReadSummary: "Резюме коробку у верхній частині показує фігури, які працювали з секцій нижче, таких як загальний або змінний між двома роками. Заповнюємо як навантаження секцій.",
+        helpExportButtons: "Інші кнопки у верхній правій відкриті суміжні сторінки для цього майна. Точка в одному, щоб побачити, що він відкриває.",
         reportCalculationsTitle: "Короткий опис",
-        calcCsvName: "Calculation",
+        calcCsvName: "Розрахунок",
         calcCsvValue: "Значення"
       })
     }

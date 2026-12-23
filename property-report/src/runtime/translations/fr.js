@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Utilisez votre emplacement ne fait rien : le navigateur a bloqué l'accès à l'emplacement. Autorise-le dans la barre d'adresse du navigateur, puis réessaye.",
         helpTroubleContact: "Toujours coincé ? Communiquez avec la Division du SIG et mentionnez le nom du rapport immobilier et cette application.",
         helpTipsTitle: "Bon à savoir",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Les titres de section fonctionnent aussi depuis le clavier : Onglet vers un titre et appuyez sur Entrée pour l'ouvrir.",
         helpTips2: "Un lien de rapport fonctionne pour quiconque peut ouvrir cette application, donc c'est un moyen rapide de remettre une propriété à un collègue.",
         helpTips3: "Le PDF utilise les mêmes sections que vous voyez à l'écran; les sections marquées par l'administrateur comme écran seulement sont laissées en dehors.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "erreur inconnue",
         unserializableError: "Erreur non sérialisable",
         unableToGetYourLocation: "Impossible d'obtenir votre emplacement.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Le X dans la boîte de recherche efface ce que vous avez tapé. Une nouvelle recherche remplace le rapport.",
+        helpReadSummary: "L'encadré Sommaire en haut montre les chiffres tirés des sections ci-dessous, comme un total ou le changement entre deux ans. Ils se remplissent comme les sections chargent.",
+        helpExportButtons: "D'autres boutons en haut à droite ouvrent des pages connexes pour cette propriété. Point à un pour voir ce que ça ouvre.",
         reportCalculationsTitle: "Résumé",
-        calcCsvName: "Calculation",
+        calcCsvName: "Calcul",
         calcCsvValue: "Valeur"
       })
     }

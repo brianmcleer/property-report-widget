@@ -2,7 +2,7 @@
   "name": "property-report",
   "label": "Property Report",
   "type": "widget",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "exbVersion": "1.22.0",
   "author": "Brian McLeer",
   "description": "A comprehensive property report widget that queries intersecting features from configured data layers based on address search, geocoding, or map click. Features include multi-source search (geocoder, layer, REST URL), configurable report sections with data tables and charts, rich text sections with HTML support (links, email, phone), action buttons with field placeholders, header info display, geometry highlighting, and professional PDF export with customizable branding.",
@@ -61,6 +61,10 @@
   "dependency": [
     "jimu-arcgis"
   ],
+  "aiActions": {
+    "uri": "runtime/ai-actions/property-report-ai-actions",
+    "description": "Look up a property by address or parcel number and read the property report. Offers no actions unless AI Chat actions is turned on in the widget settings."
+  },
   "messageActions": [
     {
       "name": "generateReport",

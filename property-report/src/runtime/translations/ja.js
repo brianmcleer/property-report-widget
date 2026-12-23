@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "あなたの場所は何も使用しません: ブラウザは、場所へのアクセスをブロックしました。 ブラウザのアドレスバーにそれを許可し、再度試みて下さい。",
         helpTroubleContact: "まだ立ち往生? GIS部門に連絡し、プロパティレポート名とこのアプリについて言及してください。",
         helpTipsTitle: "よく知る",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "セクションヘッディングはキーボードからも機能します:タブを見出しにし、 Enterを押して開きます。",
         helpTips2: "レポートリンクは、このアプリを開くことができる人のために機能しますので、同僚にプロパティを渡す簡単な方法です。",
         helpTips3: "PDF は、画面上で表示する同じセクションを使用します。管理者が画面に表示されているセクションは、画面の左にのみ表示されます。",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "未知のエラー",
         unserializableError: "unserializable エラー",
         unableToGetYourLocation: "あなたの場所を取得することができません。",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "検索ボックスのXは、入力したものをクリアします。 新規検索はレポートを置き換えます。",
+        helpReadSummary: "上部のサマリーボックスは、合計または2年間の変更など、以下のセクションから機能しました。 セクションのロードとして記入します。",
+        helpExportButtons: "このプロパティの右上の関連ページを開くその他のボタン。 開いている点をワンポイントで確認します。",
         reportCalculationsTitle: "サマリー",
-        calcCsvName: "Calculation",
+        calcCsvName: "カリキュラム",
         calcCsvValue: "値"
       })
     }

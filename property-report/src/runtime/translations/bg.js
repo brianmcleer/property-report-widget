@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Използвайте местоположението си не прави нищо: браузърът блокира достъпа до местоположението. Позволете го в адресната лента на браузъра, след което опитайте отново.",
         helpTroubleContact: "Още ли си заклещен? Свържете се с отдела GIS и споменете името на доклада за собствеността и това приложение.",
         helpTipsTitle: "Добре е да го знам",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Раздел заглавия работа от клавиатурата също: Tab към заглавие и натиснете Enter, за да го отворите.",
         helpTips2: "Връзка за доклад работи за всеки, който може да отвори това приложение, така че това е бърз начин да се даде имот на колега.",
         helpTips3: "PDF използва същите раздели, които виждате на екрана; раздели, маркирани от администратора като екран, са оставени само навън.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "неизвестна грешка",
         unserializableError: "несериозна грешка",
         unableToGetYourLocation: "Не мога да намеря местоположението ви.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X в полето за търсене изчиства това, което сте написали. Ново търсене заменя доклада.",
+        helpReadSummary: "Обобщената клетка в горната част показва цифри, изработени от разделите по-долу, като обща или промяна между две години. Те се запълват с товар.",
+        helpExportButtons: "Други бутони в горния десен отворете страници, свързани с този имот. Една точка, за да видим какво ще се отвори.",
         reportCalculationsTitle: "Обобщение",
-        calcCsvName: "Calculation",
+        calcCsvName: "Изчисляване",
         calcCsvValue: "Стойност"
       })
     }

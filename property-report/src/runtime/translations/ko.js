@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "해당 이용 후기에 달린 코멘트가 없습니다. 브라우저 주소 표시 줄에 허용하면 다시 시도하십시오.",
         helpTroubleContact: "아직도 붙어? GIS 사업부에 연락하고 Property Report 이름과 이 앱을 언급하십시오.",
         helpTipsTitle: "잘 알고",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "키보드에서 작업 섹션 : 탭에서 제목을 두고 Enter 키를 누릅니다.",
         helpTips2: "이 앱을 열 수 있는 사람에 대한 보고서 링크는, 그래서 그것은 동료에게 재산을 손으로 빠른 방법입니다.",
         helpTips3: "PDF는 화면에서 볼 동일한 섹션을 사용합니다. 관리자가 화면으로 표시된 섹션은 꺼집니다.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "알 수없는 오류",
         unserializableError: "unserializable 오류",
         unableToGetYourLocation: "자주 묻는 질문",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "검색 상자에 X는 당신이 입력 한 것을 명확하게합니다. 새로운 검색은 보고서를 대체합니다.",
+        helpReadSummary: "상단의 요약 상자는 아래 섹션에서 일했으며 총 또는 2 년 사이의 변화. 그들은 단면도 짐으로 채웁니다.",
+        helpExportButtons: "이 속성에 대한 상단 오른쪽 열린 관련 페이지의 다른 버튼. 어떤 것을 볼 수 있습니다.",
         reportCalculationsTitle: "요약",
-        calcCsvName: "Calculation",
+        calcCsvName: "계산",
         calcCsvValue: "값"
       })
     }

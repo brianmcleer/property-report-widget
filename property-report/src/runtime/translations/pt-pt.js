@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Use sua localização não faz nada: o navegador bloqueou o acesso de localização. Permita-o na barra de endereços do navegador e tente novamente.",
         helpTroubleContact: "Ainda preso? Entre em contato com a Divisão GIS e mencione o nome do Relatório de Propriedade e esta aplicação.",
         helpTipsTitle: "É bom saber",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Os cabeçalhos das secções também funcionam a partir do teclado: Tab para um cabeçalho e pressione Enter para o abrir.",
         helpTips2: "Um link de relatório funciona para qualquer um que possa abrir este aplicativo, então é uma maneira rápida de entregar uma propriedade para um colega.",
         helpTips3: "O PDF usa as mesmas seções que você vê na tela; seções marcadas pelo administrador como tela só ficam de fora.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "erro desconhecido",
         unserializableError: "erro inserializável",
         unableToGetYourLocation: "Incapaz de obter a sua localização.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "O X na caixa de pesquisa limpa o que você digitou. Uma nova busca substitui o relatório.",
+        helpReadSummary: "A caixa Resumo no topo mostra os números elaborados a partir das seções abaixo, como um total ou a mudança entre dois anos. Eles preenchem à medida que as seções carregam.",
+        helpExportButtons: "Outros botões na parte superior direita abrem páginas relacionadas para esta propriedade. Apontar para um para ver o que abre.",
         reportCalculationsTitle: "Resumo",
-        calcCsvName: "Calculation",
+        calcCsvName: "Cálculo",
         calcCsvValue: "Valor"
       })
     }

@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Useu la vostra localització no fa res: l' accés a la ubicació bloquejada del navegador. Permet- lo a la barra d' adreces del navegador, després torneu- ho a provar.",
         helpTroubleContact: "Encara està atrapat? Contacta amb la Divisió GIS i esmenta el nom de l' informe de propietats i aquesta aplicació.",
         helpTipsTitle: "Bo saber-ho",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "La secció es dirigeix des del teclat també: Tab a una capçalera i premeu Retorn per obrir- lo.",
         helpTips2: "Un enllaç d'informe funciona per a qualsevol que pugui obrir aquesta aplicació, així que és una manera ràpida de lliurar una propietat a un company.",
         helpTips3: "El PDF usa les mateixes seccions que podeu veure a la pantalla. Les seccions marcades per l' administrador de la pantalla només es deixen.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "error desconegut",
         unserializableError: "Error no llegible",
         unableToGetYourLocation: "No s' ha pogut obtenir la vostra ubicació.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "La X a la caixa de cerca neteja el que heu escrit. Una cerca nova substitueix l' informe.",
+        helpReadSummary: "La caixa Resum a la part superior mostra les figures va funcionar des de les seccions de sota, com ara un total o el canvi entre dos anys. S'omplen com a carrega les seccions.",
+        helpExportButtons: "Altres botons a la part superior dreta oberts pàgines relacionades amb aquesta propietat. Apunta a un per veure què obre.",
         reportCalculationsTitle: "Resum",
-        calcCsvName: "Calculation",
+        calcCsvName: "Càlcul",
         calcCsvValue: "Valor"
       })
     }

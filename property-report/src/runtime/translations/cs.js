@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Použijte své umístění nedělá nic: prohlížeč zablokoval přístup k umístění. Povolit v panelu adres prohlížeče, pak zkuste znovu.",
         helpTroubleContact: "Pořád se zasekl? Kontaktujte oddělení GIS a uveďte název zprávy o vlastnictví a tuto aplikaci.",
         helpTipsTitle: "Dobré vědět",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Nadpisy sekcí pracují také z klávesnice: Tab do položky a stiskněte Enter pro otevření.",
         helpTips2: "Odkaz na zprávu funguje pro každého, kdo může tuto aplikaci otevřít, takže je to rychlý způsob, jak předat majetek kolegovi.",
         helpTips3: "PDF používá stejné sekce, které vidíte na obrazovce; sekce označené administrátorem pouze jako obrazovka jsou vynechány.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "neznámá chyba",
         unserializableError: "neserializovatelná chyba",
         unableToGetYourLocation: "Nelze zjistit vaši polohu.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X v vyhledávacím poli očistí to, co jste napsal. Nové hledání nahrazuje zprávu.",
+        helpReadSummary: "Souhrnný rámeček v horní části zobrazuje údaje vypracované z níže uvedených oddílů, jako je celková nebo změna mezi dvěma roky. Vyplňují se jako části zatížení.",
+        helpExportButtons: "Další tlačítka vpravo nahoře otevřít související stránky pro tuto vlastnost. Ukázat na jedničku, co to otevírá.",
         reportCalculationsTitle: "Souhrn",
-        calcCsvName: "Calculation",
+        calcCsvName: "Výpočet",
         calcCsvValue: "Hodnota"
       })
     }

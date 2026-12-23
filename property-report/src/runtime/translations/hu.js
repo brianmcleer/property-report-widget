@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "A hely nem csinál semmit: a böngésző blokkolta a hely hozzáférést. Hagyja a böngésző címsorában, majd próbálja újra.",
         helpTroubleContact: "Még mindig? Lépjen kapcsolatba a FIS Division, és említse meg a Property Report nevét és ezt az alkalmazást.",
         helpTipsTitle: "Jó tudni",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Szakasz címek dolgoznak a billentyűzet is: Tab egy cím, és nyomja meg az Enter, hogy nyissa meg.",
         helpTips2: "A jelentés link működik bárki, aki meg tudja nyitni ezt az alkalmazást, így ez egy gyors módja annak, hogy átadja egy ingatlan egy kolléga.",
         helpTips3: "A PDF ugyanazokat a szakaszokat használja, amelyeket a képernyőn lát; a rendszergazda által csak képernyőként megjelölt szakaszok maradnak ki.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "ismeretlen hiba",
         unserializableError: "nem sorozható hiba",
         unableToGetYourLocation: "Nem tudom, hol vagy.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "Az X a keresőben tisztázza, amit gépelt. A jelentés helyébe új keresés lép.",
+        helpReadSummary: "A felső összegző mezőben az alábbi szakaszok számadatait tüntetik fel, mint például az összeset vagy a két év közötti változást. Töltés közben töltik ki.",
+        helpExportButtons: "Egyéb gombok a jobb felső nyitott kapcsolódó oldalak ezen ingatlan. Egy pont, hogy lássuk, mit nyit.",
         reportCalculationsTitle: "Összefoglalás",
-        calcCsvName: "Calculation",
+        calcCsvName: "Számítás",
         calcCsvValue: "Érték"
       })
     }

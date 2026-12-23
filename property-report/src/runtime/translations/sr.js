@@ -54,6 +54,7 @@ System.register([], function (e) {
         helpTroubleLocation: "Koristite svoju lokaciju ne radi ništa: pretraživač je blokirao pristup lokaciji. Dozvoli mu da uđe u traku sa adresom pretraživača, a zatim pokušaj ponovo.",
         helpTroubleContact: "- Kontaktirajte GIS odjel i spomenite ime Imovinskog izvještaja i ovu aplikaciju.",
         helpTipsTitle: "Dobro je znati",
+        helpTipsAi: "If this app has a chat helper, you can ask it to look up an address. The report it finds also shows here.",
         helpTips1: "Naslovi sekcije takođe rade sa tastature: Tab na naslov i pritisnite Enter da ga otvorite.",
         helpTips2: "Link za izveštaj radi za svakoga ko može da otvori aplikaciju, tako da je to brz naèin da se preda imovina kolegi.",
         helpTips3: "PDF koristi iste sekcije koje vidite na ekranu; sekcije označene administratorom kao ekran samo su izostavljene.",
@@ -313,11 +314,11 @@ System.register([], function (e) {
         unknownError: "nepoznata greška",
         unserializableError: "Neserijalizacijska greška",
         unableToGetYourLocation: "Ne mogu da dobijem tvoju lokaciju.",
-        helpFindClearSearch: "The X in the search box clears what you typed. A new search replaces the report.",
-        helpReadSummary: "The Summary box at the top shows figures worked out from the sections below, such as a total or the change between two years. They fill in as the sections load.",
-        helpExportButtons: "Other buttons at the top right open related pages for this property. Point at one to see what it opens.",
+        helpFindClearSearch: "X u sefu za pretragu briše ono što ste ukucali. Nova pretraga zamenjuje izveštaj.",
+        helpReadSummary: "Sažetak na vrhu pokazuje brojke razrađene iz sekcija ispod, kao što su ukupna ili promena između dve godine. Oni se popunjavaju kao opterećenje sekcija.",
+        helpExportButtons: "Druga dugmad na vrhu desno otvaraju povezane stranice za ovo imanje.",
         reportCalculationsTitle: "Rezime",
-        calcCsvName: "Calculation",
+        calcCsvName: "Izraèunavanje",
         calcCsvValue: "Vrednost"
       })
     }
