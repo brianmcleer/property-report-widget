@@ -16,7 +16,7 @@
   "contributors": [
     "City of Grand Junction, CO"
   ],
-  "homepage": "https://community.esri.com/t5/experience-builder-custom-widgets/property-report-widget/bc-p/1705989",
+  "homepage": "https://community.esri.com/en/discussion/1672181/property-report-widget",
   "dependencies": {
     "@tanstack/react-table": "^8.21.3",
     "html2canvas": "^1.4.1",

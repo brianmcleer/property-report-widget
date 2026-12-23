@@ -6,7 +6,7 @@ Built for **ArcGIS Experience Builder Developer Edition 1.22** (Maps SDK 5.2, Re
 
 - **Author:** Brian McLeer, GIS Administrator/Developer, City of Grand Junction, CO
 - **License:** Apache-2.0
-- **Discussion / downloads / feedback:** [Property Report Widget on Esri Community](https://community.esri.com/t5/experience-builder-custom-widgets/property-report-widget/bc-p/1705989)
+- **Discussion / downloads / feedback:** [Property Report Widget on Esri Community](https://community.esri.com/en/discussion/1672181/property-report-widget)
 
 ---
 
@@ -166,7 +166,7 @@ This widget records anonymous usage counts and errors so the GIS Division can se
 
 ## Feedback
 
-Please report bugs, ideas, questions, and enhancement requests on the [Esri Community blog post](https://community.esri.com/t5/experience-builder-custom-widgets/property-report-widget/bc-p/1705989).
+Please report bugs, ideas, questions, and enhancement requests on the [Esri Community blog post](https://community.esri.com/en/discussion/1672181/property-report-widget).
 
 ---
 

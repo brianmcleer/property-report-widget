@@ -6,7 +6,7 @@ A comprehensive property lookup and reporting widget for ArcGIS Experience Build
 
 - **Author:** Brian McLeer, GIS Administrator/Developer, City of Grand Junction, CO
 - **Built for:** ArcGIS Experience Builder Developer Edition 1.22 (Maps SDK 5.2, React 19). Earlier builds ran on 1.19 to 1.21.
-- **Discussion, feedback, and original post:** [Property Report Widget on Esri Community](https://community.esri.com/t5/experience-builder-custom-widgets/property-report-widget/bc-p/1705989)
+- **Discussion, feedback, and original post:** [Property Report Widget on Esri Community](https://community.esri.com/en/discussion/1672181/property-report-widget)
 
 > The widget folder itself lives in [`property-report/`](property-report). This repo wraps it with project files (license, this readme) so it works for both downloading a release and cloning.
 
@@ -85,7 +85,7 @@ See [`property-report/README.md`](property-report/README.md) for the full featur
 
 ## Feedback and issues
 
-Please report bugs and enhancement requests either on the [Esri Community blog post](https://community.esri.com/t5/experience-builder-custom-widgets/property-report-widget/bc-p/1705989) or in this repo's [Issues](https://github.com/brianmcleer/property-report-widget/issues) tab.
+Please report bugs and enhancement requests either on the [Esri Community blog post](https://community.esri.com/en/discussion/1672181/property-report-widget) or in this repo's [Issues](https://github.com/brianmcleer/property-report-widget/issues) tab.
 
 <!-- exb-i18n:languages -->
 ## Languages
