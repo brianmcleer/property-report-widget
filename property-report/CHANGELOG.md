@@ -2,6 +2,10 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.6.1 (2026-12-28)
+
+- Accessibility (WCAG 2.4.4): the fallback link text is now "Open link" (it was "Click here for more info"), and the link text placeholder in the settings is "Open link" (it was "Click here"). English only for now. The other languages still hold the old wording for `clickHereForMoreInfo` and `clickHere` until the next exb-i18n-kit run. Links with their own link text in the settings do not change.
+
 ## 1.6.0 (2026-12-23)
 
 - New (off by default): AI Chat actions. Turn on **AI Chat actions** in the settings and the AI Chat (beta) of Experience Builder 1.22 can use this widget: "run a property report for 250 N 5th St" searches the widget and gives the chat a short summary of the report, and "what does the report say about flood zones" reads the report already on screen. The report also shows in the widget as usual.

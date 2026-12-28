@@ -622,7 +622,7 @@ export default {
   clickFetchFieldsToLoadAvailable: 'Click "Fetch Fields" to load available fields',
   iso20240101: 'ISO (2024-01-01)',
   linkText: 'Link Text',
-  clickHere: 'Click here',
+  clickHere: 'Open link',
   prependABaseUrlToThe: 'Prepend a base URL to the field value',
   hideThisColumnWhenAllValues: 'Hide this column when all values are NULL or empty',
   addRelatedTable: 'Add Related Table',

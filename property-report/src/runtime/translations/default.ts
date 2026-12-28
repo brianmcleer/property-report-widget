@@ -285,7 +285,7 @@ export default {
   collapseLayerTitle: 'Collapse {layerTitle}',
   expandLayerTitle: 'Expand {layerTitle}',
   titleValueDistanceFormattedAwayClickTo: '{title}{value}, {distanceFormatted} away, click to zoom',
-  clickHereForMoreInfo: 'Click here for more info',
+  clickHereForMoreInfo: 'Open link',
   sortByAlias: 'Sort by {alias}',
   aliasOldestToNewestClickTo: '{alias}: oldest to newest. Click to sort newest to oldest',
   aliasNewestToOldestClickTo: '{alias}: newest to oldest. Click to clear sort',

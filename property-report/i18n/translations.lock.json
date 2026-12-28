@@ -3,7 +3,7 @@
   "generator": "exb-i18n-kit",
   "parts": {
     "runtime": {
-      "en": "eca2a38487c7",
+      "en": "987c8d0eb8a3",
       "keys": 317,
       "hashes": {
         "_widgetLabel": "6107713b546d",
@@ -276,7 +276,7 @@
         "collapseLayerTitle": "007a12ad321f",
         "expandLayerTitle": "70582ce0de9b",
         "titleValueDistanceFormattedAwayClickTo": "8d2ad51e593c",
-        "clickHereForMoreInfo": "ff4514dbea82",
+        "clickHereForMoreInfo": "d2de1a2831e7",
         "sortByAlias": "b5e3a4b18461",
         "aliasOldestToNewestClickTo": "090d9046ded0",
         "aliasNewestToOldestClickTo": "6bf12a214d52",
@@ -326,16 +326,16 @@
       },
       "locales": {
         "ar": {
-          "file": "b9cd068f50de",
+          "file": "168da912a119",
           "counts": {
             "esri": 33,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -542,6 +542,11 @@
               "t": "لا تزال عالقة؟ اتصل بشعبة نظام المعلومات الجغرافية وتذكر اسم تقرير الممتلكات وهذا التطبيق.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "إذا كان هذا التطبيق لديه مساعد دردشة، يمكنك أن تطلب منه أن يبحث عن عنوان. ويظهر التقرير أيضا هنا.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "ويتجه القسم إلى العمل من لوحة المفاتيح أيضا: تاب إلى عنوان وصحافة Enter لفتحه.",
@@ -1539,9 +1544,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "انقر هنا لمزيد من المعلومات",
+              "t": "وصلة مفتوحة",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "نوعا ما {alias}",
@@ -1746,16 +1751,16 @@
           }
         },
         "bg": {
-          "file": "6a8b679a5ea8",
+          "file": "a4f0dda2894f",
           "counts": {
             "esri": 36,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -1962,6 +1967,11 @@
               "t": "Още ли си заклещен? Свържете се с отдела GIS и споменете името на доклада за собствеността и това приложение.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Ако това приложение има чат помощник, можете да го помолите да потърси адрес. Докладът, който намира също показва тук.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Раздел заглавия работа от клавиатурата също: Tab към заглавие и натиснете Enter, за да го отворите.",
@@ -2954,9 +2964,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Кликнете тук за повече информация",
+              "t": "Отваряне на връзка",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Сортиране по {alias}",
@@ -3161,16 +3171,16 @@
           }
         },
         "bs": {
-          "file": "fdb9fee6d427",
+          "file": "bb59f3ef90e0",
           "counts": {
             "esri": 35,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 264,
+            "machine": 265,
             "stale": 0,
-            "missing": 17
+            "missing": 16
           },
           "entries": {
             "_widgetLabel": {
@@ -3377,6 +3387,11 @@
               "t": "- Kontaktirajte odjel GIS-a i spomenite ime Imovinskog izvještaja i ovu aplikaciju.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Ukoliko ova aplikacija ima pomoćnika za čavrljanje, možete tražiti od nje da potraži adresu. Izvještaj koji nalazi također pokazuje ovdje.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Sekcije rade i sa tastature: Tab na naslov i pritisnite Enter da ga otvorite.",
@@ -4309,9 +4324,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Kliknite ovdje za više informacija",
+              "t": "Otvori link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "aliasOldestToNewestClickTo": {
               "t": "{alias}: najstariji do najnovijih. Kliknite za sortiranje najnovijih do najstarijih",
@@ -4496,16 +4511,16 @@
           }
         },
         "ca": {
-          "file": "387701884b68",
+          "file": "eb7612aceef3",
           "counts": {
             "esri": 33,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -4712,6 +4727,11 @@
               "t": "Encara està atrapat? Contacta amb la Divisió GIS i esmenta el nom de l' informe de propietats i aquesta aplicació.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Si aquesta aplicació té un ajudant de xat, podeu demanar-li que busqui una adreça. L'informe també mostra aquí.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "La secció es dirigeix des del teclat també: Tab a una capçalera i premeu Retorn per obrir- lo.",
@@ -5709,9 +5729,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Cliqueu aquí per a més informació",
+              "t": "Obre l' enllaç",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Ordena per {alias}",
@@ -5916,16 +5936,16 @@
           }
         },
         "cs": {
-          "file": "6ab208c96fb4",
+          "file": "f2d6e51b204f",
           "counts": {
             "esri": 34,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -6132,6 +6152,11 @@
               "t": "Pořád se zasekl? Kontaktujte oddělení GIS a uveďte název zprávy o vlastnictví a tuto aplikaci.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Pokud má tato aplikace pomocníka chatu, můžete ji požádat, aby si vyhledala adresu. Zpráva, kterou zde nachází, také ukazuje.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Nadpisy sekcí pracují také z klávesnice: Tab do položky a stiskněte Enter pro otevření.",
@@ -7124,9 +7149,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klikněte zde pro více informací",
+              "t": "Otevřít odkaz",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Řadit podle {alias}",
@@ -7336,16 +7361,16 @@
           }
         },
         "da": {
-          "file": "475def54ea28",
+          "file": "c2b54848a76d",
           "counts": {
             "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 282,
+            "machine": 283,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -7552,6 +7577,11 @@
               "t": "Sidder du stadig fast? Kontakt GIS Division og nævne ejendomsrapportens navn og denne app.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Hvis denne app har en chat hjælper, kan du bede den om at finde en adresse. Den rapport, den finder, viser også her.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Afsnit overskrifter arbejde fra tastaturet også: Tab til en overskrift og tryk Enter for at åbne det.",
@@ -8549,9 +8579,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klik her for mere information",
+              "t": "Åbn link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sortér efter {alias}",
@@ -8761,16 +8791,16 @@
           }
         },
         "de": {
-          "file": "b4700311cd0b",
+          "file": "620afb5bd3af",
           "counts": {
             "esri": 36,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -8977,6 +9007,11 @@
               "t": "Immer noch stecken? Kontaktieren Sie die GIS-Abteilung und erwähnen Sie den Namen des Immobilienberichts und diese App.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Wenn diese app einen chat-helfer hat, können sie sie bitten, eine adresse zu suchen. Der Bericht, den sie findet, zeigt sich auch hier.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Abschnittsüberschriften funktionieren auch von der Tastatur aus: Tab zu einer Überschrift und drücken Sie Enter, um sie zu öffnen.",
@@ -9969,9 +10004,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klicken Sie hier für weitere Informationen",
+              "t": "Offener Link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sortieren nach {alias}",
@@ -10176,16 +10211,16 @@
           }
         },
         "el": {
-          "file": "e71756adab6a",
+          "file": "c68eb54f49ac",
           "counts": {
             "esri": 35,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -10392,6 +10427,11 @@
               "t": "Ακόμα κολλημένος; Επικοινωνήστε με το τμήμα GIS και αναφέρετε το όνομα της Έκθεσης Περιουσίας και την εφαρμογή αυτή.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Εάν αυτή η εφαρμογή έχει βοηθό συνομιλίας, μπορείτε να της ζητήσετε να βρει μια διεύθυνση. Η έκθεση που βρίσκει δείχνει επίσης εδώ.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Οι τίτλοι τμήματος λειτουργούν και από το πληκτρολόγιο: καρτέλα σε μια επικεφαλίδα και πατήστε Enter για να το ανοίξετε.",
@@ -11384,9 +11424,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Κάντε κλικ εδώ για περισσότερες πληροφορίες",
+              "t": "Άνοιγμα δεσμού",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Ταξινόμηση κατά {alias}",
@@ -11591,16 +11631,16 @@
           }
         },
         "es": {
-          "file": "c82e39c10dfd",
+          "file": "fd19e3cacf47",
           "counts": {
             "esri": 33,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 283,
+            "machine": 284,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -11807,6 +11847,11 @@
               "t": "¿Sigues atrapado? Comuníquese con la División del SIG y mencione el nombre del Informe de Propiedad y esta aplicación.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Si esta aplicación tiene un ayudante de chat, puede pedirle que busque una dirección. El informe también muestra aquí.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Los encabezados de la sección también funcionan desde el teclado: Tab a un título y pulse Enter para abrirlo.",
@@ -12814,9 +12859,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Haga clic aquí para obtener más información",
+              "t": "Enlace abierto",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Ordenar por {alias}",
@@ -13021,16 +13066,16 @@
           }
         },
         "et": {
-          "file": "2b0215fe1145",
+          "file": "4210962b84f6",
           "counts": {
             "esri": 34,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -13237,6 +13282,11 @@
               "t": "Ikka veel kinni? Võtke ühendust GIS-i osakonnaga ja mainige kinnisvaraaruande nimi ja see rakendus.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Kui sellel rakendusel on vestlusabiline, võite paluda tal aadressi otsida. Raport, mida ta leiab, näitab ka siin.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Sektsioonipealdised toimivad ka klaviatuurist: Tab rubriigile ja vajuta Enter selle avamiseks.",
@@ -14229,9 +14279,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klõpsa siia lisateabe saamiseks",
+              "t": "Ava link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sorteeri {alias}",
@@ -14436,16 +14486,16 @@
           }
         },
         "fi": {
-          "file": "77fb0066fdfe",
+          "file": "42e7d7bff8a8",
           "counts": {
             "esri": 35,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -14652,6 +14702,11 @@
               "t": "Oletko yhä jumissa? Ota yhteyttä GIS-yksikköön ja mainitse kiinteistöraportin nimi ja tämä sovellus.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Jos sovelluksessa on chat-apulainen, voit pyytää sitä etsimään osoitteen. Sen löytämä mietintö näkyy myös tässä.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Jaoston otsikot toimivat myös näppäimistöltä: välilehti otsikkoon ja paina Enter avata sen.",
@@ -15644,9 +15699,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klikkaa tästä saadaksesi lisätietoja",
+              "t": "Avoin linkki",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Järjestä {alias}",
@@ -15851,16 +15906,16 @@
           }
         },
         "fr": {
-          "file": "cbf21628b753",
+          "file": "3a456c735af3",
           "counts": {
             "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 282,
+            "machine": 283,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -16067,6 +16122,11 @@
               "t": "Toujours coincé ? Communiquez avec la Division du SIG et mentionnez le nom du rapport immobilier et cette application.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Si cette application a un assistant de chat, vous pouvez lui demander de chercher une adresse. Le rapport qu'il trouve est également présenté ici.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Les titres de section fonctionnent aussi depuis le clavier : Onglet vers un titre et appuyez sur Entrée pour l'ouvrir.",
@@ -17069,9 +17129,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Cliquez ici pour plus d'informations",
+              "t": "Ouvrir le lien",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Trier par {alias}",
@@ -17276,16 +17336,16 @@
           }
         },
         "he": {
-          "file": "64a179572800",
+          "file": "49ea6fc1d0f3",
           "counts": {
             "esri": 34,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -17492,6 +17552,11 @@
               "t": "עדיין תקוע? צור קשר עם מחלקת GIS ולהזכיר את שם דוח הנכס ואת היישום הזה.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "אם אפליקציה זו יש עוזר צ'אט, אתה יכול לשאול אותה כדי לחפש כתובת. הדו\"ח מצא גם מראה כאן.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "כותרות סעיפים פועלות גם מהמקלדת: Tab to a Head and Press Enter to open it.",
@@ -18489,9 +18554,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "לחץ כאן לקבלת מידע נוסף",
+              "t": "קישור פתוח",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "על ידי {alias}",
@@ -18696,16 +18761,16 @@
           }
         },
         "hr": {
-          "file": "3a4f5cc918da",
+          "file": "3fa5ad27a6fe",
           "counts": {
             "esri": 35,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 276,
+            "machine": 277,
             "stale": 0,
-            "missing": 5
+            "missing": 4
           },
           "entries": {
             "_widgetLabel": {
@@ -18912,6 +18977,11 @@
               "t": "Još uvijek zaglavi? Kontaktirajte GIS odjel i spomenite ime izvješća imovine i ovu aplikaciju.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Ako ova aplikacija ima pomagača za čavrljanje, možete je zamoliti da potraži adresu. Izvještaj koji nalazi također pokazuje ovdje.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Naslovi odjeljaka također rade od tipkovnice: Tab do naslova i pritisnite Enter da ga otvorite.",
@@ -19884,9 +19954,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Kliknite ovdje za više informacija",
+              "t": "Otvori poveznicu",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sortiraj po {alias}",
@@ -20091,16 +20161,16 @@
           }
         },
         "hu": {
-          "file": "f4a6eb364c7e",
+          "file": "4e65ea404f03",
           "counts": {
             "esri": 33,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -20307,6 +20377,11 @@
               "t": "Még mindig? Lépjen kapcsolatba a FIS Division, és említse meg a Property Report nevét és ezt az alkalmazást.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Ha ennek az alkalmazásnak van chat segítője, kérheted, hogy keressen egy címet. A jelentés itt is látható.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Szakasz címek dolgoznak a billentyűzet is: Tab egy cím, és nyomja meg az Enter, hogy nyissa meg.",
@@ -21299,9 +21374,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Kattintson ide további információkért",
+              "t": "Megnyitás",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Rendezés {alias}",
@@ -21506,16 +21581,16 @@
           }
         },
         "id": {
-          "file": "de43c10278a9",
+          "file": "d11e48749e63",
           "counts": {
             "esri": 34,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 282,
+            "machine": 283,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -21722,6 +21797,11 @@
               "t": "Masih terjebak? Hubungi Divisi GIS dan sebutkan nama Laporan Properti dan aplikasi ini.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Jika aplikasi ini memiliki pembantu obrolan, Anda dapat memintanya untuk mencari alamat. Laporan itu juga menunjukkan di sini.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Heading bagian bekerja dari keyboard juga: Tab ke heading dan tekan Enter untuk membukanya.",
@@ -22719,9 +22799,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klik di sini untuk info lebih lanjut",
+              "t": "Buka tautan",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Urutkan menurut {alias}",
@@ -22931,16 +23011,16 @@
           }
         },
         "it": {
-          "file": "656642b9dfdd",
+          "file": "b83bdad210c9",
           "counts": {
             "esri": 34,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -23147,6 +23227,11 @@
               "t": "Ancora bloccata? Contattare la Divisione GIS e menzionare il nome del rapporto di proprietà e questa applicazione.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Se questa applicazione ha una chat helper, si può chiedere di cercare un indirizzo. Il rapporto che trova mostra anche qui.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Le voci di sezione funzionano anche dalla tastiera: scheda a una voce e premere entrare per aprirla.",
@@ -24144,9 +24229,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Clicca qui per maggiori informazioni",
+              "t": "Apri il link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Ordina per {alias}",
@@ -24351,16 +24436,16 @@
           }
         },
         "ja": {
-          "file": "de6c76c4d2e4",
+          "file": "7d255c7b4f6f",
           "counts": {
             "esri": 34,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -24567,6 +24652,11 @@
               "t": "まだ立ち往生? GIS部門に連絡し、プロパティレポート名とこのアプリについて言及してください。",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "このアプリにチャットヘルパーがある場合、アドレスを調べるためにそれを尋ねることができます。 レポートも紹介しています。",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "セクションヘッディングはキーボードからも機能します:タブを見出しにし、 Enterを押して開きます。",
@@ -25564,9 +25654,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "詳しくはこちら",
+              "t": "サイトマップ",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "並び替え {alias}",
@@ -25771,16 +25861,16 @@
           }
         },
         "ko": {
-          "file": "3b09fcf0dc20",
+          "file": "2b3954091d68",
           "counts": {
             "esri": 34,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -25987,6 +26077,11 @@
               "t": "아직도 붙어? GIS 사업부에 연락하고 Property Report 이름과 이 앱을 언급하십시오.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "이 응용 프로그램은 채팅 돕기를 가지고 있다면, 주소를 볼 수 있습니다. 보고서도 여기에 보여줍니다.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "키보드에서 작업 섹션 : 탭에서 제목을 두고 Enter 키를 누릅니다.",
@@ -26984,9 +27079,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "더 알아보기",
+              "t": "관련 링크",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "정렬 기준 {alias}",
@@ -27191,16 +27286,16 @@
           }
         },
         "lt": {
-          "file": "5f736da4c4e9",
+          "file": "aa329ab585e4",
           "counts": {
             "esri": 34,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -27407,6 +27502,11 @@
               "t": "Vis dar įstrigęs? Susisiekite su GIS skyriumi ir nurodykite nekilnojamojo turto ataskaitos pavadinimą ir šią programą.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Jei šioje programėlėje yra pokalbių pagalbininkas, galite paprašyti jo ieškoti adreso. Šioje ataskaitoje taip pat pateikiama.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Skyrių antraštės dirbti iš klaviatūros taip pat: Tab į antraštę ir paspauskite Enter ją atidaryti.",
@@ -28399,9 +28499,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Spauskite čia norėdami gauti daugiau informacijos",
+              "t": "Atvira nuoroda",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Rikiuoti pagal {alias}",
@@ -28606,16 +28706,16 @@
           }
         },
         "lv": {
-          "file": "58ae5076e515",
+          "file": "ba9c96bcf150",
           "counts": {
             "esri": 36,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -28822,6 +28922,11 @@
               "t": "Joprojām iestrēdzis? Sazinieties ar ĢIS nodaļu un norādiet īpašuma ziņojuma nosaukumu un šo lietotni.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Ja šai lietotnei ir tērzēšanas palīgs, varat lūgt, lai tā uzmeklē adresi. Ziņojums, ko tā atrod, arī parāda šeit.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Sekciju virsraksti darbojas arī no tastatūras: Tab uz virsrakstu un nospiediet Enter, lai to atvērtu.",
@@ -29814,9 +29919,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klikšķiniet šeit, lai uzzinātu vairāk",
+              "t": "Atvērt saiti",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Kārtot pēc {alias}",
@@ -30021,16 +30126,16 @@
           }
         },
         "no": {
-          "file": "c38f9d279d64",
+          "file": "d348a116f7cb",
           "counts": {
             "esri": 33,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 283,
+            "machine": 284,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -30237,6 +30342,11 @@
               "t": "Fortsatt fast? Kontakt GIS Division og nevne Property Report-navnet og denne appen.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Hvis denne appen har en chathjelper, kan du be den om å slå opp en adresse. Rapporten den finner viser også her.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Seksjonsoverskrifter fungerer også fra tastaturet: Tab til en overskrift og trykk Enter for å åpne den.",
@@ -31239,9 +31349,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klikk her for mer informasjon",
+              "t": "Åpne lenke",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sorter etter {alias}",
@@ -31451,16 +31561,16 @@
           }
         },
         "nl": {
-          "file": "87446f20ad87",
+          "file": "1e99e039aceb",
           "counts": {
             "esri": 34,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -31667,6 +31777,11 @@
               "t": "Nog steeds vast? Neem contact op met de GIS-afdeling en vermeld de naam van het eigendomsrapport en deze app.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Als deze app een chathelper heeft, kunt u hem vragen een adres op te zoeken. Het verslag dat het vindt, laat ook hier zien.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Sectiekoppen werken ook vanaf het toetsenbord: Tab naar een kop en druk op Enter om het te openen.",
@@ -32659,9 +32774,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klik hier voor meer info",
+              "t": "Verwijzing openen",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sorteren op {alias}",
@@ -32866,16 +32981,16 @@
           }
         },
         "pl": {
-          "file": "d90e2030c3ea",
+          "file": "af2ee06a1f2a",
           "counts": {
             "esri": 33,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -33082,6 +33197,11 @@
               "t": "Nadal utknąłeś? Skontaktuj się z GIS Division i podaj nazwę raportu własności i tę aplikację.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Jeśli ta aplikacja ma pomocnika czatu, można poprosić go o sprawdzenie adresu. Sprawozdanie, które znajduje również pokazuje tutaj.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Nagłówki sekcji działają również z klawiatury: Tab do nagłówka i naciśnij Enter, aby go otworzyć.",
@@ -34074,9 +34194,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Kliknij tutaj, aby uzyskać więcej informacji",
+              "t": "Otwórz link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sortuj według {alias}",
@@ -34281,16 +34401,16 @@
           }
         },
         "pt-br": {
-          "file": "4c781854b5a9",
+          "file": "b7f74a8ed6ad",
           "counts": {
             "esri": 35,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -34497,6 +34617,11 @@
               "t": "Ainda preso? Contate a Divisão GIS e mencione o nome do relatório de propriedade e este aplicativo.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Se este aplicativo tem um ajudante de bate-papo, pode pedir para procurar um endereço. O relatório que ele encontra também mostra aqui.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Os cabeçalhos das seções também funcionam no teclado, Tab para um cabeçalho e pressione Enter para abri-lo.",
@@ -35494,9 +35619,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Clique aqui para mais informações.",
+              "t": "Abrir link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Ordenar por {alias}",
@@ -35701,16 +35826,16 @@
           }
         },
         "pt-pt": {
-          "file": "f5fdb2982877",
+          "file": "006149cc67a2",
           "counts": {
             "esri": 35,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -35917,6 +36042,11 @@
               "t": "Ainda preso? Entre em contato com a Divisão GIS e mencione o nome do Relatório de Propriedade e esta aplicação.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Se esta aplicação tiver um assistente de chat, pode pedir-lhe para procurar um endereço. O relatório que encontra também mostra aqui.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Os cabeçalhos das secções também funcionam a partir do teclado: Tab para um cabeçalho e pressione Enter para o abrir.",
@@ -36909,9 +37039,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Clique aqui para mais informações",
+              "t": "Abrir link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Ordenar por {alias}",
@@ -37116,16 +37246,16 @@
           }
         },
         "ro": {
-          "file": "220055617648",
+          "file": "00d525c295b3",
           "counts": {
             "esri": 34,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -37332,6 +37462,11 @@
               "t": "Încă blocat? Contactați divizia GIS și menționați numele raportului de proprietate și această aplicație.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "În cazul în care această aplicație are un ajutor de chat, puteți cere să caute o adresă. Raportul pe care îl găseşte arată şi aici.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Capitolele secţiunii funcţionează şi de la tastatură: Tab la o poziţie şi apăsaţi Enter pentru a o deschide.",
@@ -38324,9 +38459,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Faceți clic aici pentru mai multe informații",
+              "t": "Deschide legătura",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sortează după {alias}",
@@ -38531,16 +38666,16 @@
           }
         },
         "ru": {
-          "file": "2fb58aeb9635",
+          "file": "6ab28aa8ff91",
           "counts": {
             "esri": 36,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -38747,6 +38882,11 @@
               "t": "Все еще застрял? Свяжитесь с отделом ГИС и укажите название отчета о собственности и это приложение.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Если в этом приложении есть помощник чата, вы можете попросить его найти адрес. Отчет, который он находит, также показывает здесь.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Заголовки разделов также работают с клавиатуры: вкладка в заголовок и нажмите Enter, чтобы открыть его.",
@@ -39739,9 +39879,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Нажмите здесь для получения дополнительной информации",
+              "t": "Открытая ссылка",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Сортировать по {alias}",
@@ -39946,16 +40086,16 @@
           }
         },
         "sk": {
-          "file": "e2b43cf29d2f",
+          "file": "4bb1606b32b5",
           "counts": {
             "esri": 32,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -40162,6 +40302,11 @@
               "t": "Stále zaseknutý? Kontaktujte Divíziu GIS a uveďte názov správy o nehnuteľnosti a túto aplikáciu.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Ak má táto aplikácia pomocníka chatu, môžete ju požiadať o nájdenie adresy. Správa, ktorú nájde, tu tiež ukazuje.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Sekcia nadpisy práce z klávesnice taky: Tab na nadpis a stlačte Enter otvoriť.",
@@ -41159,9 +41304,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Kliknite tu pre viac informácií",
+              "t": "Otvoriť odkaz",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Triediť podľa {alias}",
@@ -41366,16 +41511,16 @@
           }
         },
         "sl": {
-          "file": "a9956ce66038",
+          "file": "456131215faa",
           "counts": {
             "esri": 36,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -41582,6 +41727,11 @@
               "t": "Še vedno obtičal? Kontaktirajte oddelek GIS in omenite ime poročila o lastništvu in to aplikacijo.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Če ima ta aplikacija pomočnika za klepet, ga lahko prosite, da poišče naslov. Poročilo, ki ga najde, kaže tudi tukaj.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Naslovi razdelka delujejo tudi iz tipkovnice: Tab v naslov in pritisnite Enter, da ga odprete.",
@@ -42574,9 +42724,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Kliknite tukaj za več informacij",
+              "t": "Odpri povezavo",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Razvrsti po {alias}",
@@ -42781,16 +42931,16 @@
           }
         },
         "sr": {
-          "file": "e6ad968ced01",
+          "file": "aa87f069d7d1",
           "counts": {
             "esri": 35,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 275,
+            "machine": 276,
             "stale": 0,
-            "missing": 7
+            "missing": 6
           },
           "entries": {
             "_widgetLabel": {
@@ -42997,6 +43147,11 @@
               "t": "- Kontaktirajte GIS odjel i spomenite ime Imovinskog izvještaja i ovu aplikaciju.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Ako ova aplikacija ima pomagača za čavrljanje, možete je zamoliti da potraži adresu. Izveštaj koji nalazi takođe pokazuje ovde.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Naslovi sekcije takođe rade sa tastature: Tab na naslov i pritisnite Enter da ga otvorite.",
@@ -43969,9 +44124,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klikni ovde za više informacija",
+              "t": "Otvori link",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sortiraj po {alias}",
@@ -44171,16 +44326,16 @@
           }
         },
         "sv": {
-          "file": "b85bec1254d0",
+          "file": "4cd70efc3e19",
           "counts": {
             "esri": 33,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 282,
+            "machine": 283,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -44387,6 +44542,11 @@
               "t": "Fortfarande fast? Kontakta GIS Division och nämn Property Report-namnet och den här appen.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Om den här appen har en chatthjälpare kan du be den att leta upp en adress. Rapporten som den finner visar också här.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Avsnittsrubriker fungerar också från tangentbordet: Tab to a heading and press Enter to open it.",
@@ -45384,9 +45544,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Klicka här för mer info",
+              "t": "Öppen länk",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sort by {alias}",
@@ -45596,16 +45756,16 @@
           }
         },
         "th": {
-          "file": "c891f52a6dc4",
+          "file": "86522e188e1c",
           "counts": {
             "esri": 35,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -45812,6 +45972,11 @@
               "t": "ยังติดอยู่อีกเหรอ? ติดต่อแผนก GIS และพูดถึงชื่อรายงานคุณสมบัติและแอพนี้",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "ถ้าแอพนี้ มีผู้ช่วยแชท คุณสามารถขอให้มันค้นหาที่อยู่ได้ รายงาน ที่ พบ ก็ แสดง ไว้ ใน ที่ นี้ ด้วย.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "หัวข้องานจากคีย์บอร์ดด้วย: Tab ไปยังหัวเรื่อง และกด enter เพื่อเปิดมัน",
@@ -46809,9 +46974,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "คลิกที่นี่เพื่อดูข้อมูลเพิ่มเติม",
+              "t": "เปิดลิงก์",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "เรียงลําดับตาม {alias}",
@@ -47016,16 +47181,16 @@
           }
         },
         "tr": {
-          "file": "42140310162d",
+          "file": "e987b6ab8952",
           "counts": {
             "esri": 32,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -47232,6 +47397,11 @@
               "t": "Hala sıkıştı? GIS Bölüm ile iletişime geçin ve Gayrimenkul Raporu adını ve bu uygulamayı anlatın.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Bu uygulama bir sohbet yardımcısı varsa, bir adresi aramak için isteyebilirsiniz. Burada bulduğu rapor da gösteriyor.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Bölüm ayrıca klavyeden çalışıyor: Bir başlık ve basına Tab açın.",
@@ -48229,9 +48399,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Daha fazla bilgi için buraya tıklayın",
+              "t": "Açık bağlantı",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sort by Sort by Sort {alias}",
@@ -48436,16 +48606,16 @@
           }
         },
         "zh-cn": {
-          "file": "2d339f6adb3e",
+          "file": "e58790f26367",
           "counts": {
             "esri": 35,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -48652,6 +48822,11 @@
               "t": "还卡住了? 联系GIS司,并提到财产报告名称和这个应用程序。",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "如果该应用程序有聊天帮助器,您可以要求它查找地址. 报告也显示在这里。",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "区域标题也从键盘工作:Tab到标题并按 Enter 打开。",
@@ -49649,9 +49824,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "点击这里获取更多信息",
+              "t": "打开链接",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "排序为 {alias}",
@@ -49856,16 +50031,16 @@
           }
         },
         "uk": {
-          "file": "8e2683677810",
+          "file": "5f7a0a7ee127",
           "counts": {
             "esri": 36,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -50072,6 +50247,11 @@
               "t": "Натюрморт? Зв'язатися з відділом ГІС та згадувати ім'я Звіту про майно та цей додаток.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Якщо це додаток має помічник чату, ви можете попросити його шукати адресу. Доповіді можна ознайомитися тут.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Розділ заголовки роботи з клавіатури теж: Вкладка на заголовок і натисніть кнопку Enter, щоб відкрити його.",
@@ -51064,9 +51244,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Натисніть тут для отримання додаткової інформації",
+              "t": "Відкрити посилання",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Сортувати за {alias}",
@@ -51271,16 +51451,16 @@
           }
         },
         "vi": {
-          "file": "7906b5898391",
+          "file": "6795085d3c99",
           "counts": {
             "esri": 36,
             "esri-check": 0,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 280,
+            "machine": 281,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -51487,6 +51667,11 @@
               "t": "Vẫn kẹt à? Liên lạc với đơn vị GIS và đề cập đến tên của báo cáo tài sản và ứng dụng này.",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "Nếu ứng dụng này có trợ lý chat, bạn có thể yêu cầu nó tìm địa chỉ. Báo cáo mà nó tìm thấy cũng hiển thị ở đây.",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "Mục tiêu hoạt động cũng từ bàn phím: Tab tới tiêu đề rồi nhấn Enter để mở nó.",
@@ -52479,9 +52664,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "Nhấn vào đây để biết thêm thông tin",
+              "t": "Mở liên kết",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "Sắp xếp theo {alias}",
@@ -52686,16 +52871,16 @@
           }
         },
         "zh-hk": {
-          "file": "e8dd6b790c25",
+          "file": "f58070135b65",
           "counts": {
             "esri": 34,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -52902,6 +53087,11 @@
               "t": "還卡著? 聯繫GIS司,提到財產報告名和這個應用程式。",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "如果此應用程式有聊天助手, 您可以要求它查查地址 。 它發現的報告也在這裡。",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "片段標題也從鍵盤工作 : Tab 到一個標題, 按 Enter 來開啟它 。",
@@ -53899,9 +54089,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "點擊這裡以获取更多信息",
+              "t": "開啟連結",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "排序 {alias}",
@@ -54106,16 +54296,16 @@
           }
         },
         "zh-tw": {
-          "file": "e8dd6b790c25",
+          "file": "f58070135b65",
           "counts": {
             "esri": 34,
             "esri-check": 1,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 281,
+            "machine": 282,
             "stale": 0,
-            "missing": 1
+            "missing": 0
           },
           "entries": {
             "_widgetLabel": {
@@ -54322,6 +54512,11 @@
               "t": "還卡著? 聯繫GIS司,提到財產報告名和這個應用程式。",
               "src": "machine",
               "h": "60ec7b31e57d"
+            },
+            "helpTipsAi": {
+              "t": "如果此應用程式有聊天助手, 您可以要求它查查地址 。 它發現的報告也在這裡。",
+              "src": "machine",
+              "h": "a5ff776d036c"
             },
             "helpTips1": {
               "t": "片段標題也從鍵盤工作 : Tab 到一個標題, 按 Enter 來開啟它 。",
@@ -55319,9 +55514,9 @@
               "h": "8d2ad51e593c"
             },
             "clickHereForMoreInfo": {
-              "t": "點擊這裡以获取更多信息",
+              "t": "開啟連結",
               "src": "machine",
-              "h": "ff4514dbea82"
+              "h": "d2de1a2831e7"
             },
             "sortByAlias": {
               "t": "排序 {alias}",
@@ -55528,7 +55723,7 @@
       }
     },
     "setting": {
-      "en": "762b4795e930",
+      "en": "8707c6e530cd",
       "keys": 1177,
       "hashes": {
         "pleaseSelectAnImageFilePng": "bc48712f5074",
@@ -56154,7 +56349,7 @@
         "clickFetchFieldsToLoadAvailable": "cc0b7b65a959",
         "iso20240101": "0b787e823f5b",
         "linkText": "fe76219a3486",
-        "clickHere": "0049f8894e41",
+        "clickHere": "d2de1a2831e7",
         "prependABaseUrlToThe": "2143e1e7bac3",
         "hideThisColumnWhenAllValues": "c9613b39fc1a",
         "addRelatedTable": "8ab55befdcd0",
@@ -56711,16 +56906,16 @@
       },
       "locales": {
         "ar": {
-          "file": "43df3dd07055",
+          "file": "59c7f150104e",
           "counts": {
             "esri": 129,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -59384,9 +59579,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "انقر هنا",
+              "t": "وصلة مفتوحة",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Prepend a base URL to the field value",
@@ -61643,6 +61838,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat actions",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "(ب) يُقدم تقرير عن عنوان \" AI Chat (beta) of Experience Builder 1.22 ويقرأ التقرير على الشاشة. A short summary of the report, including field values, is sent to the AI service your organization uses for AI Chat. احتياجات (آي تشات) إلى التطبيق والمستعملين الموقّعين الذين يتمتعون بامتيازات آي. خارج عن طريق التقصير.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "فيلد نام",
               "src": "machine",
@@ -61916,16 +62121,16 @@
           }
         },
         "bg": {
-          "file": "df1dbb94997a",
+          "file": "4e06d320831f",
           "counts": {
             "esri": 131,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1036,
+            "machine": 1038,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -64584,9 +64789,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Кликнете тук",
+              "t": "Отваряне на връзка",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Преподаване на база URL към стойността на полето",
@@ -66843,6 +67048,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat действия",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Позволява на AI Chat (бета) на Experience Builder 1.22 да направи доклад за адрес и да прочете доклада на екрана. Кратко резюме на доклада, включително полеви стойности, се изпраща на AI услугата, която вашата организация използва за AI чат. Има нужда от AI чат включен за приложението и записани потребители с AI привилегии. По подразбиране.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Поле",
               "src": "machine",
@@ -67111,16 +67326,16 @@
           }
         },
         "bs": {
-          "file": "e8ff3ac50bd5",
+          "file": "ad0667962d39",
           "counts": {
             "esri": 130,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1029,
+            "machine": 1031,
             "stale": 0,
-            "missing": 11
+            "missing": 9
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -69744,9 +69959,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Kliknite ovdje",
+              "t": "Otvori link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Pripremite bazni URL na vrijednost polja",
@@ -72003,6 +72218,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI akcije čavrljanja",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Pušta AI Chat (beta) Iskustvenog graditelja 1.22 da pokrene izvještaj za adresu i pročita izvještaj na ekranu. Kratki sažetak izvještaja, uključujući vrijednosti polja, šalje se na AI servis koji vaša organizacija koristi za AI Chat. Potrebno je uključiti AI Chat za aplikaciju i upisane korisnike s AI privilegijama.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "PoljeName",
               "src": "machine",
@@ -72271,16 +72496,16 @@
           }
         },
         "ca": {
-          "file": "8d001572b07a",
+          "file": "7a1729494f6a",
           "counts": {
             "esri": 123,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1042,
+            "machine": 1044,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -74959,9 +75184,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Cliqueu aquí",
+              "t": "Obre l' enllaç",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Preposa un URL base al valor del camp",
@@ -77223,6 +77448,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Accions de xat de la IA",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Permet al xat AI (beta) del constructor d' experiència 1. 2 executa un informe per a una adreça i llegeix l' informe a la pantalla. Un resum curt de l' informe, incloent valors de camp, s' envien al servei IA, la vostra organització usa per al xat AI. Necessita un xat de la IA activat per a l' aplicació i els usuaris signats amb privilegis d' IA. Inactiu per omissió.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "CampName",
               "src": "machine",
@@ -77496,16 +77731,16 @@
           }
         },
         "cs": {
-          "file": "fb6938f5b77d",
+          "file": "eae29465d8bc",
           "counts": {
             "esri": 128,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1037,
+            "machine": 1039,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -80169,9 +80404,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klikněte zde",
+              "t": "Otevřít odkaz",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Předložit základní URL na hodnotu pole",
@@ -82428,6 +82663,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat akce",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Umožňuje AI Chat (beta) z Experience Builder 1.22 spustit zprávu pro adresu a přečíst zprávu na obrazovce. Krátký přehled zprávy, včetně hodnot pole, je zaslán do služby AI vaše organizace používá pro AI Chat. Potřebuje AI Chat zapnutý pro aplikaci a signed- u uživatelů s AI výsadami. Vypnuto.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Název pole",
               "src": "machine",
@@ -82696,16 +82941,16 @@
           }
         },
         "da": {
-          "file": "eb1f257581c6",
+          "file": "a0b850c162eb",
           "counts": {
             "esri": 128,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1042,
+            "machine": 1044,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -85389,9 +85634,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klik her",
+              "t": "Åbn link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Indsæt en base- URL til feltværdien",
@@ -87653,6 +87898,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat-handlinger",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Lader AI Chat (beta) af Experience Builder 1.22 køre en rapport for en adresse og læse rapporten på skærmen. Et kort resumé af rapporten, herunder feltværdier, sendes til AI service din organisation bruger for AI Chat. Har brug for AI Chat tændt for app 'en og signeret-i brugere med AI privilegier. Fra som standard.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "FieldName",
               "src": "machine",
@@ -87921,16 +88176,16 @@
           }
         },
         "de": {
-          "file": "acefb06a2645",
+          "file": "38e603e044f9",
           "counts": {
             "esri": 127,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1043,
+            "machine": 1045,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -90619,9 +90874,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klick hier",
+              "t": "Offener Link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Vorgeben einer Basis-URL an den Feldwert",
@@ -92883,6 +93138,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat Aktionen",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Ermöglicht dem AI Chat (Beta) von Experience Builder 1.22, einen Bericht für eine Adresse auszuführen und den Bericht auf dem Bildschirm zu lesen. Eine kurze Zusammenfassung des Berichts, einschließlich Feldwerten, wird an den KI-Dienst gesendet, den Ihre Organisation für AI Chat verwendet. Benötigt ki-chat für die app eingeschaltet und angemeldete benutzer mit ki-privilegien. Standardmäßig ausgeschaltet.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Feldname",
               "src": "machine",
@@ -93151,16 +93416,16 @@
           }
         },
         "el": {
-          "file": "74b7c2f7691d",
+          "file": "193cfc9645ad",
           "counts": {
             "esri": 133,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1036,
+            "machine": 1038,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -95819,9 +96084,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Κάντε κλικ εδώ",
+              "t": "Άνοιγμα δεσμού",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Προεπιλογή ενός URL βάσης στην τιμή πεδίου",
@@ -98078,6 +98343,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Ενέργειες AI Chat",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Αφήνει το AI Chat (beta) του Experience Builder 1.22 να τρέξει μια αναφορά για μια διεύθυνση και να διαβάσει την αναφορά στην οθόνη. Μια σύντομη περίληψη της έκθεσης, συμπεριλαμβανομένων των τιμών πεδίου, αποστέλλεται στην υπηρεσία AI που χρησιμοποιεί ο οργανισμός σας για AI Chat. Χρειάζεται AI Chat ενεργοποιημένο για την εφαρμογή και τους συνδεδεμένους χρήστες με δικαιώματα AI. Από προεπιλογή.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "ΠεδίοName",
               "src": "machine",
@@ -98346,16 +98621,16 @@
           }
         },
         "es": {
-          "file": "d15a7a1866e2",
+          "file": "245acc2f9253",
           "counts": {
             "esri": 131,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1039,
+            "machine": 1041,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -101029,9 +101304,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Haga clic aquí",
+              "t": "Enlace abierto",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Prependiendo una URL base al valor de campo",
@@ -103288,6 +103563,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat actions",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Permite que el chat de AI (beta) de Experience Builder 1.22 ejecute un informe para una dirección y lea el informe en pantalla. Un breve resumen del informe, incluyendo los valores de campo, se envía al servicio AI que su organización utiliza para AI Chat. Necesidades AI Chat encendido para la aplicación y usuarios firmados con privilegios AI. Por defecto.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "FieldName",
               "src": "machine",
@@ -103556,16 +103841,16 @@
           }
         },
         "et": {
-          "file": "46565e2a2b34",
+          "file": "5cc45b6baf71",
           "counts": {
             "esri": 122,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1042,
+            "machine": 1044,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -106249,9 +106534,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klõpsa siia",
+              "t": "Ava link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Baas- URL- i ettevalmistamine välja väärtuseks",
@@ -108513,6 +108798,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Vestlustoimingud",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Võimaldab kogemuse ehitaja 1.22 AI-vestlusel (beeta) käivitada aadressi aruande ja lugeda aruannet ekraanil. Aruande lühikokkuvõte, sealhulgas väljaväärtused, saadetakse AI-teenusele, mida teie organisatsioon kasutab AI-vestluse jaoks. Vajab AI Chat sisse lülitatud app ja sisse logitud kasutajad AI privileege. Vaikimisi väljas.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Välinimi",
               "src": "machine",
@@ -108781,16 +109076,16 @@
           }
         },
         "fi": {
-          "file": "0ca99c31d21b",
+          "file": "7481d31520dc",
           "counts": {
             "esri": 134,
             "esri-check": 5,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1034,
+            "machine": 1036,
             "stale": 0,
-            "missing": 4
+            "missing": 2
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -111439,9 +111734,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klikkaa tästä",
+              "t": "Avoin linkki",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Valmistele perus URL kenttäarvoon",
@@ -113698,6 +113993,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Tekoälykeskustelun toiminnot",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Antaa Experience Builder 1.22:n tekoälykeskustelun (beta) tehdä raportin osoitteesta ja lukea raportin näytöllä. Lyhyt yhteenveto raportista, mukaan lukien kenttäarvot, lähetetään tekoälypalveluun, jota organisaatiosi käyttää tekoälykeskusteluun. Tarvitsee AI Chat päälle sovelluksen ja kirjautuneet käyttäjät tekoälyoikeudet. Poissa oletusarvoisesti.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Kentän nimi",
               "src": "machine",
@@ -113966,16 +114271,16 @@
           }
         },
         "fr": {
-          "file": "d57947f31f6d",
+          "file": "52bc308c5c61",
           "counts": {
             "esri": 128,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1044,
+            "machine": 1046,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -116664,9 +116969,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Cliquez ici",
+              "t": "Ouvrir le lien",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Prépendre une URL de base à la valeur du champ",
@@ -118928,6 +119233,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Actions de chat AI",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Permet à l'IA Chat (beta) de Experience Builder 1.22 d'exécuter un rapport pour une adresse et de lire le rapport à l'écran. Un bref résumé du rapport, y compris les valeurs de champ, est envoyé au service AI que votre organisation utilise pour le chat AI. Besoins AI Chat activé pour l'application et les utilisateurs connectés avec des privilèges AI. Arrêt par défaut.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Nom du champ",
               "src": "machine",
@@ -119201,16 +119516,16 @@
           }
         },
         "he": {
-          "file": "422472f17c31",
+          "file": "714797f22aec",
           "counts": {
             "esri": 128,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -121874,9 +122189,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "לחצו כאן",
+              "t": "קישור פתוח",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "הצגת כתובת בסיס לערך השדה",
@@ -124133,6 +124448,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat פעולות",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "מאפשר ל- AI Chat (beta) של יוצר ניסיון 1.22 לנהל דוח עבור כתובת ולקרוא את הדו\"ח על המסך. סיכום קצר של הדו\"ח, כולל ערכי שדה, נשלח לשירות AI הארגון שלך משתמש ב- AI Chat. יש צורך ב- AI צ'אט מופעל עבור האפליקציה וחתומה של משתמשים עם זכויות AI. על ידי ברירת מחדל.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "שם שדה",
               "src": "machine",
@@ -124406,16 +124731,16 @@
           }
         },
         "hr": {
-          "file": "fce1497b2f57",
+          "file": "81b8ebf569df",
           "counts": {
             "esri": 130,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1035,
+            "machine": 1037,
             "stale": 0,
-            "missing": 5
+            "missing": 3
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -127064,9 +127389,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klikni ovdje",
+              "t": "Otvori poveznicu",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Pripremite osnovni URL na vrijednost polja",
@@ -129328,6 +129653,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI akcije čavrljanja",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Dozvoljava AI Chat (beta) Iskustvenog graditelja 1.22 pokrenuti izvješće za adresu i pročitati izvješće na zaslonu. Kratki sažetak izvješća, uključujući vrijednosti polja, šalje se na AI uslugu koju vaša organizacija koristi za AI Chat. Potrebno je AI Chat uključen za aplikaciju i potpisani korisnici s AI privilegijama.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Name",
               "src": "machine",
@@ -129596,16 +129931,16 @@
           }
         },
         "hu": {
-          "file": "e000e2781335",
+          "file": "9079c9737ee5",
           "counts": {
             "esri": 132,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1036,
+            "machine": 1038,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -132264,9 +132599,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Kattintson ide",
+              "t": "Megnyitás",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Az URL alapértékének a mező értékéig történő elküldése",
@@ -134523,6 +134858,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat akciók",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Lehetővé teszi, hogy az AI Chat (béta) Experience Builder 1.22 futtasson egy jelentést egy címet, és olvassa el a jelentést a képernyőn. A jelentés rövid összefoglalását, beleértve a mező értékeket, elküldjük a MI szolgáltatás a szervezet használ AI Chat. Szükség AI Chat bekapcsolva az alkalmazás és aláírja a felhasználók AI jogosultságokkal. Alapértelmezés szerint kikapcsolva.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "FieldName",
               "src": "machine",
@@ -134791,16 +135136,16 @@
           }
         },
         "id": {
-          "file": "45f58aa50b81",
+          "file": "77ae4cc42258",
           "counts": {
             "esri": 124,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1044,
+            "machine": 1046,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -137489,9 +137834,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klik di sini",
+              "t": "Buka tautan",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Tambahkan URL dasar ke nilai ruas",
@@ -139753,6 +140098,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Aksi Percakapan AI",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Memungkinkan Al Chat (beta) Pembangunan Pengalaman 1.22 menjalankan laporan untuk alamat dan membaca laporan di layar. Ringkasan singkat laporan, termasuk nilai-nilai lapangan, dikirim ke layanan AI yang digunakan oleh organisasi Anda untuk AI Chat. Kebutuhan AI Chat dinyalakan untuk aplikasi dan penandatanganan pengguna dengan hak AI. Off secara default.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Nama FieldName",
               "src": "machine",
@@ -140026,16 +140381,16 @@
           }
         },
         "it": {
-          "file": "1b17990cf5b8",
+          "file": "0db7464c2464",
           "counts": {
             "esri": 127,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1037,
+            "machine": 1039,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -142699,9 +143054,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Clicca qui",
+              "t": "Apri il link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Prependere un URL di base al valore del campo",
@@ -144958,6 +145313,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Azioni di chat",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Consente all'AI Chat (beta) di Experience Builder 1.22 di eseguire un rapporto per un indirizzo e leggere il rapporto sullo schermo. Un breve riassunto del rapporto, compresi i valori di campo, viene inviato al servizio AI che la vostra organizzazione utilizza per AI Chat. Ha bisogno di AI Chat attivato per l'applicazione e gli utenti firmati con privilegi AI. Per impostazione predefinita.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Nome di campo",
               "src": "machine",
@@ -145226,16 +145591,16 @@
           }
         },
         "ja": {
-          "file": "40a68c1a55af",
+          "file": "e1552c89c915",
           "counts": {
             "esri": 129,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -147899,9 +148264,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "詳しくはこちら",
+              "t": "サイトマップ",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "フィールド値にベースURLを準備する",
@@ -150158,6 +150523,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AIチャットアクション",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "体験ビルダー1.22のAIチャット(ベータ)がアドレスのレポートを実行し、画面上のレポートを読み込みます。 フィールド値を含むレポートの要約は、AIチャットのAIサービスに送信されます。 AIチャットは、アプリや署名付きユーザー向けに、AI特権を付与しました。 デフォルトでオフ。",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "フィールド名",
               "src": "machine",
@@ -150431,16 +150806,16 @@
           }
         },
         "ko": {
-          "file": "08e687741416",
+          "file": "920990b38bf8",
           "counts": {
             "esri": 130,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -153104,9 +153479,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "자주 묻는 질문",
+              "t": "관련 링크",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "필드 값에 기본 URL을 Prepend",
@@ -155363,6 +155738,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI 채팅 작업",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Experience Builder 1.22의 AI Chat (beta)가 주소에 대한 보고서를 실행하고 화면에 보고서를 읽습니다. 이 보고서의 짧은 요약, 필드 값 포함, AI 서비스에 전송됩니다. 조직은 AI 채팅에 사용됩니다. AI Chat이 앱을 켜고 AI 특권을 가진 서명된 사용자를 허용합니다. 기본값으로.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "필드 이름",
               "src": "machine",
@@ -155636,16 +156021,16 @@
           }
         },
         "lt": {
-          "file": "6e2cd4329ba8",
+          "file": "693e9cd3dc7c",
           "counts": {
             "esri": 128,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1036,
+            "machine": 1038,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -158304,9 +158689,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Spauskite čia",
+              "t": "Atvira nuoroda",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Rodyti pagrindinį URL į lauko reikšmę",
@@ -160563,6 +160948,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Pokalbio veiksmai",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Leidžia AI Pokalbis (beta) Patirtis Builder 1.22 paleisti ataskaitą adresą ir skaityti ataskaitą ekrane. Trumpa ataskaitos santrauka, įskaitant lauko reikšmes, siunčiama PG tarnybai, kurią organizacija naudoja PG pokalbiui. Reikia AI Pokalbis įjungtas app ir signed- vartotojams su AI privilegijas. Pagal nutylėjimą.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Failo vardas",
               "src": "machine",
@@ -160831,16 +161226,16 @@
           }
         },
         "lv": {
-          "file": "b878d9c93a2f",
+          "file": "e27eb5816032",
           "counts": {
             "esri": 127,
             "esri-check": 12,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1032,
+            "machine": 1034,
             "stale": 0,
-            "missing": 6
+            "missing": 4
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -163489,9 +163884,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Spiediet šeit",
+              "t": "Atvērt saiti",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Pievienot lauka URL lauka vērtībai",
@@ -165738,6 +166133,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Tērzēšanas darbības",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Lets AI Chat (beta) Experience Builder 1.22 palaist ziņojumu adresi un izlasīt ziņojumu uz ekrāna. Īss ziņojuma kopsavilkums, ieskaitot lauka vērtības, tiek nosūtīts uz AI pakalpojumu jūsu organizācija izmanto AI Chat. Nepieciešams AI Chat ieslēgts lietotnei un pierakstījies lietotājiem ar AI privilēģijām. Pēc noklusējuma izslēgts.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "LauksName",
               "src": "machine",
@@ -166006,16 +166411,16 @@
           }
         },
         "no": {
-          "file": "5ae56ef7ebce",
+          "file": "55e2c85bbd1c",
           "counts": {
             "esri": 128,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1040,
+            "machine": 1042,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -168694,9 +169099,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klikk her",
+              "t": "Åpne lenke",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Legg en base URL til feltverdien",
@@ -170953,6 +171358,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat handlinger",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "La AI Chat (beta) av Experience Builder 1.22 kjøre en rapport for en adresse og lese rapporten på skjermen. En kort sammendrag av rapporten, inkludert feltverdier, sendes til AI-tjenesten organisasjonen bruker til AI Chat. Trenger AI Chat slått på for appen og logget inn brukere med AI-privilegier. Av som standard.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "FeltName",
               "src": "machine",
@@ -171221,16 +171636,16 @@
           }
         },
         "nl": {
-          "file": "af693ba7126f",
+          "file": "e3311c7dae8d",
           "counts": {
             "esri": 127,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1040,
+            "machine": 1042,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -173904,9 +174319,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klik hier",
+              "t": "Verwijzing openen",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Een basis-URL aan het veld toevoegen",
@@ -176163,6 +176578,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat acties",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Laat de AI Chat (beta) van Experience Builder 1.22 een rapport uitvoeren voor een adres en lees het rapport op het scherm. Een korte samenvatting van het rapport, inclusief veldwaarden, wordt verzonden naar de AI service die uw organisatie gebruikt voor AI Chat. Behoefte aan AI Chat ingeschakeld voor de app en ingelogde gebruikers met AI privileges. Standaard uit.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Veldnaam",
               "src": "machine",
@@ -176436,16 +176861,16 @@
           }
         },
         "pl": {
-          "file": "8728a6dd8da8",
+          "file": "3e50ca9da1bb",
           "counts": {
             "esri": 129,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -179114,9 +179539,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Kliknij tutaj",
+              "t": "Otwórz link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Wypłać bazowy adres URL do wartości pola",
@@ -181373,6 +181798,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Działania AI Chat",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Pozwala AI Chat (beta) z Experience Builder 1.22 uruchomić raport na adres i przeczytać raport na ekranie. Krótkie podsumowanie raportu, w tym wartości pola, jest wysyłane do usługi AI Twoja organizacja wykorzystuje dla AI Chat. Potrzebny jest czat AI włączony dla aplikacji i signed- w użytkownikach z uprawnieniami AI. Domyślnie wyłączone.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "FieldName",
               "src": "machine",
@@ -181641,16 +182076,16 @@
           }
         },
         "pt-br": {
-          "file": "34da92ce7257",
+          "file": "cd2ce222bbf7",
           "counts": {
             "esri": 131,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1040,
+            "machine": 1042,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -184329,9 +184764,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Clique aqui.",
+              "t": "Abrir link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Prepare uma URL base para o valor do campo",
@@ -186588,6 +187023,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI ações de bate-papo",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Deixa o AI Chat (beta) do Experience Builder 1.22 executar um relatório para um endereço e ler o relatório na tela. Um breve resumo do relatório, incluindo valores de campo, é enviado para o serviço de IA que sua organização usa para o AI Chat. Precisa do AI Chat ligado para o aplicativo e usuários com privilégios de IA. Desligado por padrão.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "CampoName",
               "src": "machine",
@@ -186856,16 +187301,16 @@
           }
         },
         "pt-pt": {
-          "file": "fd8da3bd6f3b",
+          "file": "ac08dee12097",
           "counts": {
             "esri": 125,
             "esri-check": 11,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1039,
+            "machine": 1041,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -189539,9 +189984,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Clique aqui",
+              "t": "Abrir link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Preparar um URL base para o valor do campo",
@@ -191798,6 +192243,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Acções do AI Chat",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Permite que o AI Chat (beta) do Experience Builder 1.22 execute um relatório para um endereço e leia o relatório na tela. Um breve resumo do relatório, incluindo os valores de campo, é enviado para o serviço de IA que sua organização usa para o AI Chat. Precisa do AI Chat ativado para o aplicativo e usuários conectados com privilégios de IA. Desligado por omissão.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "CampoName",
               "src": "machine",
@@ -192066,16 +192521,16 @@
           }
         },
         "ro": {
-          "file": "725b87bb01bc",
+          "file": "42c014e1385f",
           "counts": {
             "esri": 126,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1040,
+            "machine": 1042,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -194739,9 +195194,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Click aici",
+              "t": "Deschide legătura",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Prepend un URL de bază la valoarea câmpului",
@@ -197008,6 +197463,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Acţiuni Al Chat",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Lets AI Chat (beta) of Experience Builder 1.22 rulați un raport pentru o adresă și citiți raportul pe ecran. Un scurt rezumat al raportului, inclusiv valorile câmpului, este trimis serviciului AI pe care organizația dumneavoastră îl folosește pentru AI Chat. Are nevoie de Al Chat pornit pentru aplicația și a semnat-in utilizatori cu privilegii AI. Off în mod implicit.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Denumire câmp",
               "src": "machine",
@@ -197281,16 +197746,16 @@
           }
         },
         "ru": {
-          "file": "3e2e121c0ee5",
+          "file": "7dc2ede11653",
           "counts": {
             "esri": 124,
             "esri-check": 14,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1037,
+            "machine": 1039,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -199949,9 +200414,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Нажмите здесь",
+              "t": "Открытая ссылка",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Приготовьте базовый URL к значению поля",
@@ -202208,6 +202673,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Чатовые действия",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Позволяет AI Chat (бета) Experience Builder 1.22 запускать отчет по адресу и читать отчет на экране. Краткое резюме отчета, включая значения полей, отправляется в службу ИИ, которую ваша организация использует для AI Chat. Нужен AI Chat, включенный для приложения и подписанных пользователей с привилегиями AI. По умолчанию.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Название поля",
               "src": "machine",
@@ -202481,16 +202956,16 @@
           }
         },
         "sk": {
-          "file": "37e67049bd9a",
+          "file": "10e62193320a",
           "counts": {
             "esri": 123,
             "esri-check": 13,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1035,
+            "machine": 1037,
             "stale": 0,
-            "missing": 6
+            "missing": 4
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -205139,9 +205614,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Kliknite tu",
+              "t": "Otvoriť odkaz",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Predpona základnej URL hodnoty poľa",
@@ -207393,6 +207868,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Diskusné akcie",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Umožňuje AI Chat (beta) Experience Builder 1.22 spustiť správu pre adresu a prečítajte si správu na obrazovke. Krátke zhrnutie správy vrátane hodnôt polí je zaslané AI službe, ktorú používa vaša organizácia pre AI Chat. Potrebuje AI chat zapol pre aplikáciu a prihlásených užívateľov s AI oprávneniami. Vypnúť štandardne.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Názov poľa",
               "src": "machine",
@@ -207671,16 +208156,16 @@
           }
         },
         "sl": {
-          "file": "725a8fb30cfc",
+          "file": "20c552b05a02",
           "counts": {
             "esri": 136,
             "esri-check": 2,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1033,
+            "machine": 1035,
             "stale": 0,
-            "missing": 6
+            "missing": 4
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -210329,9 +210814,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Kliknite tukaj",
+              "t": "Odpri povezavo",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Pripravite osnovni URL za vrednost polja",
@@ -212583,6 +213068,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Dejanja AI za klepet",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Omogoča AI klepet (beta) Experience Builder 1.22 teči poročilo za naslov in preberite poročilo na zaslonu. Kratek povzetek poročila, vključno s terenskimi vrednostmi, se pošlje AI službi, ki jo vaša organizacija uporablja za AI Chat. Potrebuje AI Chat vključen za aplikacijo in prijavljeni uporabniki z AI privilegiji. Privzeto izključeno.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "PoljeName",
               "src": "machine",
@@ -212851,16 +213346,16 @@
           }
         },
         "sr": {
-          "file": "75858e2c0161",
+          "file": "fdb5e7ca14d9",
           "counts": {
             "esri": 133,
             "esri-check": 3,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1039,
+            "machine": 1041,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -215529,9 +216024,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klikni ovde.",
+              "t": "Otvori link",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Prepend a base URL to the field value",
@@ -217793,6 +218288,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI chat akcije",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Omogućava da AI Chat (beta) Iskustvenog graditelja 1.22 pokrene izveštaj za adresu i pročita izveštaj na ekranu. Kratak sažetak izveštaja, uključujući vrednosti polja, šalje se na AI servis koji vaša organizacija koristi za AI Chat. Potrebno je da se AI Chat uključi za aplikaciju i da se korisnici upišu sa AI privilegijama.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "ПољеName",
               "src": "machine",
@@ -218061,16 +218566,16 @@
           }
         },
         "sv": {
-          "file": "1eeed51c0190",
+          "file": "6c00c637e339",
           "counts": {
             "esri": 124,
             "esri-check": 7,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1044,
+            "machine": 1046,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -220759,9 +221264,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Klicka här",
+              "t": "Öppen länk",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Förbered en bas URL till fältvärdet",
@@ -223023,6 +223528,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat åtgärder",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Låt AI Chat (beta) av Experience Builder 1.22 köra en rapport för en adress och läsa rapporten på skärmen. En kort sammanfattning av rapporten, inklusive fältvärden, skickas till AI-tjänsten som din organisation använder för AI Chat. Behov AI Chat aktiveras för appen och signerade användare med AI-privilegier. Av som standard.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "FieldName",
               "src": "machine",
@@ -223296,16 +223811,16 @@
           }
         },
         "th": {
-          "file": "98e2836962ef",
+          "file": "78799986b376",
           "counts": {
             "esri": 128,
             "esri-check": 9,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -225969,9 +226484,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "คลิกที่นี่",
+              "t": "เปิดลิงก์",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "เตรียมที่อยู่ URL พื้นฐานไปยังค่าสนาม",
@@ -228228,6 +228743,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "การกระทํา AI Chart",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "ให้ AI Chart (beta) ของผู้สร้างประสบการณ์ 1.22 ทํารายงานที่อยู่ และอ่านรายงานบนจอ. ข้อสรุปสั้นๆของรายงานนี้ รวมถึงค่าฟิลด์ด้วย ถูกส่งไปบริการ AI ที่ใช้สําหรับ AI Chart ต้องการ AI Chart เพื่อเปิดแอพและสมัครผู้ใช้ด้วยสิทธิ์ AI ปิดโดยปริยาย",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "ช่องข้อมูลName",
               "src": "machine",
@@ -228501,16 +229026,16 @@
           }
         },
         "tr": {
-          "file": "87239daad8f9",
+          "file": "7949be069d96",
           "counts": {
             "esri": 127,
             "esri-check": 10,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -231179,9 +231704,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Click here here here",
+              "t": "Açık bağlantı",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Alan değeri için bir temel URL'yi bıraktı",
@@ -233438,6 +233963,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI Chat eylemleri eylemleri",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "AI Chat (beta) Experience Builder 1.22 bir adres için bir rapor çalıştırın ve ekranda raporu okuyun. Alan değerleri de dahil olmak üzere raporun kısa bir özeti, kuruluşunuzun AI Chat için kullandığı AI hizmetine gönderilir. AI Chat uygulaması için geri döndü ve AI ayrıcalıkları olan kullanıcıları imzaladı. Varsayılan olarak kapalı.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "FieldName",
               "src": "machine",
@@ -233706,16 +234241,16 @@
           }
         },
         "zh-cn": {
-          "file": "5e9520960d36",
+          "file": "4f7543f64b06",
           "counts": {
             "esri": 133,
             "esri-check": 4,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -236379,9 +236914,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "点击这里",
+              "t": "打开链接",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "将一个基础 URL 放在字段值中",
@@ -238638,6 +239173,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "AI 聊天动作",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "让经验构建者1.22的AI Chat(β)运行一个地址报告,并在屏幕上阅读报告. 报告的一个简短摘要,包括字段值,将发送给你们组织使用的AI Chat。 需要 AI Chat 打开该应用程序, 并有 AI 权限的登录用户 。 默认关闭。",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "字段Name",
               "src": "machine",
@@ -238911,16 +239456,16 @@
           }
         },
         "uk": {
-          "file": "543cf18e4f12",
+          "file": "e173476a9d55",
           "counts": {
             "esri": 133,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1036,
+            "machine": 1038,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -241579,9 +242124,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Натисніть тут",
+              "t": "Відкрити посилання",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Попередити базову URL-адресу до значення поля",
@@ -243838,6 +244383,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Дії AI чату",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Давайте AI Чат (beta) конструктора Experience 1.22 запустіть звіт за адресою і прочитайте звіт на екрані. Короткий підсумок доповіді, в тому числі значення поля, надсилається на службу AI, яка використовує для AI чату. Потрібні AI чат перетворилися на додаток і підписані користувачі з привілеїв AI. За замовчуванням.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "Головна",
               "src": "machine",
@@ -244106,16 +244661,16 @@
           }
         },
         "vi": {
-          "file": "3145ba8038bd",
+          "file": "1e6599ac5a86",
           "counts": {
             "esri": 131,
             "esri-check": 6,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -246779,9 +247334,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "Nhấn vào đây",
+              "t": "Mở liên kết",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "Chạy sẵn một địa chỉ URL cơ bản tới giá trị trường",
@@ -249038,6 +249593,16 @@
               "src": "machine",
               "h": "b98aa7b5ff57"
             },
+            "enableAiChatActions": {
+              "t": "Hành động trò chuyện Al",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "Cho phép AI Chat (beta) của Xây dựng kinh nghiệm 1.22 chạy một báo cáo cho một địa chỉ và đọc báo cáo trên màn hình. Một tóm tắt ngắn của báo cáo, kể cả giá trị hiện trường, được gửi đến dịch vụ AI mà tổ chức của bạn sử dụng cho Al Chat Al. Cần AI Chat bật ứng dụng và đăng ký với các đặc quyền AI. Tắt theo mặc định.",
+              "src": "machine",
+              "h": "355b5c899892"
+            },
             "uiFieldname": {
               "t": "TrườngName",
               "src": "machine",
@@ -249311,16 +249876,16 @@
           }
         },
         "zh-hk": {
-          "file": "c588409c0142",
+          "file": "c56105f0559a",
           "counts": {
             "esri": 129,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -251984,9 +252549,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "點擊這裡",
+              "t": "開啟連結",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "預置基址到字段值",
@@ -254242,6 +254807,16 @@
               "t": "在第一列顯示行號 。 幫助參考特定記錄 。",
               "src": "machine",
               "h": "b98aa7b5ff57"
+            },
+            "enableAiChatActions": {
+              "t": "AI 聊天動作",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "讓經驗建構者1. 22的 AI Chat(β) 執行一個地址的報告, 包括字段數值在内的報告簡介已發送至您的組織用於AI Chat的AI服務。 需要 AI Chat 啟動應用程式, 以及有 AI 權限的簽署使用者 。 假設取消",
+              "src": "machine",
+              "h": "355b5c899892"
             },
             "uiFieldname": {
               "t": "字段Name",
@@ -254516,16 +255091,16 @@
           }
         },
         "zh-tw": {
-          "file": "c588409c0142",
+          "file": "c56105f0559a",
           "counts": {
             "esri": 129,
             "esri-check": 8,
             "community": 0,
             "manual": 0,
             "existing": 0,
-            "machine": 1038,
+            "machine": 1040,
             "stale": 0,
-            "missing": 2
+            "missing": 0
           },
           "entries": {
             "pleaseSelectAnImageFilePng": {
@@ -257189,9 +257764,9 @@
               "h": "fe76219a3486"
             },
             "clickHere": {
-              "t": "點擊這裡",
+              "t": "開啟連結",
               "src": "machine",
-              "h": "0049f8894e41"
+              "h": "d2de1a2831e7"
             },
             "prependABaseUrlToThe": {
               "t": "預置基址到字段值",
@@ -259447,6 +260022,16 @@
               "t": "在第一列顯示行號 。 幫助參考特定記錄 。",
               "src": "machine",
               "h": "b98aa7b5ff57"
+            },
+            "enableAiChatActions": {
+              "t": "AI 聊天動作",
+              "src": "machine",
+              "h": "5a68a8e7069b"
+            },
+            "enableAiChatActionsHint": {
+              "t": "讓經驗建構者1. 22的 AI Chat(β) 執行一個地址的報告, 包括字段數值在内的報告簡介已發送至您的組織用於AI Chat的AI服務。 需要 AI Chat 啟動應用程式, 以及有 AI 權限的簽署使用者 。 假設取消",
+              "src": "machine",
+              "h": "355b5c899892"
             },
             "uiFieldname": {
               "t": "字段Name",
